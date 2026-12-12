@@ -137,7 +137,7 @@ test("a warning is shown in the drafts index and the previews are still served",
   assemble(site.options);
   site.addPreviews([makePreview({})], "Folders moved.");
   assert.match(site.read("drafts", "index.html"), /<strong>Warning:<\/strong> Folders moved\./);
-  assert.ok(site.exists("drafts", "learn-live", "index.html"));
+  assert.ok(site.read("drafts", "learn-live", "index.html").includes(marker(PR_SHA)));
 });
 
 test("a preview of a live page replaces its stub; other live pages keep theirs", (t) => {

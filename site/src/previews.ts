@@ -182,8 +182,8 @@ export function markBroken(preview: Preview): Preview {
 
 /**
  * Previews from a parsed previews.json, the record of which folder each preview owns. Throws if
- * any entry does not validate, so a bad record fails Deploy instead of moving previews. Changing
- * the Preview fields therefore needs a record that the next deploy can still read.
+ * any entry does not validate. Deploy then gives every preview a new folder, so changing the
+ * Preview fields needs a record that the next deploy can still read, or preview URLs move.
  */
 export function parsePreviews(data: unknown): Preview[] {
   if (!Array.isArray(data)) throw new Error(`${PREVIEWS_FILE} is not a list`);

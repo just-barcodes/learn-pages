@@ -89,7 +89,9 @@ function renderPreviewRow(preview: Preview): string {
 export function renderDraftsIndex(previews: Preview[], warning?: string): string {
   const content =
     previews.length === 0
-      ? "    <p>No open previews. Label a pull request <code>preview</code> to get one.</p>"
+      ? warning === undefined
+        ? "    <p>No open previews. Label a pull request <code>preview</code> to get one.</p>"
+        : ""
       : `    <table>
       <thead>
         <tr><th>Title</th><th>Slug</th><th>Kind</th><th>Pull request</th><th>Head</th><th>Preview</th></tr>

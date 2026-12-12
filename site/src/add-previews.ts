@@ -40,7 +40,10 @@ const GH_MAX_OUTPUT_BYTES = 64 * 1024 * 1024;
 const DEADLINE_MS = 8 * 60 * 1000;
 const startedAt = Date.now();
 const FOLDER_RECORD_WARNING =
-  "The record of preview folders could not be read, so previews were given new folders. Their URLs may have moved.";
+  "The record of preview folders could not be read, so previews were given new folders and their URLs may have moved. " +
+  "A pull request without a usable build is not listed until it builds again.";
+const NOTHING_READ_WARNING =
+  "Neither the record of preview folders nor the list of pull requests could be read, so no previews are shown.";
 
 interface Download {
   report: BuildReport;
@@ -153,7 +156,7 @@ async function main(): Promise<void> {
     previous = await fetchDeployedPreviews(siteUrl);
   } catch (error) {
     // The live site still deploys. Previews get folders as if none existed, so URLs may move.
-    warning = FOLDER_RECORD_WARNING;
+    warning = pullRequests === null ? NOTHING_READ_WARNING : FOLDER_RECORD_WARNING;
     console.log(`::warning::add-previews: ${warning} ${loggable(String(error))}`);
   }
   const builds = pullRequests === null ? null : downloadBuilds(pullRequests);
