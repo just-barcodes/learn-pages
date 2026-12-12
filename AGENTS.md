@@ -6,7 +6,7 @@
 - `pages/<name>/page.json`: page metadata (`title`, `summary`, `audience`, `status`: `live` or `draft`). The landing page is generated from it.
 - `site/`: generator for the landing page and the script that assembles the deployable `dist/`.
 - `docs/page-rules.md`: the twelve rules every page must follow. Read them before changing a page.
-- `.github/`: one CI workflow, one deploy workflow, one Dependabot config for the whole repository.
+- `.github/`: one CI workflow, one deploy workflow, one Dependabot auto-merge workflow, one Dependabot config for the whole repository.
 
 ## Commands
 

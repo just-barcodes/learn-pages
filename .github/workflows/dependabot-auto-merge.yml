@@ -1,0 +1,50 @@
+name: Dependabot auto-merge
+
+# Merges Dependabot minor and patch updates once CI passes, then starts Deploy.
+# A merge made with GITHUB_TOKEN does not trigger the push event, so Deploy is
+# started explicitly: workflow_dispatch is an event GITHUB_TOKEN can trigger.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request replaces the older run.
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    name: Merge and deploy
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@v3
+
+      - name: Wait for CI, merge, start Deploy
+        if: contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.metadata.outputs.update-type)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # The CI run for this commit starts with this one; give it a moment to appear.
+          for attempt in 1 2 3 4 5 6; do
+            run_id=$(gh run list --workflow ci.yml --event pull_request --commit "$HEAD_SHA" --limit 1 --json databaseId --jq '.[0].databaseId')
+            [ -n "$run_id" ] && break
+            sleep 10
+          done
+          [ -n "$run_id" ] || { echo "No CI run found for $HEAD_SHA"; exit 1; }
+          gh run watch "$run_id" --exit-status
+          # The ruleset on main also refuses the merge unless the required checks passed.
+          gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"
+          gh workflow run deploy.yml --ref main
