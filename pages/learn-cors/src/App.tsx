@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { navItems } from './data/cors'
+import { sectionFromHash } from './logic/route'
 import { Sidebar } from './components/Sidebar'
 import { Hero } from './components/sections/Hero'
 import { SameOrigin } from './components/sections/SameOrigin'
@@ -40,11 +41,8 @@ const pages: Record<string, ReactNode> = {
   gotchas: <Gotchas />,
 }
 
-const validIds = new Set(navItems.map((n) => n.id))
-
 function readHash(): string {
-  const id = window.location.hash.replace(/^#/, '')
-  return validIds.has(id) ? id : 'what'
+  return sectionFromHash(window.location.hash)
 }
 
 export function App() {

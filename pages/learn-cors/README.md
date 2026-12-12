@@ -22,12 +22,15 @@ pnpm run dev        # start the dev server
 | `pnpm run build`   | Type-check (`tsc -b`) and build to `dist/`     |
 | `pnpm run preview` | Preview the production build locally           |
 | `pnpm run lint`    | Run oxlint (`pnpm run lint:fix` to autofix)     |
+| `pnpm run test`    | Unit tests (Vitest)                            |
+| `pnpm run test:e2e` | Browser tests (Playwright)                    |
 
 ## Structure
 
 ```
 src/
   data/cors.ts              # all content: nav, flow scenarios, headers, gotchas, links
+  logic/                    # playground verdict and hash routing, unit tested
   components/
     Sidebar.tsx             # section navigation (drives hash routing)
     sections/               # one component per section of the guide

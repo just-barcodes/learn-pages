@@ -1,0 +1,91 @@
+import { expect, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+
+const sidebar = (page: Page) => page.getByRole('navigation', { name: 'Sections' })
+
+test('sidebar links switch sections and update the hash', async ({ page }) => {
+  await page.goto('/')
+  await expect(sidebar(page).getByRole('link', { name: /What is CORS/ })).toHaveAttribute('aria-current', 'page')
+
+  await sidebar(page).getByRole('link', { name: /Request flow/ }).click()
+  await expect(page).toHaveURL(/#flow$/)
+  await expect(page.getByRole('heading', { level: 2, name: 'How a request actually flows' })).toBeVisible()
+  await expect(sidebar(page).getByRole('link', { name: /Request flow/ })).toHaveAttribute('aria-current', 'page')
+
+  await page.goBack()
+  await expect(page.getByRole('heading', { level: 1, name: 'Cross-Origin Resource Sharing (CORS)' })).toBeVisible()
+})
+
+test('a deep link opens its section and an unknown hash falls back to the first', async ({ page }) => {
+  await page.goto('/#gotchas')
+  await expect(sidebar(page).getByRole('link', { name: /Common gotchas/ })).toHaveAttribute('aria-current', 'page')
+
+  await page.goto('/#nope')
+  await expect(page.getByRole('heading', { level: 1, name: 'Cross-Origin Resource Sharing (CORS)' })).toBeVisible()
+})
+
+test('request flow steps through a scenario and resets on a new one', async ({ page }) => {
+  await page.goto('/#flow')
+  const prev = page.getByRole('button', { name: 'Prev' })
+  const next = page.getByRole('button', { name: 'Next' })
+
+  await expect(page.getByText('1 / 4')).toBeVisible()
+  await expect(prev).toBeDisabled()
+  for (let i = 0; i < 3; i++) await next.click()
+  await expect(page.getByText('4 / 4')).toBeVisible()
+  await expect(next).toBeDisabled()
+  await expect(page.getByText('Browser checks ACAO: match')).toBeVisible()
+
+  const preflight = page.getByRole('tab', { name: 'Preflighted PUT' })
+  await preflight.click()
+  await expect(preflight).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByText('1 / 6')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Go to step 3' }).click()
+  await expect(page.getByText('3 / 6')).toBeVisible()
+  await expect(page.getByText('Server approves the preflight')).toBeVisible()
+})
+
+test('playground verdict follows the request and the response headers', async ({ page }) => {
+  await page.goto('/#headers')
+  const header = (name: string) => page.getByRole('button', { name: new RegExp(`^${name}`) })
+  const readable = page.getByText('Response is readable')
+  const blocked = page.getByText('Blocked by CORS')
+
+  await expect(readable).toBeVisible()
+
+  await page.getByRole('button', { name: 'PUT', exact: true }).click()
+  await expect(blocked).toBeVisible()
+  await expect(page.getByText('Access-Control-Allow-Methods is missing')).toBeVisible()
+
+  await header('Access-Control-Allow-Methods').click()
+  await header('Access-Control-Allow-Headers').click()
+  await expect(readable).toBeVisible()
+  await expect(page.getByText('preflight passed → request sent')).toBeVisible()
+
+  await header('Include credentials').click()
+  await expect(blocked).toBeVisible()
+  await header('Access-Control-Allow-Credentials').click()
+  await expect(readable).toBeVisible()
+
+  // Allow-Origin cycles: exact origin → "*" → not sent.
+  await header('Access-Control-Allow-Origin').click()
+  await expect(blocked).toBeVisible()
+  await expect(page.getByText('It must echo the exact origin')).toBeVisible()
+  await header('Access-Control-Allow-Origin').click()
+  await expect(page.getByText('no Access-Control-Allow-Origin header')).toBeVisible()
+})
+
+test('theme toggle switches the theme and remembers it', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  const html = page.locator('html')
+  await expect(html).toHaveAttribute('data-theme', 'light')
+
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click()
+  await expect(html).toHaveAttribute('data-theme', 'dark')
+
+  await page.reload()
+  await expect(html).toHaveAttribute('data-theme', 'dark')
+  await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible()
+})
