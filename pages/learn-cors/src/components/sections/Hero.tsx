@@ -2,6 +2,7 @@ export function Hero() {
   return (
     <section id="what" className="section">
       <h1 className="h1">Cross-Origin Resource Sharing (CORS)</h1>
+      <p className="note">Preview demo: this line exists only in a throwaway pull request.</p>
       <p className="lead-lg">
         CORS is <b>a browser feature</b>. It is the rulebook a browser follows before it{' '}
         <b>hands one website the response from a different</b> website. It is <strong>not</strong> a firewall, not
