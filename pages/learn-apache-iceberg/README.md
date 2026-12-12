@@ -28,16 +28,16 @@ so each level teaches one layer:
 ## Getting started
 
 ```sh
-npm install
-npm run dev          # http://localhost:5173
+pnpm install
+pnpm run dev          # http://localhost:5173
 ```
 
 ```sh
-npm run build        # type-check + production bundle in dist/
-npm run preview      # serve the production build
-npm test             # unit tests (Vitest)
-npm run test:e2e     # end-to-end smoke tests (Playwright)
-npm run typecheck    # tsc, no emit
+pnpm run build        # type-check + production bundle in dist/
+pnpm run preview      # serve the production build
+pnpm test             # unit tests (Vitest)
+pnpm run test:e2e     # end-to-end smoke tests (Playwright)
+pnpm run typecheck    # tsc, no emit
 ```
 
 Everything is bundled locally (React and the IBM Plex fonts are self-hosted), so
