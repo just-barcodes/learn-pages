@@ -10,18 +10,18 @@ request-flow animation and the live header playground) are plain React component
 ## Getting started
 
 ```bash
-npm install
-npm run dev        # start the dev server
+pnpm install
+pnpm run dev        # start the dev server
 ```
 
 ## Scripts
 
 | Command           | Description                                    |
 | ----------------- | ---------------------------------------------- |
-| `npm run dev`     | Start the Vite dev server with HMR             |
-| `npm run build`   | Type-check (`tsc -b`) and build to `dist/`     |
-| `npm run preview` | Preview the production build locally           |
-| `npm run lint`    | Run oxlint (`npm run lint:fix` to autofix)     |
+| `pnpm run dev`     | Start the Vite dev server with HMR             |
+| `pnpm run build`   | Type-check (`tsc -b`) and build to `dist/`     |
+| `pnpm run preview` | Preview the production build locally           |
+| `pnpm run lint`    | Run oxlint (`pnpm run lint:fix` to autofix)     |
 
 ## Structure
 
@@ -51,13 +51,11 @@ to avoid a flash.
 
 ## Deployment
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which lints, builds, and
-publishes `dist/` to GitHub Pages. To enable it once, set **Settings → Pages → Source**
-to **GitHub Actions**. The Vite `base` is `./` (relative), so the build works from any
-project-pages sub-path without hardcoding the repository name.
+This page is checked, built and deployed by the workflows in the repository root,
+together with the other pages. The Vite `base` is `./` (relative), so the build works
+from any sub-path.
 
-Dependencies are kept current by Dependabot (`.github/dependabot.yml`), which opens
-weekly PRs for npm packages and GitHub Actions.
+Dependencies are kept current by the Dependabot config in the repository root.
 
 ## Attribution
 

@@ -1,0 +1,6 @@
+{
+  "title": "CORS, explained",
+  "summary": "An interactive guide to Cross-Origin Resource Sharing: what it is, why it exists, and how to fix the errors it produces.",
+  "audience": "Web developers who know HTTP and have hit a CORS error they want to understand.",
+  "status": "live"
+}
