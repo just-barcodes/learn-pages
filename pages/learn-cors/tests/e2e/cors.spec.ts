@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
-const MAIN_HEADING = 'Cross-Origin Resource Sharing (CORS)'
+const HEADING = 'Cross-Origin Resource Sharing (CORS)'
 const sidebar = (page: Page) => page.getByRole('navigation', { name: 'Sections' })
 
 test('sidebar links switch sections and update the hash', async ({ page }) => {
@@ -14,15 +14,18 @@ test('sidebar links switch sections and update the hash', async ({ page }) => {
   await expect(sidebar(page).getByRole('link', { name: /Request flow/ })).toHaveAttribute('aria-current', 'page')
 
   await page.goBack()
-  await expect(page.getByRole('heading', { level: 1, name: MAIN_HEADING })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: HEADING })).toBeVisible()
 })
 
-test('a deep link opens its section and an unknown hash falls back to the first', async ({ page }) => {
+test('a deep link opens its section', async ({ page }) => {
   await page.goto('/#gotchas')
   await expect(sidebar(page).getByRole('link', { name: /Common gotchas/ })).toHaveAttribute('aria-current', 'page')
+})
 
+test('opening an unknown hash shows the first section', async ({ page }) => {
   await page.goto('/#nope')
-  await expect(page.getByRole('heading', { level: 1, name: MAIN_HEADING })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: HEADING })).toBeVisible()
+  await expect(sidebar(page).getByRole('link', { name: /What is CORS/ })).toHaveAttribute('aria-current', 'page')
 })
 
 test('request flow steps through a scenario and resets on a new one', async ({ page }) => {

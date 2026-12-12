@@ -9,6 +9,10 @@ describe('navItems', () => {
 })
 
 describe('flowScenarios', () => {
+  it('defines at least one scenario', () => {
+    expect(flowScenarios.length).toBeGreaterThan(0)
+  })
+
   it('has unique ids', () => {
     const ids = flowScenarios.map((s) => s.id)
     expect(new Set(ids).size).toBe(ids.length)

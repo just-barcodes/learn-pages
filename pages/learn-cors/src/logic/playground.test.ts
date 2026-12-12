@@ -50,6 +50,16 @@ describe('computeVerdict: credentials', () => {
     expect(v.reason).toContain('Access-Control-Allow-Credentials: true')
   })
 
+  it('reports a wildcard Allow-Origin before a missing Allow-Credentials', () => {
+    const v = computeVerdict(stateWith({ creds: true, acao: 'wildcard', acac: false }))
+    expect(v.reason).toContain('may not be "*"')
+  })
+
+  it('reports a missing Allow-Origin before a missing Allow-Credentials', () => {
+    const v = computeVerdict(stateWith({ creds: true, acao: 'none', acac: false }))
+    expect(v.reason).toContain('no Access-Control-Allow-Origin')
+  })
+
   it('allows a credentialed GET with exact origin and Allow-Credentials', () => {
     const v = computeVerdict(stateWith({ creds: true, acac: true }))
     expect(v.allowed).toBe(true)
