@@ -1,6 +1,5 @@
 {
   "title": "Apache Iceberg",
   "summary": "Visualizing how Iceberg turns a bucket of Parquet files into a real table through its metadata tree.",
-  "audience": "Developers and data engineers who know SQL tables and Parquet and want to see how Iceberg works inside.",
-  "status": "live"
+  "audience": "Developers and data engineers who know SQL tables and Parquet and want to see how Iceberg works inside."
 }

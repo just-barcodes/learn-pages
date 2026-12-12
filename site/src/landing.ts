@@ -1,21 +1,9 @@
+import { escapeHtml } from "./html.ts";
 import type { PageMeta } from "./metadata.ts";
 
-const ESCAPES: Record<string, string> = {
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;",
-};
-
-export function escapeHtml(text: string): string {
-  return text.replace(/[&<>"']/g, (char) => ESCAPES[char] ?? char);
-}
-
 function renderPage(page: PageMeta): string {
-  const draft = page.status === "draft" ? ` <span class="status">draft</span>` : "";
   return `        <li>
-          <h2><a href="./${encodeURIComponent(page.slug)}/">${escapeHtml(page.title)}</a>${draft}</h2>
+          <h2><a href="./${encodeURIComponent(page.slug)}/">${escapeHtml(page.title)}</a></h2>
           <p>${escapeHtml(page.summary)}</p>
           <p class="audience">For: ${escapeHtml(page.audience)}</p>
         </li>`;
@@ -84,17 +72,12 @@ export function renderLanding(pages: PageMeta[]): string {
       }
       .intro,
       .audience,
-      .status,
       footer {
         color: var(--muted);
       }
       .audience,
-      .status,
       footer {
         font-size: 0.9rem;
-      }
-      .status {
-        font-weight: normal;
       }
       footer {
         padding-top: 1.25rem;

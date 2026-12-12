@@ -1,0 +1,84 @@
+name: Preview
+
+# For a pull request labeled preview: builds the pages it adds or changes and uploads them as
+# an artifact of this run, then starts Deploy on main, which adds them under /drafts/.
+# Pull request code runs only here, with a read-only token and no cache, never in Deploy.
+# Deploy treats the artifact as untrusted data. Also starts Deploy when such a pull request
+# closes or loses the label, so its preview goes away.
+
+on:
+  pull_request:
+    # opened: a pull request opened with the label gets no labeled event.
+    types: [opened, labeled, unlabeled, synchronize, reopened, closed]
+
+permissions: {}
+
+# A newer preview event for the same pull request replaces the older run. Events that do
+# nothing here (another label, a pull request without the preview label) get a group of their
+# own, so they never cancel a preview run.
+concurrency:
+  group: >-
+    preview-${{ github.event.pull_request.number }}-${{
+    ((contains(fromJSON('["labeled", "unlabeled"]'), github.event.action) &&
+    github.event.label.name == 'preview') ||
+    (!contains(fromJSON('["labeled", "unlabeled"]'), github.event.action) &&
+    contains(github.event.pull_request.labels.*.name, 'preview'))) &&
+    'active' || github.run_id }}
+  cancel-in-progress: true
+
+# The same-repository and Dependabot rules are also in eligiblePullRequests in site/src/previews.ts.
+jobs:
+  build:
+    name: Build preview
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      github.event.action != 'closed' &&
+      github.event.action != 'unlabeled' &&
+      contains(github.event.pull_request.labels.*.name, 'preview') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'preview')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          # Full history, so the changed pages can be found from the merge base.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: node site/src/build-preview.ts
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: previews-dist
+          retention-days: 90
+          if-no-files-found: error
+
+  deploy:
+    name: Start Deploy
+    needs: build
+    if: >-
+      !cancelled() &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      ((contains(fromJSON('["labeled", "unlabeled"]'), github.event.action) &&
+        github.event.label.name == 'preview') ||
+       (contains(fromJSON('["opened", "synchronize", "reopened", "closed"]'), github.event.action) &&
+        contains(github.event.pull_request.labels.*.name, 'preview')))
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
