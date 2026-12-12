@@ -36,10 +36,11 @@ To work on one page, use its package name from `pages/<name>/package.json`:
 corepack pnpm --filter <package name> run dev
 ```
 
-Install the Playwright browser once per page that has end-to-end tests:
+Install the Playwright browser once per workspace that has end-to-end tests (every page and `site/`):
 
 ```sh
 corepack pnpm --dir pages/<name> exec playwright install chromium
+corepack pnpm --dir site exec playwright install chromium
 ```
 
 ## Deployment

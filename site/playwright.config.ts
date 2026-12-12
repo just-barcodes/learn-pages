@@ -13,7 +13,7 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     // The landing page is static HTML: generate it, then serve site/dist.
-    command: `node src/build.ts && vite preview --outDir dist --port ${PORT} --strictPort`,
+    command: `pnpm run build && vite preview --outDir dist --port ${PORT} --strictPort`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

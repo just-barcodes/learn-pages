@@ -9,11 +9,11 @@ describe('sectionFromHash', () => {
   })
 
   it('falls back to the first section for an empty or unknown hash', () => {
-    expect(sectionFromHash('')).toBe('what')
-    expect(sectionFromHash('#nope')).toBe('what')
+    expect(sectionFromHash('')).toBe(navItems[0].id)
+    expect(sectionFromHash('#nope')).toBe(navItems[0].id)
   })
 
-  it('accepts every nav item id', () => {
-    for (const { id } of navItems) expect(sectionFromHash(`#${id}`)).toBe(id)
+  it.each(navItems.map((n) => n.id))('accepts the nav item id %s', (id) => {
+    expect(sectionFromHash(`#${id}`)).toBe(id)
   })
 })

@@ -1,3 +1,5 @@
+// matchMedia runs in the page. This workspace is otherwise Node-only, so add the DOM types here.
+/// <reference lib="dom" />
 import { expect, test } from "@playwright/test";
 
 // Browser smoke test. A new page can copy this file and change HEADING.
@@ -21,6 +23,8 @@ for (const colorScheme of ["light", "dark"] as const) {
       });
 
       await page.goto("/", { waitUntil: "networkidle" });
+      const dark = await page.evaluate(() => matchMedia("(prefers-color-scheme: dark)").matches);
+      expect(dark).toBe(colorScheme === "dark");
       await expect(page.getByRole("heading", { level: 1, name: HEADING })).toBeVisible();
       expect(problems).toEqual([]);
     });
