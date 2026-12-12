@@ -1,98 +1,7 @@
 import { useState } from 'react'
+import { computeVerdict, INITIAL } from '../../logic/playground'
+import type { Method, PgState } from '../../logic/playground'
 import styles from './Playground.module.css'
-
-type Method = 'GET' | 'PUT' | 'DELETE'
-type Acao = 'none' | 'origin' | 'wildcard'
-
-interface PgState {
-  method: Method
-  creds: boolean
-  acao: Acao
-  acam: boolean
-  acah: boolean
-  acac: boolean
-}
-
-interface Verdict {
-  allowed: boolean
-  title: string
-  tag: string
-  reason: string
-  wire: string
-}
-
-const ORIGIN = 'https://app.example.com'
-
-const INITIAL: PgState = { method: 'GET', creds: false, acao: 'origin', acam: false, acah: false, acac: false }
-
-/** Mirror of the browser's CORS decision for the demo's fixed origin pair. */
-function computeVerdict(p: PgState): Verdict {
-  const preflight = p.method !== 'GET'
-  const sent: string[] = []
-  if (p.acao === 'origin') sent.push(`Access-Control-Allow-Origin: ${ORIGIN}`)
-  else if (p.acao === 'wildcard') sent.push('Access-Control-Allow-Origin: *')
-  if (p.acam) sent.push('Access-Control-Allow-Methods: GET, PUT, DELETE')
-  if (p.acah) sent.push('Access-Control-Allow-Headers: authorization, content-type')
-  if (p.acac) sent.push('Access-Control-Allow-Credentials: true')
-
-  const acaoCheck = (stage: string): { ok: boolean; reason?: string } => {
-    if (p.acao === 'none')
-      return {
-        ok: false,
-        reason: `The ${stage} response has no Access-Control-Allow-Origin header, so the browser refuses to expose it.`,
-      }
-    if (p.creds && p.acao === 'wildcard')
-      return {
-        ok: false,
-        reason: `With credentials, Access-Control-Allow-Origin may not be "*". It must echo the exact origin (${ORIGIN}).`,
-      }
-    return { ok: true }
-  }
-
-  let blocked: string | null = null
-  if (preflight) {
-    const a = acaoCheck('preflight')
-    if (!a.ok) blocked = a.reason!
-    else if (!p.acam)
-      blocked = `Access-Control-Allow-Methods is missing (or does not list ${p.method}), so the preflight fails and the real ${p.method} is never sent.`
-    else if (!p.acah)
-      blocked =
-        'The request carries an Authorization header, but Access-Control-Allow-Headers does not list it, the preflight fails.'
-    else if (p.creds && !p.acac)
-      blocked = 'Credentials are included, but the preflight response lacks Access-Control-Allow-Credentials: true.'
-  } else {
-    const a = acaoCheck('')
-    if (!a.ok) blocked = a.reason!
-    else if (p.creds && !p.acac)
-      blocked =
-        'Credentials are included, but the response lacks Access-Control-Allow-Credentials: true, so the browser blocks it.'
-  }
-
-  const wireLines = [
-    `${preflight ? 'OPTIONS then ' : ''}${p.method} /data   Origin: ${ORIGIN}${p.creds ? '   (with cookies)' : ''}`,
-    'server responds:',
-    ...(sent.length ? sent : ['(no Access-Control-* headers)']),
-  ]
-
-  if (blocked) {
-    return {
-      allowed: false,
-      title: 'Blocked by CORS',
-      tag: preflight ? 'preflight failed' : 'response rejected',
-      reason: blocked,
-      wire: wireLines.join('\n'),
-    }
-  }
-  return {
-    allowed: true,
-    title: 'Response is readable',
-    tag: preflight ? 'preflight passed → request sent' : 'simple request',
-    reason:
-      'All required headers are present and consistent, so the browser resolves the fetch and your JavaScript can read the body.' +
-      (preflight ? ` The preflight passed, then the real ${p.method} completed.` : ''),
-    wire: wireLines.join('\n'),
-  }
-}
 
 function Toggle({ on, danger }: { on: boolean; danger?: boolean }) {
   return (
@@ -136,6 +45,7 @@ export function Playground() {
                 <button
                   key={m}
                   className={`${styles.method} ${pg.method === m ? styles.methodOn : ''}`}
+                  aria-pressed={pg.method === m}
                   onClick={() => set({ method: m })}
                 >
                   {m}
@@ -143,7 +53,7 @@ export function Playground() {
               ))}
             </div>
             <div className={styles.rows}>
-              <button className={`${styles.row} ${pg.creds ? styles.rowOn : ''}`} onClick={() => set({ creds: !pg.creds })}>
+              <button className={`${styles.row} ${pg.creds ? styles.rowOn : ''}`} aria-pressed={pg.creds} onClick={() => set({ creds: !pg.creds })}>
                 <span className={styles.rowText}>
                   <span className={styles.rowTitle}>Include credentials</span>
                   <span className={styles.rowDesc}>send cookies / Authorization (credentials: "include")</span>
@@ -169,7 +79,7 @@ export function Playground() {
                 <Toggle on={acaoOn} danger={acaoDanger} />
               </button>
 
-              <button className={`${styles.row} ${pg.acam ? styles.rowOn : ''}`} onClick={() => set({ acam: !pg.acam })}>
+              <button className={`${styles.row} ${pg.acam ? styles.rowOn : ''}`} aria-pressed={pg.acam} onClick={() => set({ acam: !pg.acam })}>
                 <span className={styles.rowText}>
                   <span className={styles.rowTitleMono}>Access-Control-Allow-Methods</span>
                   <span className={styles.rowDesc}>lists GET, PUT, DELETE</span>
@@ -177,7 +87,7 @@ export function Playground() {
                 <Toggle on={pg.acam} />
               </button>
 
-              <button className={`${styles.row} ${pg.acah ? styles.rowOn : ''}`} onClick={() => set({ acah: !pg.acah })}>
+              <button className={`${styles.row} ${pg.acah ? styles.rowOn : ''}`} aria-pressed={pg.acah} onClick={() => set({ acah: !pg.acah })}>
                 <span className={styles.rowText}>
                   <span className={styles.rowTitleMono}>Access-Control-Allow-Headers</span>
                   <span className={styles.rowDesc}>lists authorization, content-type</span>
@@ -185,7 +95,7 @@ export function Playground() {
                 <Toggle on={pg.acah} />
               </button>
 
-              <button className={`${styles.row} ${pg.acac ? styles.rowOn : ''}`} onClick={() => set({ acac: !pg.acac })}>
+              <button className={`${styles.row} ${pg.acac ? styles.rowOn : ''}`} aria-pressed={pg.acac} onClick={() => set({ acac: !pg.acac })}>
                 <span className={styles.rowText}>
                   <span className={styles.rowTitleMono}>Access-Control-Allow-Credentials</span>
                   <span className={styles.rowDesc}>set to true</span>
@@ -197,7 +107,7 @@ export function Playground() {
         </div>
 
         <div className={styles.verdict} style={{ background: v.allowed ? 'var(--ok)' : 'var(--danger-strong)' }}>
-          <div className={styles.verdictHead}>
+          <div className={styles.verdictHead} aria-live="polite">
             <span className={styles.verdictIcon}>{v.allowed ? '✓' : '✗'}</span>
             <span className={styles.verdictTitle}>{v.title}</span>
             <span className={styles.verdictTag}>{v.tag}</span>
