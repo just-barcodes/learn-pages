@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # "npm" is Dependabot's ecosystem name for pnpm too. The root directory covers
+  # every workspace through pnpm-workspace.yaml and the single pnpm-lock.yaml.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    assignees:
+      - just-barcodes
+    open-pull-requests-limit: 10
+    groups:
+      # One pull request for all minor and patch updates; each major gets its own.
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    assignees:
+      - just-barcodes
+    groups:
+      github-actions:
+        patterns:
+          - "*"
