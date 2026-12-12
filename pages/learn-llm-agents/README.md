@@ -9,24 +9,19 @@ Built with [Vite](https://vite.dev), [React](https://react.dev), and TypeScript.
 ## Development
 
 ```bash
-npm install
-npm run dev        # start the dev server
-npm run build      # type-check + production build to dist/
-npm run preview    # preview the production build
-npm test           # run the test suite
-npm run lint       # lint
-npm run format     # format with Prettier
+pnpm install
+pnpm run dev        # start the dev server
+pnpm run build      # type-check + production build to dist/
+pnpm run preview    # preview the production build
+pnpm test           # run the test suite
+pnpm run lint       # lint
+pnpm run format     # format with Prettier
 ```
 
 ## Deployment
 
-Every push and pull request runs lint, format-check, tests, and a production
-build via the [Build & Deploy](.github/workflows/deploy.yml) workflow. On
-pushes to `main` the built `dist/` is published to GitHub Pages.
+This page is checked, built and deployed by the workflows in the repository
+root, together with the other pages. The build uses a relative asset base, so
+it works under any path without extra configuration.
 
-To enable it on a fresh repository: **Settings → Pages → Build and deployment →
-Source: GitHub Actions**. The build uses a relative asset base, so it works
-under any `https://<user>.github.io/<repo>/` path without extra configuration.
-
-Dependencies and GitHub Actions are kept current by
-[Dependabot](.github/dependabot.yml).
+Dependencies are kept current by the Dependabot config in the repository root.
