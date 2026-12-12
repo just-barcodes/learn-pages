@@ -3,14 +3,13 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 // Vitest config lives here too (test field) so the domain has one source of truth.
-export default defineConfig(({ command }) => ({
-  // Project page is served under /learn-delta-lake/ on GitHub Pages; dev/preview
-  // and the e2e server stay at the root.
-  base: command === "build" ? "/learn-delta-lake/" : "/",
+export default defineConfig({
+  // Relative base: the same build works under any path, at the root or in a sub-folder.
+  base: "./",
   plugins: [react()],
   test: {
     globals: true,
     environment: "node",
     include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
   },
-}));
+});
