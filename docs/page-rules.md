@@ -26,4 +26,5 @@ Rules for every page in this repository. All twelve were adopted on 2026-12-12.
 9. **Pitfalls section.** Common misconceptions and mistakes for the topic.
 10. **Plain writing.** Short, direct sentences; no filler; terms used consistently.
 11. **Works anywhere.** Static, no account or backend, usable on a phone and by keyboard, sections linkable.
-12. **Same engineering baseline.** One template and stack; typecheck, lint, unit tests for simulation logic, one browser smoke test in both themes; checks must pass before merge; automatic minor and patch updates; listed in the hub automatically.
+12. **Same engineering baseline.** One template and stack; typecheck, lint, unit tests for simulation logic, one browser smoke test in both themes; checks must pass before merge; automatic dependency updates; listed in the hub automatically.
+   - 2026-12-12: Dependabot updates merge automatically once checks pass: all minor and patch updates, and majors of dev and test tooling and of GitHub Actions. Majors of what ships to readers or builds it, and of deploy-path actions, wait for a manual review.

@@ -46,7 +46,7 @@ corepack pnpm --dir pages/<name> exec playwright install chromium
 
 A push to `main` runs the checks, builds every page and deploys `dist/` with GitHub Pages from Actions.
 
-Dependabot updates merge on their own once CI passes: every minor and patch update, majors of GitHub Actions, and majors of the dev and test tools on the auto-merge list in `.github/workflows/dependabot-auto-merge.yml`. Security updates follow the same rule. After merging, that workflow starts Deploy itself, because a merge made with `GITHUB_TOKEN` does not trigger the push event. Everything else is held for review with the `needs-review` label; a manual merge deploys through the normal push.
+Dependabot updates merge on their own once CI passes: every minor and patch update, majors of GitHub Actions except the deploy-path ones, and majors of the dev and test tools on the auto-merge list in `.github/workflows/dependabot-auto-merge.yml`. Security updates follow the same rule. After merging, that workflow starts Deploy itself, because a merge made with `GITHUB_TOKEN` does not trigger the push event. Everything else, and any allowed update whose CI fails, is held for review with the `needs-review` label and a comment; a manual merge deploys through the normal push.
 
 ## Rules
 

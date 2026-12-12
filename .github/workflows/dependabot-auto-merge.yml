@@ -6,10 +6,10 @@ name: Dependabot auto-merge
 #
 # What merges without review:
 #   - every patch and minor update, any package, any ecosystem
-#   - every major update of a GitHub Action
-#   - major updates of the packages in AUTO_MERGE_MAJOR_PACKAGES below
-# Every other major, and any update of unknown type, is held for review with
-# the needs-review label.
+#   - majors of GitHub Actions, except those in HELD_ACTION_MAJORS
+#   - majors of the packages in AUTO_MERGE_MAJOR_PACKAGES
+# Every other major, any update of unknown type, and any allowed update whose
+# CI fails is held for review with the needs-review label and a comment.
 # A grouped pull request merges only if every package in it is allowed.
 # Security updates take the same path.
 
@@ -26,6 +26,10 @@ env:
     @playwright/test
     @testing-library/*
     jsdom
+  # Actions on the deploy path. CI does not run them, so their majors wait.
+  HELD_ACTION_MAJORS: |
+    actions/upload-pages-artifact
+    actions/deploy-pages
 
 on:
   pull_request:
@@ -67,48 +71,43 @@ jobs:
           ECOSYSTEM: ${{ steps.metadata.outputs.package-ecosystem }}
         run: |
           echo "$DEPENDENCY_NAMES: $UPDATE_TYPE ($DEPENDENCY_TYPE, $ECOSYSTEM)"
-          is_allowed_major() {
+          in_list() {
             while read -r pattern; do
               # Unquoted on purpose: the pattern is a glob.
               [ -n "$pattern" ] && [[ "$1" == $pattern ]] && return 0
-            done <<< "$AUTO_MERGE_MAJOR_PACKAGES"
+            done <<< "$2"
             return 1
           }
-          # Sets hold_reason when a package in a major update is not on the list.
+          is_allowed_major() {
+            if [ "$ECOSYSTEM" = github_actions ]; then
+              ! in_list "$1" "$HELD_ACTION_MAJORS"
+            else
+              in_list "$1" "$AUTO_MERGE_MAJOR_PACKAGES"
+            fi
+          }
+          # Sets hold_reason when a package in a major update is not allowed.
           check_major() {
             held_names=""
             IFS=',' read -ra dependency_names <<< "${DEPENDENCY_NAMES//[$'\n\r ']/}"
             for name in "${dependency_names[@]}"; do
-              is_allowed_major "$name" || held_names="${held_names:+$held_names, }${name:-(empty name)}"
+              [ -n "$name" ] && is_allowed_major "$name" || held_names="${held_names:+$held_names, }${name:-(empty name)}"
             done
             if [ ${#dependency_names[@]} -eq 0 ]; then
               hold_reason="Held for review: major update with no package names."
             elif [ -n "$held_names" ]; then
-              hold_reason="Held for review: major update that includes $held_names, not on the auto-merge list."
+              hold_reason="Held for review: major update of $held_names, which does not merge on its own."
             fi
           }
           hold_reason=""
           case "$UPDATE_TYPE" in
             version-update:semver-minor | version-update:semver-patch) ;;
-            version-update:semver-major) [ "$ECOSYSTEM" = github_actions ] || check_major ;;
+            version-update:semver-major) check_major ;;
             *) hold_reason="Held for review: unknown update type '$UPDATE_TYPE'." ;;
           esac
           echo "hold-reason=${hold_reason//[$'\n\r']/ }" >> "$GITHUB_OUTPUT"
 
-      - name: Hold for review
-        if: steps.decide.outputs.hold-reason != ''
-        env:
-          HOLD_REASON: ${{ steps.decide.outputs.hold-reason }}
-        run: |
-          echo "$HOLD_REASON"
-          gh label create needs-review --color d93f0b --description "Held for a manual review" --force
-          gh pr edit "$PR" --add-label needs-review
-          # A rebase reruns this workflow; post each reason once.
-          if ! gh pr view "$PR" --json comments --jq '.comments[].body' | grep -qxF "$HOLD_REASON"; then
-            gh pr comment "$PR" --body "$HOLD_REASON"
-          fi
-
-      - name: Wait for CI, merge, start Deploy
+      - name: Wait for CI
+        id: ci
         if: steps.decide.outputs.hold-reason == ''
         run: |
           # The CI run for this commit starts with this one; give it a moment to appear.
@@ -118,7 +117,27 @@ jobs:
             sleep 10
           done
           [ -n "$run_id" ] || { echo "No CI run found for $HEAD_SHA"; exit 1; }
-          gh run watch "$run_id" --exit-status
+          if ! gh run watch "$run_id" --exit-status; then
+            run_url=$(gh run view "$run_id" --json url --jq .url)
+            echo "hold-reason=Held for review: CI failed, see $run_url" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Merge, start Deploy
+        if: steps.decide.outputs.hold-reason == '' && steps.ci.outputs.hold-reason == ''
+        run: |
           # The ruleset on main also refuses the merge unless the required checks passed.
           gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"
           gh workflow run deploy.yml --ref main
+
+      - name: Hold for review
+        if: steps.decide.outputs.hold-reason != '' || steps.ci.outputs.hold-reason != ''
+        env:
+          HOLD_REASON: ${{ steps.decide.outputs.hold-reason || steps.ci.outputs.hold-reason }}
+        run: |
+          echo "$HOLD_REASON"
+          gh label create needs-review --color d93f0b --description "Held for review" --force
+          gh pr edit "$PR" --add-label needs-review
+          # A rebase reruns this workflow; post each reason once.
+          if ! gh pr view "$PR" --json comments --jq '.comments[].body' | grep -qxF "$HOLD_REASON"; then
+            gh pr comment "$PR" --body "$HOLD_REASON"
+          fi
