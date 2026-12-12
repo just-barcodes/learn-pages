@@ -38,9 +38,9 @@ jobs:
           node-version: "22"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Install the Playwright browser for every page that has end-to-end tests
+      - name: Install the Playwright browser for every workspace that has end-to-end tests
         run: |
-          for config in pages/*/playwright.config.ts; do
+          for config in pages/*/playwright.config.ts site/playwright.config.ts; do
             pnpm --dir "$(dirname "$config")" exec playwright install --with-deps chromium
           done
       - run: pnpm test:e2e
@@ -48,6 +48,8 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
-          path: pages/*/playwright-report/
+          path: |
+            pages/*/playwright-report/
+            site/playwright-report/
           retention-days: 7
           if-no-files-found: ignore
