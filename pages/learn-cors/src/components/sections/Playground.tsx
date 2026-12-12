@@ -106,8 +106,8 @@ export function Playground() {
           </div>
         </div>
 
-        <div className={styles.verdict} aria-live="polite" style={{ background: v.allowed ? 'var(--ok)' : 'var(--danger-strong)' }}>
-          <div className={styles.verdictHead}>
+        <div className={styles.verdict} style={{ background: v.allowed ? 'var(--ok)' : 'var(--danger-strong)' }}>
+          <div className={styles.verdictHead} aria-live="polite">
             <span className={styles.verdictIcon}>{v.allowed ? '✓' : '✗'}</span>
             <span className={styles.verdictTitle}>{v.title}</span>
             <span className={styles.verdictTag}>{v.tag}</span>
