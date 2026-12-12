@@ -15,7 +15,8 @@ export default defineConfig({
     // The landing page is static HTML: generate it, then serve site/dist.
     command: `pnpm run build && vite preview --outDir dist --port ${PORT} --strictPort`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    // Never reuse a running server: it would skip the rebuild above.
+    reuseExistingServer: false,
     timeout: 60_000,
   },
 });

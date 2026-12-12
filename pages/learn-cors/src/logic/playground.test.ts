@@ -17,7 +17,9 @@ describe('computeVerdict: simple GET', () => {
   })
 
   it('allows a wildcard Allow-Origin without credentials', () => {
-    expect(computeVerdict(stateWith({ acao: 'wildcard' })).allowed).toBe(true)
+    const v = computeVerdict(stateWith({ acao: 'wildcard' }))
+    expect(v.allowed).toBe(true)
+    expect(v.wire).toContain('Access-Control-Allow-Origin: *')
   })
 
   it('blocks when Allow-Origin is missing', () => {
@@ -81,6 +83,11 @@ describe.each(['PUT', 'DELETE'] as const)('computeVerdict: preflighted %s', (met
   it('reports a missing Allow-Methods before a missing Allow-Headers', () => {
     const v = computeVerdict(stateWith({ method, ...ALL_HEADERS, acam: false, acah: false }))
     expect(v.reason).toContain('Access-Control-Allow-Methods is missing')
+  })
+
+  it('reports a missing Allow-Headers before a missing Allow-Credentials', () => {
+    const v = computeVerdict(stateWith({ method, creds: true, ...ALL_HEADERS, acah: false, acac: false }))
+    expect(v.reason).toContain('Access-Control-Allow-Headers does not list it')
   })
 
   it('fails the preflight without Allow-Methods', () => {

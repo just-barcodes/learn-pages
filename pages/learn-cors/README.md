@@ -44,7 +44,7 @@ src/
     global.css              # base styles
 ```
 
-Navigation is hash-based, so each section is deep-linkable (e.g. `#playground`) and the
+Navigation is hash-based, so each section is deep-linkable (e.g. `#headers`) and the
 browser back button works.
 
 Light and dark themes use a Selenized-inspired palette. The preference follows the

@@ -24,10 +24,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
       });
 
       await page.goto('/', { waitUntil: 'networkidle' });
-      const dark = await page.evaluate(
+      const prefersDark = await page.evaluate(
         () => matchMedia('(prefers-color-scheme: dark)').matches,
       );
-      expect(dark).toBe(colorScheme === 'dark');
+      expect(prefersDark).toBe(colorScheme === 'dark');
       await expect(page.getByRole('heading', { level: 1, name: HEADING })).toBeVisible();
       expect(problems).toEqual([]);
     });
