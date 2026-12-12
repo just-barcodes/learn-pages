@@ -1,0 +1,17 @@
+{
+  "name": "learn-pages",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "lint": "pnpm -r --if-present run lint",
+    "format:check": "pnpm -r --if-present run format:check",
+    "test": "pnpm -r --if-present run test",
+    "test:e2e": "pnpm -r --workspace-concurrency=1 --if-present run test:e2e",
+    "build": "pnpm -r --if-present run build && node site/src/assemble.ts"
+  }
+}
