@@ -25,6 +25,8 @@ pnpm run dev        # start the dev server
 | `pnpm run test`    | Unit tests (Vitest)                            |
 | `pnpm run test:e2e` | Browser tests (Playwright)                    |
 
+Run `pnpm exec playwright install chromium` once before the first `pnpm run test:e2e`.
+
 ## Structure
 
 ```

@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test'
 const HEADING = 'Cross-Origin Resource Sharing (CORS)'
 const sidebar = (page: Page) => page.getByRole('navigation', { name: 'Sections' })
 
-test('sidebar links switch sections and update the hash', async ({ page }) => {
+test('sidebar links switch sections, update the hash and work with Back', async ({ page }) => {
   await page.goto('/')
   await expect(sidebar(page).getByRole('link', { name: /What is CORS/ })).toHaveAttribute('aria-current', 'page')
 
@@ -43,9 +43,9 @@ test('request flow steps through a scenario and resets on a new one', async ({ p
   await expect(page.getByText('3 / 4')).toBeVisible()
   await expect(next).toBeEnabled()
 
-  const preflight = page.getByRole('tab', { name: 'Preflighted PUT' })
-  await preflight.click()
-  await expect(preflight).toHaveAttribute('aria-selected', 'true')
+  const preflightedPutTab = page.getByRole('tab', { name: 'Preflighted PUT' })
+  await preflightedPutTab.click()
+  await expect(preflightedPutTab).toHaveAttribute('aria-selected', 'true')
   await expect(page.getByText('1 / 6')).toBeVisible()
 
   await page.getByRole('button', { name: 'Go to step 3' }).click()
@@ -111,20 +111,22 @@ test('playground buttons expose their pressed state', async ({ page }) => {
   await page.goto('/#headers')
   await expect(page.getByRole('button', { name: 'GET', exact: true, pressed: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'PUT', exact: true, pressed: false })).toBeVisible()
-  const methods = page.getByRole('button', { name: /^Access-Control-Allow-Methods/ })
-  await expect(methods).toHaveAttribute('aria-pressed', 'false')
-
   await page.getByRole('button', { name: 'PUT', exact: true }).click()
   await expect(page.getByRole('button', { name: 'PUT', exact: true, pressed: true })).toBeVisible()
-  await methods.click()
-  await expect(methods).toHaveAttribute('aria-pressed', 'true')
+
+  for (const name of ['Include credentials', 'Access-Control-Allow-Methods', 'Access-Control-Allow-Headers', 'Access-Control-Allow-Credentials']) {
+    const row = page.getByRole('button', { name: new RegExp(`^${name}`) })
+    await expect(row).toHaveAttribute('aria-pressed', 'false')
+    await row.click()
+    await expect(row).toHaveAttribute('aria-pressed', 'true')
+  }
 })
 
 test('playground verdict is a polite live region', async ({ page }) => {
   await page.goto('/#headers')
-  const verdict = page.locator('[aria-live="polite"]', { hasText: 'Response is readable' })
-  await expect(verdict).toBeVisible()
+  const readableVerdict = page.locator('[aria-live="polite"]', { hasText: 'Response is readable' })
+  await expect(readableVerdict).toBeVisible()
   await page.getByRole('button', { name: 'PUT', exact: true }).click()
-  await expect(verdict).toHaveCount(0)
+  await expect(readableVerdict).toHaveCount(0)
   await expect(page.locator('[aria-live="polite"]', { hasText: 'Blocked by CORS' })).toBeVisible()
 })

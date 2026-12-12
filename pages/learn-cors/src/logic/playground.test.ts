@@ -90,6 +90,16 @@ describe.each(['PUT', 'DELETE'] as const)('computeVerdict: preflighted %s', (met
     expect(v.reason).toContain('may not be "*"')
   })
 
+  it('reports a missing Allow-Origin before a missing Allow-Methods', () => {
+    const v = computeVerdict(stateWith({ method, ...ALL_HEADERS, acao: 'none', acam: false }))
+    expect(v.reason).toContain('preflight response has no Access-Control-Allow-Origin')
+  })
+
+  it('reports a credentialed wildcard Allow-Origin before a missing Allow-Methods', () => {
+    const v = computeVerdict(stateWith({ method, creds: true, acao: 'wildcard', acam: false, acah: false, acac: false }))
+    expect(v.reason).toContain('may not be "*"')
+  })
+
   it('reports a missing Allow-Methods before a missing Allow-Headers', () => {
     const v = computeVerdict(stateWith({ method, ...ALL_HEADERS, acam: false, acah: false }))
     expect(v.reason).toContain('Access-Control-Allow-Methods is missing')
