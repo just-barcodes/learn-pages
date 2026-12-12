@@ -103,3 +103,25 @@ test('theme toggle switches the theme and remembers it', async ({ page }) => {
   await expect(html).toHaveAttribute('data-theme', 'dark')
   await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible()
 })
+
+test('playground buttons expose their pressed state', async ({ page }) => {
+  await page.goto('/#headers')
+  await expect(page.getByRole('button', { name: 'GET', exact: true, pressed: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'PUT', exact: true, pressed: false })).toBeVisible()
+  const methods = page.getByRole('button', { name: /^Access-Control-Allow-Methods/ })
+  await expect(methods).toHaveAttribute('aria-pressed', 'false')
+
+  await page.getByRole('button', { name: 'PUT', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'PUT', exact: true, pressed: true })).toBeVisible()
+  await methods.click()
+  await expect(methods).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('playground verdict is a polite live region', async ({ page }) => {
+  await page.goto('/#headers')
+  const verdict = page.locator('[aria-live="polite"]', { hasText: 'Response is readable' })
+  await expect(verdict).toBeVisible()
+  await page.getByRole('button', { name: 'PUT', exact: true }).click()
+  await expect(verdict).toHaveCount(0)
+  await expect(page.locator('[aria-live="polite"]', { hasText: 'Blocked by CORS' })).toBeVisible()
+})

@@ -45,6 +45,7 @@ export function Playground() {
                 <button
                   key={m}
                   className={`${styles.method} ${pg.method === m ? styles.methodOn : ''}`}
+                  aria-pressed={pg.method === m}
                   onClick={() => set({ method: m })}
                 >
                   {m}
@@ -52,7 +53,7 @@ export function Playground() {
               ))}
             </div>
             <div className={styles.rows}>
-              <button className={`${styles.row} ${pg.creds ? styles.rowOn : ''}`} onClick={() => set({ creds: !pg.creds })}>
+              <button className={`${styles.row} ${pg.creds ? styles.rowOn : ''}`} aria-pressed={pg.creds} onClick={() => set({ creds: !pg.creds })}>
                 <span className={styles.rowText}>
                   <span className={styles.rowTitle}>Include credentials</span>
                   <span className={styles.rowDesc}>send cookies / Authorization (credentials: "include")</span>
@@ -78,7 +79,7 @@ export function Playground() {
                 <Toggle on={acaoOn} danger={acaoDanger} />
               </button>
 
-              <button className={`${styles.row} ${pg.acam ? styles.rowOn : ''}`} onClick={() => set({ acam: !pg.acam })}>
+              <button className={`${styles.row} ${pg.acam ? styles.rowOn : ''}`} aria-pressed={pg.acam} onClick={() => set({ acam: !pg.acam })}>
                 <span className={styles.rowText}>
                   <span className={styles.rowTitleMono}>Access-Control-Allow-Methods</span>
                   <span className={styles.rowDesc}>lists GET, PUT, DELETE</span>
@@ -86,7 +87,7 @@ export function Playground() {
                 <Toggle on={pg.acam} />
               </button>
 
-              <button className={`${styles.row} ${pg.acah ? styles.rowOn : ''}`} onClick={() => set({ acah: !pg.acah })}>
+              <button className={`${styles.row} ${pg.acah ? styles.rowOn : ''}`} aria-pressed={pg.acah} onClick={() => set({ acah: !pg.acah })}>
                 <span className={styles.rowText}>
                   <span className={styles.rowTitleMono}>Access-Control-Allow-Headers</span>
                   <span className={styles.rowDesc}>lists authorization, content-type</span>
@@ -94,7 +95,7 @@ export function Playground() {
                 <Toggle on={pg.acah} />
               </button>
 
-              <button className={`${styles.row} ${pg.acac ? styles.rowOn : ''}`} onClick={() => set({ acac: !pg.acac })}>
+              <button className={`${styles.row} ${pg.acac ? styles.rowOn : ''}`} aria-pressed={pg.acac} onClick={() => set({ acac: !pg.acac })}>
                 <span className={styles.rowText}>
                   <span className={styles.rowTitleMono}>Access-Control-Allow-Credentials</span>
                   <span className={styles.rowDesc}>set to true</span>
@@ -105,7 +106,7 @@ export function Playground() {
           </div>
         </div>
 
-        <div className={styles.verdict} style={{ background: v.allowed ? 'var(--ok)' : 'var(--danger-strong)' }}>
+        <div className={styles.verdict} aria-live="polite" style={{ background: v.allowed ? 'var(--ok)' : 'var(--danger-strong)' }}>
           <div className={styles.verdictHead}>
             <span className={styles.verdictIcon}>{v.allowed ? '✓' : '✗'}</span>
             <span className={styles.verdictTitle}>{v.title}</span>
