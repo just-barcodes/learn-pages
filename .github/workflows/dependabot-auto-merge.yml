@@ -74,6 +74,7 @@ jobs:
             done <<< "$AUTO_MERGE_MAJOR_PACKAGES"
             return 1
           }
+          # Sets hold_reason when a package in a major update is not on the list.
           check_major() {
             held_names=""
             IFS=',' read -ra dependency_names <<< "${DEPENDENCY_NAMES//[$'\n\r ']/}"
@@ -92,7 +93,7 @@ jobs:
             version-update:semver-major) [ "$ECOSYSTEM" = github_actions ] || check_major ;;
             *) hold_reason="Held for review: unknown update type '$UPDATE_TYPE'." ;;
           esac
-          echo "hold-reason=$hold_reason" >> "$GITHUB_OUTPUT"
+          echo "hold-reason=${hold_reason//[$'\n\r']/ }" >> "$GITHUB_OUTPUT"
 
       - name: Hold for review
         if: steps.decide.outputs.hold-reason != ''
