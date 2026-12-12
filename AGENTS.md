@@ -3,11 +3,11 @@
 ## Layout
 
 - `pages/<name>/`: one pnpm workspace per learning page. Each page has its own dependencies, tooling, styling and identity. The folder name is the URL path (`/<name>/`).
-- `pages/<name>/page.json`: page metadata (`title`, `summary`, `audience`, `status`: `live` or `draft`). The landing page is generated from it.
-- `site/`: generator for the landing page and the script that assembles the deployable `dist/`.
+- `pages/<name>/page.json`: page metadata (`title`, `summary`, `audience`). The landing page is generated from it. `drafts` is reserved and cannot be a page name. Folder names use letters, digits, `-` and `_` only, starting with a letter or digit.
+- `site/`: generator for the landing page, the script that assembles the deployable `dist/`, the preview build of one pull request (`build-preview.ts`, run by the Preview workflow) and the merge of previews into `dist/` (`add-previews.ts`, run by Deploy).
 - `pages/<name>/tests/e2e/smoke.spec.ts` (and `site/tests/e2e/smoke.spec.ts`): the browser smoke test, run in light and dark. A new page copies it, its `playwright.config.ts`, the `test:e2e` script and the `@playwright/test` and `@types/node` devDependencies, makes its tsconfig typecheck `tests/` and `playwright.config.ts` (Node types only where needed, never for `src/`), and changes `HEADING`.
 - `docs/page-rules.md`: the twelve rules every page must follow. Read them before changing a page.
-- `.github/`: one CI workflow, one deploy workflow, one Dependabot auto-merge workflow, one Dependabot config for the whole repository.
+- `.github/`: one CI workflow, one deploy workflow, one preview workflow that builds a pull request's preview and starts the deploy, one Dependabot auto-merge workflow, one Dependabot config for the whole repository.
 
 ## Commands
 
@@ -18,6 +18,24 @@ Run from the repository root. pnpm is pinned in `packageManager`; run it through
 - Before the first `test:e2e`, install Chromium once per workspace: `corepack pnpm --dir <workspace> exec playwright install chromium` (see README.md).
 - `corepack pnpm build`: build every workspace, then assemble `dist/` (landing page at the root, each page in `dist/<name>/`).
 - `corepack pnpm --filter <package name> run <script>`: run one script in one workspace, for example `dev`.
+
+## Previews
+
+`main` is the live site. A page change is reviewed on a preview before it merges.
+
+1. Open a pull request from a branch of this repository and add the label `preview`. Forks and Dependabot get no preview.
+2. Every page the pull request adds or changes under `pages/` is deployed to `/drafts/<name>/`. A deleted page gets no preview. If another open preview pull request already has that folder, this one gets `/drafts/<name>-pr<N>/`; between two new ones, the lower number gets the plain name. The URL stays the same while the pull request is open.
+3. Review at `https://learn.rupprechter.ch/drafts/<name>/?v=<short sha>`. The query string bypasses the browser's HTML cache (observed: `cache-control: max-age=600` on HTML). `/drafts/` lists the previews with their pull request, head sha and link. A preview that fails to build is listed as broken. A pull request whose build has not finished yet appears after its first build.
+4. Check what is deployed with `<meta name="build" content="<commit sha>">` in every generated HTML page: the pull request head for a preview, `main` for everything else.
+5. Give feedback on the pull request. Merging publishes the page at `/<name>/`.
+
+How it runs: the Preview workflow builds the pull request's changed pages in a pull request run (read-only token, no cache) and uploads them as an artifact, then starts Deploy on `main`. Deploy runs no pull request code. It builds `main`, downloads each open preview's artifact as untrusted data, checks it and adds it under `/drafts/`. A bad preview is listed as broken and never stops the live deploy. A pull request without a usable artifact keeps its folder name, listed as broken; the folder serves nothing (or the live stub) until the next build. Artifacts expire after 90 days; push to the pull request to rebuild. Only the newest artifact of the pull request head is tried. A preview over 100 MB unpacked, or past 500 MB for all previews together, is not used, and the preview step stops starting downloads so that it ends within 8 minutes.
+
+Folders are recorded in the deployed `drafts/previews.json`. Deploy reads it when a preview pull request is open. If the read fails or the record does not validate, Deploy fails rather than move previews to other folders, and the live site keeps its last version. To deploy anyway, remove the `preview` label from every open pull request. Changing the `Preview` fields must keep the deployed record readable. Changing the `report.json` format of the artifact breaks open previews until their pull requests are pushed again.
+
+Every HTML page under `/drafts/` is `noindex`, and `robots.txt` disallows the folder. For a live page without a working preview, `/drafts/<name>/` forwards to `/<name>/`.
+
+The build fails if a live page ships a non-HTML file, other than a favicon, whose name is not content-hashed, or if its HTML references one or uses an absolute local path. Assets are cached for hours, so only hashed names are safe. Import images and data from code so Vite hashes them; keep them out of `public/`. In a preview, the same problem marks the preview broken.
 
 ## Rules of work
 

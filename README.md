@@ -6,14 +6,25 @@ Interactive learning pages, one technical topic each, in one repository.
 
 Each page lives in `pages/<name>/` and is served at `/<name>/`. The landing page at `/` is generated from each page's `page.json`.
 
+### Previews
+
+`main` is the live site. To review a new page or a change before it is public:
+
+1. Open a pull request from a branch of this repository and add the label `preview`.
+2. Review at `https://learn.rupprechter.ch/drafts/<name>/?v=<short sha>`. The query string bypasses the browser's HTML cache. [`/drafts/`](https://learn.rupprechter.ch/drafts/) lists the previews, including broken ones. If another preview pull request already has the page, this one is at `/drafts/<name>-pr<N>/`.
+3. Check the deployed commit with `<meta name="build" content="<commit sha>">`, present in every generated HTML page.
+4. Give feedback on the pull request. Merging publishes the page.
+
+Previews are `noindex`, disallowed in `robots.txt` and not linked from the landing page.
+
 ## Layout
 
 ```
 pages/<name>/        one pnpm workspace per page, with its own styling and identity
-site/                landing page generator and assembly of the deployable output
+site/                landing page generator, assembly of the deployable output, preview build and merge
 docs/page-rules.md   the twelve rules for every page
 AGENTS.md            instructions for agents
-.github/             CI, deploy and Dependabot for the whole repository
+.github/             CI, deploy, preview and Dependabot for the whole repository
 ```
 
 ## Development
@@ -45,7 +56,9 @@ corepack pnpm --dir site exec playwright install chromium
 
 ## Deployment
 
-A push to `main` runs the checks, builds every page and deploys `dist/` with GitHub Pages from Actions.
+A push to `main` runs the checks, builds every page and deploys `dist/` with GitHub Pages from Actions. The same deploy adds the previews of open pull requests labeled `preview` under `/drafts/`. The Preview workflow builds each preview in its pull request run and starts the deploy when such a pull request changes, closes or loses the label. Deploy runs no pull request code.
+
+The build fails if a page ships a file, other than a favicon, whose name is not content-hashed, or if its HTML references one or uses an absolute local path. Assets are cached for hours, so only hashed names are safe.
 
 Dependabot updates merge on their own once CI passes: every minor and patch update, majors of GitHub Actions except the deploy-path ones, and majors of the dev and test tools on the auto-merge list in `.github/workflows/dependabot-auto-merge.yml`. Security updates follow the same rule. After merging, that workflow starts Deploy itself, because a merge made with `GITHUB_TOKEN` does not trigger the push event. Everything else, and any allowed update whose CI fails, is held for review with the `needs-review` label and a comment; a manual merge deploys through the normal push.
 

@@ -2,7 +2,7 @@
   "name": "site",
   "private": true,
   "type": "module",
-  "description": "Landing page, generated from each page's page.json.",
+  "description": "Landing page generator, assembly of the deployable output, preview build and merge.",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\"",

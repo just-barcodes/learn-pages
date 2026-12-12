@@ -3,6 +3,7 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # Also started by the Preview workflow when a preview pull request changes.
   workflow_dispatch:
 
 permissions:
@@ -18,12 +19,22 @@ jobs:
     name: CI
     uses: ./.github/workflows/ci.yml
 
+  # Builds the live site and adds the previews of open pull requests labeled preview.
+  # Runs no pull request code: previews are built by the Preview workflow in pull request runs
+  # and downloaded here as untrusted data. A preview problem never stops the live deploy.
   build:
     name: Build
     needs: ci
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -31,6 +42,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - run: node site/src/add-previews.ts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SITE_URL: https://learn.rupprechter.ch
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

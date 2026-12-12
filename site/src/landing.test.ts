@@ -8,25 +8,33 @@ const page: PageMeta = {
   title: "Example <b>",
   summary: "Shows a & b.",
   audience: "Developers",
-  status: "live",
 };
+const validMeta = { title: "T", summary: "S", audience: "A" };
 
 test("lists each page with a relative link and escaped text", () => {
   const html = renderLanding([page]);
   assert.match(html, /<a href="\.\/learn-example\/">Example &lt;b&gt;<\/a>/);
   assert.match(html, /Shows a &amp; b\./);
   assert.match(html, /For: Developers/);
-  assert.doesNotMatch(html, /class="status"/);
 });
 
-test("marks draft pages", () => {
-  const html = renderLanding([{ ...page, status: "draft" }]);
-  assert.match(html, /<span class="status">draft<\/span>/);
+test("does not link the preview index", () => {
+  assert.doesNotMatch(renderLanding([page]), /drafts/);
 });
 
-test("rejects metadata with a missing field or an unknown status", () => {
-  const valid = { title: "T", summary: "S", audience: "A", status: "live" };
-  assert.equal(parseMeta("x", valid).slug, "x");
-  assert.throws(() => parseMeta("x", { ...valid, summary: "" }), /"summary"/);
-  assert.throws(() => parseMeta("x", { ...valid, status: "done" }), /"status"/);
+test("accepts valid metadata and rejects a missing field", () => {
+  assert.equal(parseMeta("x", validMeta).slug, "x");
+  assert.throws(() => parseMeta("x", { ...validMeta, summary: "" }), /"summary"/);
+});
+
+test("rejects the reserved page name drafts", () => {
+  assert.throws(() => parseMeta("drafts", validMeta), /reserved/);
+});
+
+test("rejects a page name that cannot be a folder under drafts/", () => {
+  assert.throws(() => parseMeta("learn.v2", validMeta), /letters, digits/);
+});
+
+test("rejects the removed status field", () => {
+  assert.throws(() => parseMeta("x", { ...validMeta, status: "draft" }), /"status" was removed/);
 });
