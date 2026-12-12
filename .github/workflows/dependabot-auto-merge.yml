@@ -7,14 +7,16 @@ name: Dependabot auto-merge
 # What merges without review:
 #   - every patch and minor update, any package, any ecosystem
 #   - every major update of a GitHub Action
-#   - major updates of the packages in AUTO_MERGE_MAJORS below
-# Everything else waits for Sam, labelled needs-review: for example majors of
-# react, react-dom, vite, @vitejs/plugin-react and @fontsource/*.
+#   - major updates of the packages in AUTO_MERGE_MAJOR_PACKAGES below
+# Every other major, and any update of unknown type, is held for review with
+# the needs-review label.
 # A grouped pull request merges only if every package in it is allowed.
+# Security updates take the same path.
 
 env:
-  # Dev and test tooling whose majors may merge on their own. One name or glob per line.
-  AUTO_MERGE_MAJORS: |
+  # The auto-merge list: dev and test tooling whose majors merge without review.
+  # Matched by package name, one name or glob per line.
+  AUTO_MERGE_MAJOR_PACKAGES: |
     @types/*
     oxlint
     oxlint-tsgolint
@@ -59,54 +61,54 @@ jobs:
       - name: Decide
         id: decide
         env:
-          NAMES: ${{ steps.metadata.outputs.dependency-names }}
+          DEPENDENCY_NAMES: ${{ steps.metadata.outputs.dependency-names }}
           UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
           DEPENDENCY_TYPE: ${{ steps.metadata.outputs.dependency-type }}
           ECOSYSTEM: ${{ steps.metadata.outputs.package-ecosystem }}
         run: |
-          echo "$NAMES: $UPDATE_TYPE ($DEPENDENCY_TYPE, $ECOSYSTEM)"
-          reason=""
-          held=""
+          echo "$DEPENDENCY_NAMES: $UPDATE_TYPE ($DEPENDENCY_TYPE, $ECOSYSTEM)"
+          is_allowed_major() {
+            while read -r pattern; do
+              # Unquoted on purpose: the pattern is a glob.
+              [ -n "$pattern" ] && [[ "$1" == $pattern ]] && return 0
+            done <<< "$AUTO_MERGE_MAJOR_PACKAGES"
+            return 1
+          }
+          check_major() {
+            held_names=""
+            IFS=',' read -ra dependency_names <<< "${DEPENDENCY_NAMES// /}"
+            for name in "${dependency_names[@]}"; do
+              is_allowed_major "$name" || held_names="${held_names:+$held_names, }$name"
+            done
+            if [ ${#dependency_names[@]} -eq 0 ]; then
+              hold_reason="Held for review: major update with no package names."
+            elif [ -n "$held_names" ]; then
+              hold_reason="Held for review: major update that includes $held_names, not on the auto-merge list."
+            fi
+          }
+          hold_reason=""
           case "$UPDATE_TYPE" in
             version-update:semver-minor | version-update:semver-patch) ;;
-            version-update:semver-major)
-              if [ "$ECOSYSTEM" != github_actions ]; then
-                IFS=',' read -ra names <<< "$NAMES"
-                for name in "${names[@]}"; do
-                  name="${name// /}"
-                  allowed=false
-                  while read -r pattern; do
-                    # Unquoted on purpose: the pattern is a glob.
-                    if [ -n "$pattern" ] && [[ "$name" == $pattern ]]; then allowed=true; fi
-                  done <<< "$AUTO_MERGE_MAJORS"
-                  [ "$allowed" = true ] || held="${held:+$held, }$name"
-                done
-                [ -z "$held" ] || reason="Waits for review: major update of $held, not on the auto-merge list."
-              fi ;;
-            *) reason="Waits for review: update type '$UPDATE_TYPE' is unknown." ;;
+            version-update:semver-major) [ "$ECOSYSTEM" = github_actions ] || check_major ;;
+            *) hold_reason="Held for review: unknown update type '$UPDATE_TYPE'." ;;
           esac
-          if [ -n "$reason" ]; then
-            echo "merge=false" >> "$GITHUB_OUTPUT"
-            echo "reason=$reason" >> "$GITHUB_OUTPUT"
-          else
-            echo "merge=true" >> "$GITHUB_OUTPUT"
-          fi
+          echo "hold-reason=$hold_reason" >> "$GITHUB_OUTPUT"
 
       - name: Hold for review
-        if: steps.decide.outputs.merge == 'false'
+        if: steps.decide.outputs.hold-reason != ''
         env:
-          REASON: ${{ steps.decide.outputs.reason }}
+          HOLD_REASON: ${{ steps.decide.outputs.hold-reason }}
         run: |
-          echo "$REASON"
-          labels=$(gh pr view "$PR" --json labels --jq '.labels[].name')
-          if ! grep -qx needs-review <<< "$labels"; then
-            gh label create needs-review --color d93f0b --description "Waits for a manual review" --force
-            gh pr edit "$PR" --add-label needs-review
-            gh pr comment "$PR" --body "$REASON"
+          echo "$HOLD_REASON"
+          gh label create needs-review --color d93f0b --description "Held for a manual review" --force
+          gh pr edit "$PR" --add-label needs-review
+          # A rebase reruns this workflow; post each reason once.
+          if ! gh pr view "$PR" --json comments --jq '.comments[].body' | grep -qxF "$HOLD_REASON"; then
+            gh pr comment "$PR" --body "$HOLD_REASON"
           fi
 
       - name: Wait for CI, merge, start Deploy
-        if: steps.decide.outputs.merge == 'true'
+        if: steps.decide.outputs.hold-reason == ''
         run: |
           # The CI run for this commit starts with this one; give it a moment to appear.
           for attempt in 1 2 3 4 5 6; do
