@@ -7,7 +7,7 @@
 - `site/`: generator for the landing page and the script that assembles the deployable `dist/`.
 - `pages/<name>/tests/e2e/smoke.spec.ts` (and `site/tests/e2e/smoke.spec.ts`): the browser smoke test, run in light and dark. A new page copies it, its `playwright.config.ts` and the `test:e2e` script, and changes `HEADING`.
 - `docs/page-rules.md`: the twelve rules every page must follow. Read them before changing a page.
-- `.github/`: one CI workflow, one deploy workflow, one Dependabot config for the whole repository.
+- `.github/`: one CI workflow, one deploy workflow, one Dependabot auto-merge workflow, one Dependabot config for the whole repository.
 
 ## Commands
 

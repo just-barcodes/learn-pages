@@ -46,6 +46,8 @@ corepack pnpm --dir pages/<name> exec playwright install chromium
 
 A push to `main` runs the checks, builds every page and deploys `dist/` with GitHub Pages from Actions.
 
+Dependabot minor and patch updates merge on their own once CI passes. The merge workflow then starts Deploy itself, because a merge made with `GITHUB_TOKEN` does not trigger the push event. Majors stay manual.
+
 ## Rules
 
 Every page follows [docs/page-rules.md](docs/page-rules.md).
