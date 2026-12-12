@@ -1,0 +1,365 @@
+.demo {
+  position: relative;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px 24px 20px;
+  margin-bottom: 30px;
+}
+
+.coachOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  pointer-events: none;
+  animation: popIn 0.35s ease;
+}
+.coachHint {
+  position: absolute;
+  top: 18px;
+  right: 150px;
+  z-index: 6;
+  font: 800 21px var(--font-mono);
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  pointer-events: none;
+  white-space: nowrap;
+  animation:
+    popIn 0.5s ease,
+    shakeX 1.25s ease-in-out infinite;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.modeToggle {
+  display: inline-flex;
+  background: var(--inset-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+}
+.mode {
+  cursor: pointer;
+  padding: 7px 15px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12.5px;
+  font-family: inherit;
+  background: transparent;
+  color: var(--fg-muted);
+  transition: all 0.2s;
+}
+.modeOn {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.stepButtons {
+  display: flex;
+  gap: 10px;
+}
+.restart {
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--node-idle-border);
+  font-weight: 600;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--fg-muted);
+  background: transparent;
+  transition: all 0.2s;
+}
+.restart:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.step {
+  cursor: pointer;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--accent-ink);
+  transition: background 0.2s;
+}
+.step:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.step:disabled {
+  cursor: default;
+  background: var(--surface-raised);
+  color: var(--fg-dim);
+}
+.stepCoach {
+  position: relative;
+  z-index: 6;
+  transform: scale(1.07);
+  animation: pulseRing 1.6s ease-in-out infinite;
+}
+
+/* ---- flow scene ---- */
+.scene {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  min-height: 98px;
+}
+.actor {
+  flex: none;
+  text-align: center;
+}
+.you {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  border: 1.5px solid var(--node-idle-border);
+  transition: border-color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+.actorLabel {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 6px;
+  color: var(--fg-muted);
+}
+.wire {
+  flex: 1;
+  position: relative;
+  align-self: center;
+  height: 64px;
+  min-width: 80px;
+}
+.wireLine {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 3px;
+}
+.wireArrowR,
+.wireArrowL {
+  position: absolute;
+  /* line centre sits at 50% + 1.5px (top:50%, height 3px); centre the 16px-tall
+     arrow on it: 50% + 1.5px - 8px = 50% - 6.5px */
+  top: calc(50% - 6.5px);
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+.wireArrowR {
+  right: 0;
+  border-left: 13px solid;
+}
+.wireArrowL {
+  left: 0;
+  border-right: 13px solid;
+}
+/* "reasoning privately" — a purple round-trip to and from the LLM */
+.thinkLine {
+  position: absolute;
+  left: 57%;
+  right: 2px;
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--purple) 0 8px,
+    transparent 8px 15px
+  );
+}
+.thinkLineTop {
+  top: calc(50% - 8px);
+  animation: dashR 0.7s linear infinite;
+}
+.thinkLineBottom {
+  top: calc(50% + 5px);
+  animation: dashL 0.7s linear infinite;
+}
+.thinkArrowIn {
+  position: absolute;
+  right: 0;
+  top: calc(50% - 13.5px);
+  width: 0;
+  height: 0;
+  border-top: 5.5px solid transparent;
+  border-bottom: 5.5px solid transparent;
+  border-left: 10px solid var(--purple);
+}
+.thinkArrowOut {
+  position: absolute;
+  left: 57%;
+  top: calc(50% - 0.5px);
+  width: 0;
+  height: 0;
+  border-top: 5.5px solid transparent;
+  border-bottom: 5.5px solid transparent;
+  border-right: 10px solid var(--purple);
+}
+
+.chip {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 230px;
+  z-index: 2;
+}
+.chipMid {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.chipText {
+  display: block;
+  text-align: center;
+  font: 500 10.5px var(--font-mono);
+  background: var(--inset-bg);
+  border: 1px solid var(--accent);
+  color: var(--chip-neutral-fg);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.scratch {
+  margin-top: 7px;
+  font: 600 9px var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px dashed var(--node-idle-border);
+  border-radius: 6px;
+  padding: 3px 7px;
+  transition: all 0.3s;
+}
+
+/* ---- caption ---- */
+.caption {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fg);
+  font-weight: 600;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+/* ---- token meter ---- */
+.meterHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  margin-bottom: 7px;
+}
+.meterTrack {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--inset-bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.meterFill {
+  height: 100%;
+  border-radius: 6px;
+  transition:
+    width 0.4s ease,
+    background 0.4s;
+}
+
+/* ---- stacked blocks ---- */
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+.block {
+  border: 1px solid;
+  border-left-width: 3px;
+  border-radius: 0 9px 9px 0;
+  padding: 10px 14px;
+  transition: opacity 0.3s;
+  animation: popIn 0.3s ease-out;
+}
+.blockHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+.blockTag {
+  font: 700 10.5px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.blockMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.droppedBadge {
+  font: 800 12.5px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--coral);
+  border-radius: 7px;
+  padding: 5px 12px;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.28);
+}
+.blockTok {
+  font: 500 10px var(--font-mono);
+  color: var(--fg-dim);
+}
+.blockText {
+  font: 400 12.5px/1.5 var(--font-mono);
+}
+
+.footnote {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--fg-muted);
+  margin: 22px 0 0;
+}
+
+@media (max-width: 560px) {
+  .demo {
+    padding: 18px 15px;
+  }
+  .coachHint {
+    top: 12px;
+    right: 16px;
+    font-size: 17px;
+  }
+  .chip {
+    max-width: 190px;
+  }
+  .chipText {
+    font-size: 10px;
+  }
+}

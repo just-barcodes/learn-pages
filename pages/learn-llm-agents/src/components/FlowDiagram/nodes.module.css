@@ -1,0 +1,55 @@
+.circle,
+.square {
+  background: var(--surface-raised);
+  border: 1.5px solid var(--node-idle-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  transition: border-color 0.3s;
+}
+.circle {
+  border-radius: 50%;
+}
+.square {
+  border-radius: 14px;
+}
+
+.llmLabel {
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.guard {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--panel-bg);
+  border: 1.5px solid var(--node-idle-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  margin: 0 auto;
+  transition: border-color 0.3s;
+}
+.guardLabel {
+  font-size: 9.5px;
+  font-weight: 600;
+  margin-top: 5px;
+  color: var(--fg-dim);
+  letter-spacing: 0.03em;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 6px;
+  color: var(--fg-muted);
+}
+.sub {
+  font-size: 10.5px;
+  color: var(--fg-dim);
+}

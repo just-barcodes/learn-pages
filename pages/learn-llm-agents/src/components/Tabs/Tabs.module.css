@@ -1,0 +1,45 @@
+.tablist {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 24px 0 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  box-sizing: border-box;
+  cursor: pointer;
+  padding: 11px 18px;
+  border-radius: 10px 10px 0 0;
+  font-weight: 700;
+  font-size: 13.5px;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  transform: translateY(1px);
+  transition: all 0.2s;
+}
+.tab:hover {
+  color: var(--accent);
+}
+
+.tabActive {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.tabActive:hover {
+  color: var(--accent-ink);
+}
+
+@media (max-width: 560px) {
+  .tablist {
+    gap: 5px;
+  }
+  .tab {
+    padding: 9px 12px;
+    font-size: 12.5px;
+  }
+}
