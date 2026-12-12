@@ -16,11 +16,21 @@ updates:
       semver-minor-days: 7
       semver-patch-days: 3
     groups:
-      # One pull request for all minor and patch updates; each major gets its own.
+      # One pull request for all minor and patch updates; each other major gets its own.
       minor-and-patch:
         update-types:
           - minor
           - patch
+      # React majors and their types arrive together, so the auto-merge rule
+      # holds them as one (@types/* alone would auto-merge).
+      react-majors:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
+        update-types:
+          - major
 
   - package-ecosystem: github-actions
     directory: /

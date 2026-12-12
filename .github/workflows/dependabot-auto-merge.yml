@@ -76,9 +76,9 @@ jobs:
           }
           check_major() {
             held_names=""
-            IFS=',' read -ra dependency_names <<< "${DEPENDENCY_NAMES// /}"
+            IFS=',' read -ra dependency_names <<< "${DEPENDENCY_NAMES//[$'\n\r ']/}"
             for name in "${dependency_names[@]}"; do
-              is_allowed_major "$name" || held_names="${held_names:+$held_names, }$name"
+              is_allowed_major "$name" || held_names="${held_names:+$held_names, }${name:-(empty name)}"
             done
             if [ ${#dependency_names[@]} -eq 0 ]; then
               hold_reason="Held for review: major update with no package names."
