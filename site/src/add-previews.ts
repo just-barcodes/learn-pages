@@ -39,6 +39,8 @@ const GH_MAX_OUTPUT_BYTES = 64 * 1024 * 1024;
 // this script ends within it and the live deploy finishes within the Deploy job's timeout.
 const DEADLINE_MS = 8 * 60 * 1000;
 const startedAt = Date.now();
+const FOLDER_RECORD_WARNING =
+  "The record of preview folders could not be read, so previews were given new folders. Their URLs may have moved.";
 
 interface Download {
   report: BuildReport;
@@ -145,8 +147,15 @@ async function main(): Promise<void> {
   const liveSha = currentCommit();
   const pullRequests = openPreviewPullRequests();
   if (pullRequests?.length === 0) return;
-  // Throws if the folder record cannot be read, so Deploy fails instead of moving folders.
-  const previous = await fetchDeployedPreviews(siteUrl);
+  let previous: Preview[] = [];
+  let warning: string | undefined;
+  try {
+    previous = await fetchDeployedPreviews(siteUrl);
+  } catch (error) {
+    // The live site still deploys. Previews get folders as if none existed, so URLs may move.
+    warning = FOLDER_RECORD_WARNING;
+    console.log(`::warning::add-previews: ${warning} ${loggable(String(error))}`);
+  }
   const builds = pullRequests === null ? null : downloadBuilds(pullRequests);
   const artifactDirs = new Map((builds ?? []).map((build) => [build.pr.number, build.artifactDir]));
   const entries = planPreviews(builds, previous, liveSlugs).map((preview) => {
@@ -156,7 +165,7 @@ async function main(): Promise<void> {
       builtDir: artifactDir === undefined ? undefined : join(artifactDir, ARTIFACT_PAGES_DIR, preview.slug),
     };
   });
-  logPreviews(addPreviews({ rootDist, entries, liveSlugs, liveSha }));
+  logPreviews(addPreviews({ rootDist, entries, liveSlugs, liveSha, warning }));
 }
 
 function logPreviews(previews: Preview[]): void {

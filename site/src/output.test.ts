@@ -71,14 +71,14 @@ function assembledSite(t: TestContext) {
     read: (...parts: string[]) => readFileSync(join(rootDist, ...parts), "utf8"),
     exists: (...parts: string[]) => existsSync(join(rootDist, ...parts)),
     /** Run addPreviews with a built folder for every preview whose status is ok. */
-    addPreviews: (previews: Preview[]) => {
+    addPreviews: (previews: Preview[], warning?: string) => {
       const entries = previews.map((preview) => {
         if (preview.status !== "ok") return { preview };
         const dir = join(previewsDir, String(preview.prNumber), preview.slug);
         writeBuiltPage(dir);
         return { preview, builtDir: dir };
       });
-      return addPreviews({ rootDist, entries, liveSlugs: LIVE_SLUGS, liveSha: LIVE_SHA });
+      return addPreviews({ rootDist, entries, liveSlugs: LIVE_SLUGS, liveSha: LIVE_SHA, warning });
     },
   };
 }
@@ -130,6 +130,14 @@ test("serves a new page's preview at drafts/<target>/ with noindex and the pull 
   assert.ok(!site.exists("learn-new"), "a preview is never served at the root");
   assert.deepEqual(JSON.parse(site.read("drafts", "previews.json")), [preview]);
   assert.match(site.read("drafts", "index.html"), /\.\/learn-new\/\?v=fedcba9/);
+});
+
+test("a warning is shown in the drafts index and the previews are still served", (t) => {
+  const site = assembledSite(t);
+  assemble(site.options);
+  site.addPreviews([makePreview({})], "Folders moved.");
+  assert.match(site.read("drafts", "index.html"), /<strong>Warning:<\/strong> Folders moved\./);
+  assert.ok(site.exists("drafts", "learn-live", "index.html"));
 });
 
 test("a preview of a live page replaces its stub; other live pages keep theirs", (t) => {

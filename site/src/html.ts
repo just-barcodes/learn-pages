@@ -86,7 +86,7 @@ function renderPreviewRow(preview: Preview): string {
 }
 
 /** Index at drafts/ listing every preview of an open pull request. */
-export function renderDraftsIndex(previews: Preview[]): string {
+export function renderDraftsIndex(previews: Preview[], warning?: string): string {
   const content =
     previews.length === 0
       ? "    <p>No open previews. Label a pull request <code>preview</code> to get one.</p>"
@@ -98,5 +98,6 @@ export function renderDraftsIndex(previews: Preview[]): string {
 ${previews.map(renderPreviewRow).join("\n")}
       </tbody>
     </table>`;
-  return renderDocument("Previews", `    <h1>Previews</h1>\n${content}`);
+  const notice = warning === undefined ? "" : `    <p role="alert"><strong>Warning:</strong> ${escapeHtml(warning)}</p>\n`;
+  return renderDocument("Previews", `    <h1>Previews</h1>\n${notice}${content}`);
 }

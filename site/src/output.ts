@@ -25,9 +25,9 @@ function writeHtml(path: string, html: string, tags: string[]): void {
   writeFileSync(path, injectHead(html, tags));
 }
 
-function writeDraftsIndex(rootDist: string, previews: Preview[], liveSha: string): void {
+function writeDraftsIndex(rootDist: string, previews: Preview[], liveSha: string, warning?: string): void {
   const drafts = join(rootDist, DRAFTS_DIR);
-  writeHtml(join(drafts, "index.html"), renderDraftsIndex(previews), [buildMarker(liveSha)]);
+  writeHtml(join(drafts, "index.html"), renderDraftsIndex(previews, warning), [buildMarker(liveSha)]);
   writeFileSync(join(drafts, PREVIEWS_FILE), `${JSON.stringify(previews, null, 2)}\n`);
 }
 
@@ -80,6 +80,8 @@ export interface AddPreviewsOptions {
   /** Slugs of live pages, whose stub must come back if their preview fails here. */
   liveSlugs: Set<string>;
   liveSha: string;
+  /** Shown at the top of the /drafts/ index. */
+  warning?: string;
 }
 
 function servePreview(targetDir: string, preview: Preview, builtDir: string): void {
@@ -102,7 +104,7 @@ function writeStub(rootDist: string, slug: string, liveSha: string): void {
  * drafts/<target>/; a failed one leaves the live page's stub there. Every preview HTML file gets
  * noindex and a build marker with the pull request head sha. Only drafts/ is written.
  */
-export function addPreviews({ rootDist, entries, liveSlugs, liveSha }: AddPreviewsOptions): Preview[] {
+export function addPreviews({ rootDist, entries, liveSlugs, liveSha, warning }: AddPreviewsOptions): Preview[] {
   const listed = entries.map(({ preview, builtDir }): Preview => {
     if (preview.status !== "ok" || builtDir === undefined) return markBroken(preview);
     const targetDir = join(rootDist, DRAFTS_DIR, preview.target);
@@ -117,6 +119,6 @@ export function addPreviews({ rootDist, entries, liveSlugs, liveSha }: AddPrevie
       return markBroken(preview);
     }
   });
-  writeDraftsIndex(rootDist, listed, liveSha);
+  writeDraftsIndex(rootDist, listed, liveSha, warning);
   return listed;
 }

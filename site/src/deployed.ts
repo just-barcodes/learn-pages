@@ -23,8 +23,8 @@ async function fetchOnce(url: string): Promise<Preview[]> {
 /**
  * Previews of the current deployment, from its drafts/previews.json. This file is the only
  * record of which folder each preview owns. Empty only if there is none yet (404). Any other
- * failure, including a record that does not validate, is retried, then thrown, so a failed read
- * never moves a preview to another folder.
+ * failure, including a record that does not validate, is retried, then thrown. The caller
+ * decides what a failed read means for the folders.
  */
 export async function fetchDeployedPreviews(
   siteUrl: string,

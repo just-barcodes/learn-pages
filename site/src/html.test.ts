@@ -54,3 +54,9 @@ test("the index says so when there are no previews", () => {
   assert.match(html, /No open previews/);
   assert.doesNotMatch(html, /<table>/);
 });
+
+test("the index shows a warning, escaped, above the list", () => {
+  const html = renderDraftsIndex([preview], "URLs <moved>");
+  assert.match(html, /<p role="alert"><strong>Warning:<\/strong> URLs &lt;moved&gt;<\/p>\n    <table>/);
+  assert.doesNotMatch(renderDraftsIndex([preview]), /Warning/);
+});
