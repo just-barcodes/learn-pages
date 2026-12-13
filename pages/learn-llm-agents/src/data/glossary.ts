@@ -1,3 +1,5 @@
+import { protocolHost } from './sources.ts';
+
 /**
  * Glossary of terms surfaced as hover tooltips throughout the page.
  * Keyed by a short slug used in <Term term="…"> markers.
@@ -65,13 +67,11 @@ export const glossary = {
   },
   mcp: {
     title: 'MCP · Model Context Protocol',
-    definition:
-      'An open standard (Anthropic, 2024) that lets any tool or data source describe itself to any agent the same way, like USB-C for tools. Servers expose tools, resources, and prompts over JSON-RPC; the agent discovers and calls them uniformly.',
+    definition: `An open standard (created by Anthropic in 2024, now hosted by ${protocolHost.mcp}) that lets any tool or data source describe itself to any agent the same way, like USB-C for tools. Servers expose tools, resources, and prompts over JSON-RPC; the agent discovers and calls them uniformly.`,
   },
   a2a: {
     title: 'A2A · Agent2Agent',
-    definition:
-      'An open protocol (Google, 2025) for agents built by different teams or vendors to talk to each other: discover one another’s skills, hand off tasks, and exchange results over HTTP/JSON. Where MCP connects an agent to tools, A2A connects agents to agents.',
+    definition: `An open protocol (created by Google in 2025, now hosted by ${protocolHost.a2a}) for agents built by different teams or vendors to talk to each other: discover one another’s skills, hand off tasks, and exchange results over HTTP (JSON-RPC, gRPC or REST). Where MCP connects an agent to tools, A2A connects agents to agents.`,
   },
   guardrails: {
     title: 'Guardrails',

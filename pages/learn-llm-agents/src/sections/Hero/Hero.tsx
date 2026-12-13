@@ -1,6 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Term } from '../../components/glossary/Term.tsx';
 import { LlmGlyph } from '../../components/FlowDiagram/icons.tsx';
+import page from '../../../page.json';
+import { sources } from '../../data/sources.ts';
+import text from '../../styles/text.module.css';
 import { useTicker } from '../../hooks/useTicker.ts';
 import styles from './Hero.module.css';
 
@@ -101,6 +104,17 @@ export function Hero() {
         An agent is a large language model (LLM) plus some software around it. The
         language model does exactly one thing: it reads text and writes text. Software
         such as “tools” is built around that.
+      </p>
+      <p className={`${styles.framing} ${text.linksInMutedText}`}>
+        Audience: {page.audience} Covers the{' '}
+        <a href={sources.mcpSpec.href}>{sources.mcpSpec.label}</a> and the{' '}
+        <a href={sources.a2aSpec.href}>{sources.a2aSpec.label}</a>.
+      </p>
+      <p className={`${styles.framing} ${text.linksInMutedText}`}>
+        Not covered here: <a href={sources.fineTuning.href}>fine-tuning</a> a model on
+        your own data, <a href={sources.agentEvals.href}>evaluating agents</a> in depth,{' '}
+        <a href={sources.agentFrameworks.href}>agent frameworks</a>, and{' '}
+        <a href={sources.agentMemory.href}>memory</a> that lasts across conversations.
       </p>
 
       <div className={styles.core}>

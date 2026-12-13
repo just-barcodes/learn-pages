@@ -11,6 +11,8 @@ import {
 } from '../../components/FlowDiagram/icons.tsx';
 import text from '../../styles/text.module.css';
 import panel from './ToolsPanel.module.css';
+import { SourceLinks } from '../../components/SourceLinks/SourceLinks.tsx';
+import { protocolHost, sources } from '../../data/sources.ts';
 import { RELATED_STANDARDS } from './protocolsData.ts';
 import styles from './ProtocolsPanel.module.css';
 
@@ -40,7 +42,7 @@ export function ProtocolsPanel() {
             <Term term="mcp">MCP</Term> · agent ↔ tools
           </div>
           <div className={styles.protocolMeta}>
-            Model Context Protocol · Anthropic, 2024
+            Model Context Protocol · Anthropic, 2024 · now at {protocolHost.mcp}
           </div>
           <p className={styles.protocolBody}>
             One standard way for a tool or data source to describe itself to any agent,
@@ -52,6 +54,9 @@ export function ProtocolsPanel() {
             Solves the M×N problem: wrap a service as an MCP server once, and every
             MCP-aware agent can use it.
           </p>
+          <SourceLinks
+            links={[sources.mcpSpec, sources.mcpAnnouncement, sources.mcpGovernance]}
+          />
         </div>
 
         <div className={styles.protocol}>
@@ -61,16 +66,22 @@ export function ProtocolsPanel() {
             </InlineIcon>
             <Term term="a2a">A2A</Term> · agent ↔ agent
           </div>
-          <div className={styles.protocolMeta}>Agent2Agent · Google, 2025</div>
+          <div className={styles.protocolMeta}>
+            Agent2Agent · Google, 2025 · now at {protocolHost.a2a}
+          </div>
           <p className={styles.protocolBody}>
             A standard for agents built by <em>different</em> teams or vendors to work
             together: publish an Agent Card, discover each other, hand off a task, and
-            exchange results over plain HTTP/JSON, without sharing code or memory.
+            exchange results over HTTP (JSON-RPC, gRPC or REST), without sharing code or
+            memory.
           </p>
           <p className={styles.protocolNote}>
             Where MCP hooks an agent up to tools, A2A lets one agent delegate to another
             as a peer.
           </p>
+          <SourceLinks
+            links={[sources.a2aSpec, sources.a2aAnnouncement, sources.a2aGovernance]}
+          />
         </div>
       </div>
 
@@ -81,6 +92,7 @@ export function ProtocolsPanel() {
             <div className={panel.exampleIcon}>{STANDARD_ICONS[s.name]}</div>
             <div className={panel.exampleName}>{s.name}</div>
             <div className={panel.exampleDesc}>{s.desc}</div>
+            <SourceLinks links={s.sourceLinks} className={styles.relatedSources} />
           </div>
         ))}
       </div>

@@ -47,3 +47,9 @@
   color: var(--fg-dim);
   margin: 0;
 }
+
+/* Sources in the small related-standard cards: 12px, near their 11.5px descriptions
+   and at the design guide's minimum for small text. The p selector outranks text.note. */
+p.relatedSources {
+  font-size: 12px;
+}

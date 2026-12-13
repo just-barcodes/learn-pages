@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { Term } from '../../components/glossary/Term.tsx';
+import { SourceLinks } from '../../components/SourceLinks/SourceLinks.tsx';
+import { sources } from '../../data/sources.ts';
 import { FlowDiagram, type FlowNode } from '../../components/FlowDiagram/FlowDiagram.tsx';
 import {
   HarnessNode,
@@ -86,13 +88,22 @@ export function ToolsPanel() {
         ))}
       </div>
 
-      <p className={text.small}>
-        The pattern is always the same: the model writes a request in a fixed format, the
-        harness runs the real thing, the result comes back as text. Change the tools and
-        you change what the agent can do, without touching the model. How does the model
-        know which tools exist? The harness tells it up front, in the{' '}
-        <Term term="sysprompt">system prompt</Term>.
-      </p>
+      <div className={text.withNote}>
+        <p className={text.small}>
+          The pattern is always the same: the model writes a request in a fixed format,
+          the harness runs the real thing, the result comes back as text. Change the tools
+          and you change what the agent can do, without touching the model. How does the
+          model know which tools exist? The harness tells it up front, in the{' '}
+          <Term term="sysprompt">system prompt</Term>.
+        </p>
+        <p className={text.note}>
+          Simplified: model APIs such as Anthropic’s and OpenAI’s take the tool list in a
+          separate <code>tools</code> parameter of the request, next to the messages. The
+          provider then turns it into system-prompt text in a format the model was trained
+          on.
+        </p>
+        <SourceLinks links={[sources.anthropicToolUse, sources.openaiFunctionCalling]} />
+      </div>
 
       <FlowDiagram
         title={

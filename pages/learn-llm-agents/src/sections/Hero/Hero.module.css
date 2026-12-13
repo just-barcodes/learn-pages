@@ -21,6 +21,16 @@
   margin: 0 auto;
 }
 
+/* Audience, version and scope lines: framing, set below the 16-19px intro so the
+   intro leads. --fg-muted keeps 4.5:1 on --bg. */
+.framing {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  max-width: 640px;
+  margin: 14px auto 0;
+}
+
 /* ---- animated core ---- */
 .core {
   max-width: 760px;
