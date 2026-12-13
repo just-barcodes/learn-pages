@@ -51,7 +51,7 @@ When a change is meant to alter how a page looks (a page PR, a new page, or a de
 
 The same label also starts a preview deploy (see Previews); a Dependabot pull request gets none. Removing the label also takes the preview down, so keep it while the preview is needed.
 
-On a Dependabot pull request, auto-merge stops once someone else pushes to it, so merge it by hand after step 3.
+On a Dependabot pull request, auto-merge stops once someone else pushes to it, so merge it by hand after step 3. A Playwright update comes in its own pull request; if it changes the screenshots, CI holds it until its baselines are updated this way.
 
 Never commit baselines taken outside that image.
 
