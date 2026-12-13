@@ -57,7 +57,7 @@ corepack pnpm --dir site exec playwright install chromium
 
 ## Deployment
 
-A push to `main` runs the checks, builds every page and deploys `dist/` with GitHub Pages from Actions. The same deploy adds the previews of open pull requests labeled `preview` under `/drafts/`. The Preview workflow builds each preview in its pull request run and starts the deploy when such a pull request changes, closes or loses the label. Deploy runs no pull request code.
+A push to `main` runs the checks, builds every page and deploys `dist/` with GitHub Pages from Actions. The same deploy adds the previews of open pull requests labeled `preview` under `/drafts/`. The Preview workflow builds each preview in its pull request run and starts the deploy when such a pull request changes, closes without merging or loses the label; a merge deploys through the push to `main`. Deploy runs no pull request code.
 
 The build fails if a page ships a file, other than a favicon, whose name is not content-hashed, or if its HTML references one or uses an absolute local path. Assets are cached for hours, so only hashed names are safe.
 
