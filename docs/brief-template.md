@@ -1,6 +1,6 @@
 # Learning brief template
 
-Copy this to `docs/briefs/<name>.md` and fill it in from Sam's answers before writing any code. Keep it short. See "Learning brief" in [AGENTS.md](../AGENTS.md).
+Copy this to `<name>.md` in the private repository `just-barcodes/learn-briefs` and fill it in from Sam's answers before writing any code. The filled-in brief never goes into this repository. Keep it short. See "Learning brief" in [AGENTS.md](../AGENTS.md) for which parts may appear on the page.
 
 ```markdown
 # Brief: <topic>

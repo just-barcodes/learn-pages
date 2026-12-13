@@ -23,7 +23,7 @@ Previews are `noindex`, disallowed in `robots.txt` and not linked from the landi
 pages/<name>/        one pnpm workspace per page, with its own styling and identity
 site/                landing page generator, assembly of the deployable output, preview build and merge
 docs/page-rules.md   the thirteen rules for every page
-docs/                page briefs, brief template, previews, visual tests
+docs/                brief template, previews, visual tests
 AGENTS.md            instructions for agents
 .github/             CI, deploy, preview and Dependabot for the whole repository
 ```
