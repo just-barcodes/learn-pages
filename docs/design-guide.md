@@ -114,7 +114,7 @@ Do not copy its gaps, listed as of 2026-12-13:
 - No phone layout: the app is zoomed and fixed to the viewport (`src/styles/layout.css`), and its only media query selects the dark theme.
 - Header buttons stay below 44 px on touch screens, and node pill labels are 8.5 px before the page zoom. In light mode `--text-faint` on the page background is about 2.3:1, and white pill text on the data file colour about 3.4:1.
 - Animations ignore `prefers-reduced-motion`, and there is no pre-paint theme script.
-- It predates rules 1 to 3, 9, 11 and 13. The page itself shows no audience (only `page.json` has one, for the landing page), scope, sources, goals, pitfalls or section ids.
+- It predates rules 9, 11 and 13. The page itself shows no goals, pitfalls or section ids.
 
 ## Smells to avoid
 

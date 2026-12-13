@@ -9,3 +9,6 @@ export const SPEC_DEFS: SpecDef[] = [
 
 /** Stable table UUID used across generated metadata. */
 export const TABLE_UUID = "a3f9c1e2-7b44-4d18-9e5a-2c6f0b8d51aa";
+
+/** The Iceberg table format version the explorer models (`format-version` in table metadata). */
+export const TABLE_FORMAT_VERSION = 2;

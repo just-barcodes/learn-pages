@@ -8,8 +8,9 @@ import {
   type TaggedRecord,
 } from "../domain/selectors";
 import { fieldInSchema, SCHEMA_DEFS, type SchemaField } from "../domain/schemas";
-import { SPEC_DEFS, TABLE_UUID } from "../domain/specs";
+import { SPEC_DEFS, TABLE_FORMAT_VERSION, TABLE_UUID } from "../domain/specs";
 import type { DataFile, DataFileBounds, NodeKind, TableState } from "../domain/types";
+import { sources } from "../sources";
 
 type Align = "left" | "right";
 
@@ -55,13 +56,85 @@ export interface Summary {
   links: JumpLink[];
 }
 
+/** A one-line note under the inspector body: the spec section, a simplification, or a v3 change. */
+export interface Note {
+  tag: "Table spec" | "Simplified" | "In v3";
+  text: string;
+  link: { label: string; href: string } | null;
+}
+
 interface Base {
   open: true;
   pillKind: NodeKind;
   pill: string;
   title: string;
   subtitle: string;
+  notes: Note[];
 }
+
+/** A link to the spec section behind the inspected view; the lead-in says how it relates. */
+function tableSpecNote(label: string, href: string, leadIn = "Defined in"): Note {
+  return { tag: "Table spec", text: leadIn, link: { label, href } };
+}
+
+/** Manifests are Avro files; the inspector shows a decoded subset of them. */
+const MANIFEST_AVRO_NOTE: Note = {
+  tag: "Simplified",
+  text: "Decoded from Avro, with a subset of the fields.",
+  link: null,
+};
+
+/** The raw snapshot JSON (advanced) mixes manifest-list fields with the table metadata's snapshot entry. */
+const MANIFEST_LIST_RAW_JSON_NOTE: Note = {
+  tag: "Simplified",
+  text: "Decoded from Avro. Only the manifests come from the manifest list, with a subset of its fields. The snapshot fields around them are a simplified view of the snapshot entry in the table metadata.",
+  link: null,
+};
+
+/** Below advanced, the snapshot view shows only facts from the table metadata's snapshot entry. */
+const MANIFEST_LIST_SNAPSHOT_FACTS_NOTE: Note = {
+  tag: "Simplified",
+  text: "The manifest list is an Avro file. The facts shown here come from the snapshot entry in the table metadata.",
+  link: null,
+};
+
+const METADATA_SUBSET_NOTE: Note = {
+  tag: "Simplified",
+  text: "Shows a subset of the table metadata fields, such as the schemas, partition specs and snapshots.",
+  link: null,
+};
+
+const DATA_SIZE_NOTE: Note = {
+  tag: "Simplified",
+  text: "Data file sizes are scaled down. Iceberg's default target for a data file is 512 MB.",
+  link: { label: "write.target-file-size-bytes", href: sources.writeProperties },
+};
+
+const DELETE_SIZE_NOTE: Note = {
+  tag: "Simplified",
+  text: "File sizes are scaled down.",
+  link: null,
+};
+
+/** The explorer's position delete file leaves out the spec's optional row column. */
+const DELETE_COLUMNS_NOTE: Note = {
+  tag: "Simplified",
+  text: "The file has file_path and pos columns. The spec also allows an optional row column with the deleted values.",
+  link: null,
+};
+
+/** The raw delete-file JSON (advanced) adds fields that are not columns of the file. */
+const DELETE_JSON_NOTE: Note = {
+  tag: "Simplified",
+  text: "In the JSON, content and record-count come from the file's manifest entry. referenced-data-files lists the data files its rows point to; the spec's manifest entry has an optional referenced_data_file for when they all point to one data file.",
+  link: null,
+};
+
+const DELETION_VECTORS_NOTE: Note = {
+  tag: "In v3",
+  text: "v3 forbids new position delete files, and deletion vectors replace them.",
+  link: { label: "Deletion vectors", href: sources.deletionVectors },
+};
 
 export type InspectorModel =
   | { open: false }
@@ -157,6 +230,13 @@ export function buildInspector(state: TableState): InspectorModel {
       pill: "TABLE",
       title: "orders",
       subtitle: "materialized table @ " + state.selected,
+      notes: [
+        tableSpecNote(
+          "Scan planning",
+          sources.scanPlanning,
+          "How a reader picks live data files and applies deletes:",
+        ),
+      ],
       view: "grid",
       cols,
       rows: gridRows(all, dset, fields),
@@ -179,6 +259,7 @@ export function buildInspector(state: TableState): InspectorModel {
         pill: "JSON",
         title: id + ".metadata.json",
         subtitle: "expired",
+        notes: [tableSpecNote("Table metadata", sources.tableMetadata)],
         view: "json",
         caption: "",
         jsonText: "// this metadata version was removed when snapshots expired",
@@ -213,7 +294,7 @@ export function buildInspector(state: TableState): InspectorModel {
         };
       });
     const obj = {
-      "format-version": 2,
+      "format-version": TABLE_FORMAT_VERSION,
       "table-uuid": TABLE_UUID,
       location: "s3://warehouse/db/orders",
       "last-updated-ms": tsMs(uptoSeq),
@@ -254,13 +335,14 @@ export function buildInspector(state: TableState): InspectorModel {
       pill: "JSON",
       title: "v" + meta.v + ".metadata.json",
       subtitle: "root table metadata: schema, partition spec, snapshot list",
+      notes: [tableSpecNote("Table metadata", sources.tableMetadata), METADATA_SUBSET_NOTE],
       view: "json",
       caption:
         "This single JSON file is the entry point for the table. The catalog just stores a pointer to the latest version.",
       jsonText: JSON.stringify(obj, null, 2),
       summary: {
         facts: [
-          { k: "format", v: "v2" },
+          { k: "format", v: "v" + TABLE_FORMAT_VERSION },
           { k: "schema", v: "v" + meta.schemaId },
           { k: "columns", v: SCHEMA_DEFS[meta.schemaId].fields.length },
           { k: "spec", v: SPEC_DEFS[meta.specId || 0].label },
@@ -324,6 +406,10 @@ export function buildInspector(state: TableState): InspectorModel {
       pill: "AVRO",
       title: "manifest-list-" + s.id + ".avro",
       subtitle: "snapshot " + s.id + " · " + s.op,
+      notes: [
+        tableSpecNote("Manifest lists", sources.manifestLists),
+        advanced ? MANIFEST_LIST_RAW_JSON_NOTE : MANIFEST_LIST_SNAPSHOT_FACTS_NOTE,
+      ],
       view: "json",
       caption:
         "A snapshot’s manifest list enumerates the manifests that make up the table at this commit (decoded from Avro to JSON here).",
@@ -461,6 +547,11 @@ export function buildInspector(state: TableState): InspectorModel {
         entries.length +
         " entr" +
         (entries.length === 1 ? "y" : "ies"),
+      notes: [
+        tableSpecNote("Manifests", sources.manifests),
+        MANIFEST_AVRO_NOTE,
+        m.kind === "delete" ? DELETE_SIZE_NOTE : DATA_SIZE_NOTE,
+      ],
       view: "entries",
       caption:
         "A manifest tracks a set of data (or delete) files, each tagged with a status and partition/stats used to prune reads.",
@@ -490,6 +581,20 @@ export function buildInspector(state: TableState): InspectorModel {
         " · schema-v" +
         f.schemaId +
         (f.compacted ? " · compacted" : ""),
+      notes: [
+        olderSchema
+          ? tableSpecNote(
+              "Column projection",
+              sources.columnProjection,
+              "How readers resolve older files:",
+            )
+          : tableSpecNote(
+              "Row-level deletes in v2",
+              sources.v2RowLevelDeletes,
+              "Why deletes live in separate files:",
+            ),
+        DATA_SIZE_NOTE,
+      ],
       view: "grid",
       cols,
       rows: gridRows(tagged, null, fields),
@@ -530,6 +635,16 @@ export function buildInspector(state: TableState): InspectorModel {
       pill: "PARQUET",
       title: f.id + ".parquet",
       subtitle: "positional delete file → " + f.targets.join(", "),
+      notes: [
+        tableSpecNote(
+          "Position delete files",
+          sources.positionDeletes,
+          "The file's columns and when it applies:",
+        ),
+        DELETE_COLUMNS_NOTE,
+        ...(advanced ? [DELETE_JSON_NOTE] : []),
+        DELETION_VECTORS_NOTE,
+      ],
       view: "json",
       caption:
         "A position-delete file lists (file, row-position) pairs to skip. Readers of the referenced data files drop these rows on the fly.",
