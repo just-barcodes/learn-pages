@@ -52,7 +52,7 @@ export function Header({ state, dispatch, resolved, onToggleTheme }: Props) {
       </button>
       <a
         className="icon-link"
-        href="https://github.com/just-barcodes/learn-delta-lake"
+        href="https://github.com/just-barcodes/learn-pages/tree/main/pages/learn-delta-lake"
         target="_blank"
         rel="noreferrer"
         aria-label="View source on GitHub"

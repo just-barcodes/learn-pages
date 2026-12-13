@@ -25,7 +25,7 @@ export function DeletePicker({ state, dispatch }: Props) {
   ].join(" ");
 
   return (
-    <Modal onClose={cancel} width={640}>
+    <Modal onClose={cancel} width={640} label="Delete rows">
       <div className="modal-head">
         <span className="pill node--delete">DELETE</span>
         <div className="modal-head__titles">

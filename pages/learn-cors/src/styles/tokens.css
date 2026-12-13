@@ -63,6 +63,11 @@
   --danger-surface-alt: #f9e6e2;
   --warn: #a86a00;
   --warn-ink: #8a6d3b;
+
+  /* Text and overlays on the solid --ok / --danger-strong playground verdict */
+  --on-verdict: #fff;
+  --verdict-tag-bg: rgba(0, 0, 0, 0.12);
+  --verdict-wire-bg: rgba(0, 0, 0, 0.28);
 }
 
 /* ---- Dark (Selenized dark) ---- */
@@ -100,4 +105,9 @@
   --danger-surface-alt: #3a2521;
   --warn: #ed8649;
   --warn-ink: #c9a06a;
+
+  /* The dark-theme verdict colours are light, so verdict text is dark ink */
+  --on-verdict: #06222a;
+  --verdict-tag-bg: rgba(255, 255, 255, 0.18);
+  --verdict-wire-bg: rgba(0, 0, 0, 0.4);
 }

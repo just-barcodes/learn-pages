@@ -533,8 +533,8 @@ export const gotchas: Gotcha[] = [
     body: 'The framework routes OPTIONS to your handler, which rejects it. The preflight never gets its Allow-* headers, so the real request fails. Let the CORS middleware own OPTIONS.',
   },
   {
-    title: 'Redirects break preflight',
-    body: 'A 301/302 on a preflighted request (e.g. missing trailing slash, http→https) discards CORS. Call the final URL directly.',
+    title: 'A redirect on the preflight fails it',
+    body: 'The preflight needs a 2xx answer, so a 301/302 on the OPTIONS request (e.g. missing trailing slash, http→https) is a network error. Redirects on the actual request are followed, but the redirect response must itself pass the CORS check and the new URL gets its own preflight. Call the final URL directly.',
   },
   {
     title: 'Forgetting Vary: Origin',

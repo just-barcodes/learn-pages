@@ -42,6 +42,68 @@ test("inspecting a data file opens the grid and Escape closes it", async ({ page
   await expect(modal).toBeHidden();
 });
 
+test("the inspector is a modal dialog that traps Tab and returns focus", async ({ page }) => {
+  const opener = page.locator(".node--version", { hasText: "v0" });
+  await opener.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: /0000\.json$/ });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAttribute("aria-modal", "true");
+  await expect(dialog).toBeFocused();
+
+  // Close is the first Tab stop and the last jump link the last one; Tab wraps between them.
+  const close = dialog.getByRole("button", { name: "Close" });
+  const lastJump = dialog.locator(".jump-link").last();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(lastJump).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test("an overflowing dialog body is a Tab stop, so the keyboard can scroll it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 380 });
+  await page.locator(".node--data", { hasText: "d1.parquet" }).first().focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "d1.parquet" });
+  const body = dialog.locator(".modal-body");
+  const close = dialog.getByRole("button", { name: "Close" });
+  expect(await body.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  await page.keyboard.press("Shift+Tab");
+  await expect(body).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(body).toBeFocused();
+});
+
+test("the row picker is a labelled modal dialog and returns focus", async ({ page }) => {
+  const opener = page.locator(".action", { hasText: "Update rows" });
+  await opener.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Update rows" });
+  await expect(dialog).toHaveAttribute("aria-modal", "true");
+  await expect(dialog).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test("a jump link moves focus to the dialog with the new content", async ({ page }) => {
+  await page.locator(".node--version", { hasText: "v0" }).click();
+  await page.getByRole("dialog").locator(".jump-link.node--data").first().click();
+  const dialog = page.getByRole("dialog", { name: /\.parquet$/ });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toBeFocused();
+});
+
 test("a commit inspector shows the delta actions as JSON", async ({ page }) => {
   // v0 is selected on load, so one click opens its inspector.
   await page.locator(".node--version", { hasText: "v0" }).click();
