@@ -55,3 +55,76 @@ jobs:
             site/test-results/
           retention-days: 7
           if-no-files-found: ignore
+
+  playwright-version:
+    name: Playwright version from the lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.lockfile.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: lockfile
+        # The visual tests run in the Playwright image of this version, so every workspace must use the same one.
+        run: |
+          versions=$(grep -oE "^  '@playwright/test@[0-9][^']*'" pnpm-lock.yaml | sed -E "s/.*@([^']*)'/\1/" | sort -u)
+          if [ "$(printf '%s\n' "$versions" | wc -l)" -ne 1 ] || [ -z "$versions" ]; then
+            echo "Expected exactly one @playwright/test version in pnpm-lock.yaml, found: $versions"
+            exit 1
+          fi
+          echo "version=$versions" >> "$GITHUB_OUTPUT"
+
+  visual:
+    name: Visual regression tests
+    needs: playwright-version
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Screenshots depend on fonts and rendering, so they are taken and compared only in this image.
+    # Deploy calls this workflow too, so a screenshot mismatch on main blocks the deploy, as a failing e2e test does.
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
+    env:
+      UPDATE_BASELINES: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'preview') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Regenerate the screenshot baselines (preview label)
+        if: env.UPDATE_BASELINES == 'true'
+        run: pnpm test:visual --update-snapshots
+      - name: Upload the regenerated baselines
+        if: env.UPDATE_BASELINES == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: |
+            pages/*/tests/visual/__screenshots__/
+            site/tests/visual/__screenshots__/
+          retention-days: 7
+      - name: Compare with the baselines
+        run: pnpm test:visual
+      - name: Compare again, to show the screenshots are stable
+        run: pnpm test:visual
+      - name: Fail until the regenerated baselines are committed
+        if: env.UPDATE_BASELINES == 'true'
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          changed=$(git status --porcelain -- pages/*/tests/visual/__screenshots__ site/tests/visual/__screenshots__)
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            echo "The baselines changed. Download the visual-baselines artifact, review it, and commit it (see AGENTS.md)."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v7
+        if: ${{ failure() }}
+        with:
+          name: visual-test-results
+          path: |
+            pages/*/test-results/
+            site/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

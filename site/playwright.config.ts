@@ -4,13 +4,28 @@ const PORT = 4173;
 const baseURL = `http://localhost:${PORT}`;
 
 export default defineConfig({
-  testDir: "./tests/e2e",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: "list",
   use: { baseURL, trace: "on-first-retry" },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "e2e", testDir: "./tests/e2e", use: { ...devices["Desktop Chrome"] } },
+    // Screenshot comparison, one test at a time. Baselines come from the Playwright Docker image; see AGENTS.md.
+    {
+      name: "visual",
+      testDir: "./tests/visual",
+      retries: 0,
+      workers: 1,
+      use: {
+        ...devices["Desktop Chrome"],
+        // Without this, Chromium sometimes places a run of glyphs a fraction of a pixel apart between runs.
+        launchOptions: { args: ["--disable-font-subpixel-positioning"] },
+      },
+    },
+  ],
+  snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
+  expect: { toHaveScreenshot: { maxDiffPixels: 100 } },
   webServer: {
     // The landing page is static HTML: generate it, then serve site/dist.
     command: `pnpm run build && vite preview --outDir dist --port ${PORT} --strictPort`,

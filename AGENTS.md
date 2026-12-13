@@ -5,7 +5,8 @@
 - `pages/<name>/`: one pnpm workspace per learning page. Each page has its own dependencies, tooling, styling and identity. The folder name is the URL path (`/<name>/`).
 - `pages/<name>/page.json`: page metadata (`title`, `summary`, `audience`). The landing page is generated from it. `drafts` is reserved and cannot be a page name. Folder names use letters, digits, `-` and `_` only, starting with a letter or digit.
 - `site/`: generator for the landing page, the script that assembles the deployable `dist/`, the preview build of one pull request (`build-preview.ts`, run by the Preview workflow) and the merge of previews into `dist/` (`add-previews.ts`, run by Deploy).
-- `pages/<name>/tests/e2e/smoke.spec.ts` (and `site/tests/e2e/smoke.spec.ts`): the browser smoke test, run in light and dark. A new page copies it, its `playwright.config.ts`, the `test:e2e` script and the `@playwright/test` and `@types/node` devDependencies, makes its tsconfig typecheck `tests/` and `playwright.config.ts` (Node types only where needed, never for `src/`), and changes `HEADING`.
+- `pages/<name>/tests/visual/visual.spec.ts` (and `site/tests/visual/`): a full-page screenshot in light and dark, compared with the baselines in `tests/visual/__screenshots__/`.
+- `pages/<name>/tests/e2e/smoke.spec.ts` (and `site/tests/e2e/smoke.spec.ts`): the browser smoke test, run in light and dark. A new page copies it, `tests/visual/visual.spec.ts`, its `playwright.config.ts`, the `test:e2e` and `test:visual` scripts and the `@playwright/test` and `@types/node` devDependencies, makes its tsconfig typecheck `tests/` and `playwright.config.ts` (Node types only where needed, never for `src/`), and changes `HEADING`.
 - `docs/page-rules.md`: the twelve rules every page must follow. Read them before changing a page.
 - `.github/`: one CI workflow, one deploy workflow, one preview workflow that builds a pull request's preview and starts the deploy, one Dependabot auto-merge workflow, one Dependabot config for the whole repository.
 
@@ -16,6 +17,7 @@ Run from the repository root. pnpm is pinned in `packageManager`; run it through
 - `corepack pnpm install`: install every workspace.
 - `corepack pnpm typecheck`, `lint`, `format:check`, `test`, `test:e2e`: run that check in every workspace that defines it.
 - Before the first `test:e2e`, install Chromium once per workspace: `corepack pnpm --dir <workspace> exec playwright install chromium` (see README.md).
+- `corepack pnpm test:visual`: the screenshot comparison. Run it only in the Playwright Docker image that CI uses: screenshots taken elsewhere differ in fonts and rendering.
 - `corepack pnpm build`: build every workspace, then assemble `dist/` (landing page at the root, each page in `dist/<name>/`).
 - `corepack pnpm --filter <package name> run <script>`: run one script in one workspace, for example `dev`.
 
@@ -36,6 +38,22 @@ Folders are recorded in the deployed `drafts/previews.json`. Deploy reads it whe
 Every HTML page under `/drafts/` is `noindex`, and `robots.txt` disallows the folder. For a live page without a working preview, `/drafts/<name>/` forwards to `/<name>/`.
 
 The build fails if a live page ships a non-HTML file, other than a favicon, whose name is not content-hashed, or if its HTML references one or uses an absolute local path. Assets are cached for hours, so only hashed names are safe. Import images and data from code so Vite hashes them; keep them out of `public/`. In a preview, the same problem marks the preview broken.
+
+## Screenshot baselines
+
+CI compares every page and the landing page with the committed baselines, in light and dark, inside the official Playwright Docker image of the `@playwright/test` version in `pnpm-lock.yaml`. Page screenshots come from the production build (`vite preview`). CI runs the comparison twice. A failure uploads the expected, actual and diff images as the `visual-test-results` artifact. Every workspace must use the same `@playwright/test` version, because there is one image; upgrade it in all workspaces at once.
+
+When a change is meant to alter how a page looks (a page PR, a new page, or a dependency update that changes rendering), update the baselines deliberately:
+
+1. Add the `preview` label to the pull request, then push a commit (`git commit --allow-empty` works). Adding a label alone does not start CI. The run regenerates the baselines in the same image, uploads them as the `visual-baselines` artifact, and fails until they are committed.
+2. Download the artifact into an empty directory outside the repository (`gh run download <run-id> -n visual-baselines -D <dir>`). It keeps the repository paths (`pages/<name>/tests/visual/__screenshots__/`, `site/tests/visual/__screenshots__/`). Copy only the `.png` files under those paths into the repository; do not unpack the artifact over the working copy, because the pull request's own code builds it. Use `git diff` and `git status` to find the changed and new images, and look at each one.
+3. Commit them, remove the label, and push. The run passes when the committed baselines match.
+
+The same label also starts a preview deploy (see Previews); a Dependabot pull request gets none.
+
+On a Dependabot pull request, auto-merge stops once someone else pushes to it, so merge it by hand after step 3.
+
+Never commit baselines taken outside that image.
 
 ## Rules of work
 

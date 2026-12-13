@@ -12,7 +12,8 @@
     "lint:fix": "oxlint --fix",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test --project=e2e",
+    "test:visual": "VISUAL_TESTS=1 playwright test --project=visual"
   },
   "dependencies": {
     "react": "^19.3.1",
