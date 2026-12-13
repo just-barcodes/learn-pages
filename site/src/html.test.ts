@@ -32,6 +32,14 @@ test("the stub forwards to the live page by relative URL and is noindex", () => 
   assert.match(html, /<a href="\.\.\/\.\.\/learn-cors\/">/);
 });
 
+test("the stub links the site favicon two folders up", () => {
+  assert.match(renderDraftStub("learn-cors"), /<link rel="icon" type="image\/svg\+xml" href="\.\.\/\.\.\/favicon\.svg" \/>/);
+});
+
+test("the index links the site favicon one folder up", () => {
+  assert.match(renderDraftsIndex([]), /<link rel="icon" type="image\/svg\+xml" href="\.\.\/favicon\.svg" \/>/);
+});
+
 test("the index lists title, slug, kind, pull request, head sha and a cache-busting link", () => {
   const html = renderDraftsIndex([preview]);
   assert.match(html, NOINDEX);

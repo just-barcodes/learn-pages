@@ -18,4 +18,4 @@ Every HTML page under `/drafts/` is `noindex`, and `robots.txt` disallows the fo
 
 ## Hashed asset names
 
-The build fails if a live page ships a non-HTML file, other than a favicon, whose name is not content-hashed, or if its HTML references one or uses an absolute local path. Assets are cached for hours, so only hashed names are safe. Import images and data from code so Vite hashes them; keep them out of `public/`. In a preview, the same problem marks the preview broken.
+The build fails if a live page ships a non-HTML file, other than a favicon, whose name is not content-hashed, or if its HTML references one or uses an absolute local path. Assets are cached for hours, so only hashed names are safe. Import images and data from code so Vite hashes them; keep them out of `public/`, except `favicon.svg`. In a preview, the same problem marks the preview broken.

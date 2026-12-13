@@ -18,6 +18,10 @@ test("lists each page with a relative link and escaped text", () => {
   assert.match(html, /For: Developers/);
 });
 
+test("links the site favicon relative to the landing page", () => {
+  assert.match(renderLanding([page]), /<link rel="icon" type="image\/svg\+xml" href="\.\/favicon\.svg" \/>/);
+});
+
 test("does not link the preview index", () => {
   assert.doesNotMatch(renderLanding([page]), /drafts/);
 });
