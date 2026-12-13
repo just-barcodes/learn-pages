@@ -102,6 +102,12 @@ for (const colorScheme of ["light", "dark"] as const) {
       await expect(page.locator(".modal-panel .grid")).toBeVisible();
       // Keep hover styles out of the screenshot.
       await page.mouse.move(0, 0);
+      // toHaveScreenshot finishes running animations, but in CI it still captured the
+      // modal halfway through its entrance animation. Let every animation and
+      // transition end by itself.
+      await page.evaluate(() =>
+        Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
+      );
       await expect(page).toHaveScreenshot(`${colorScheme}-modal.png`);
     });
   });
