@@ -1,3 +1,5 @@
+import { sources } from '../../data/cors'
+import { SourceLinks } from '../SourceLinks'
 import styles from './Options.module.css'
 
 export function Options() {
@@ -46,6 +48,7 @@ export function Options() {
           <div className={styles.outcomeBody}>
             the browser sends the real <code className="chip">PUT</code>. Its response is checked against ACAO again.
           </div>
+          <SourceLinks links={[sources.corsCheck]} />
         </div>
         <div className={styles.outcome}>
           <div className={styles.outcomeTitle}>If it fails</div>
@@ -53,14 +56,17 @@ export function Options() {
             the real request is <strong>never sent</strong>. You see a CORS error and zero traffic in your API logs for
             the actual call.
           </div>
+          <SourceLinks links={[sources.preflightFetch]} />
         </div>
         <div className={styles.outcome}>
           <div className={styles.outcomeTitle}>
             <code className="chip">Max-Age</code> caches it
           </div>
           <div className={styles.outcomeBody}>
-            the browser skips the preflight for that long, cutting the round-trip on repeat calls.
+            the browser skips the preflight for that long, cutting the round-trip on repeat calls. Browsers cap it at
+            different values (see <a href="#headers">the headers section</a>).
           </div>
+          <SourceLinks links={[sources.preflightCache, sources.maxAgeCaps]} />
         </div>
       </div>
     </section>

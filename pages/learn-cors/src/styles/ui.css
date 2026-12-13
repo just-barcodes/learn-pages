@@ -33,6 +33,30 @@
   margin: 0 0 28px;
 }
 
+.meta {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 660px;
+  margin: 0 0 24px;
+}
+
+/* --text-strong keeps 4.5:1 on the dark card surface too. */
+.source-links {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-strong);
+  margin: 8px 0 0;
+}
+
+/* Links in running small text: underlined, and dark enough for 4.5:1 in both themes. */
+.meta a,
+.aside a,
+.source-links a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
 .prose {
   font-size: 15px;
   line-height: 1.65;
@@ -40,11 +64,17 @@
   margin: 0 0 16px;
 }
 
-.note {
+.note,
+.aside {
   font-size: 14px;
   line-height: 1.6;
   color: var(--text-faint);
   margin: 16px 0 0;
+}
+
+/* Scope and "simplified" notes: like .note, with --text-muted so they meet 4.5:1 contrast. */
+.aside {
+  color: var(--text-muted);
 }
 
 .kicker {

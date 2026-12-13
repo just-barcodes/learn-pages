@@ -1,3 +1,5 @@
+import { sources } from '../../data/cors'
+import { SourceLinks } from '../SourceLinks'
 import styles from './SimpleVsPreflight.module.css'
 
 export function SimpleVsPreflight() {
@@ -62,6 +64,12 @@ export function SimpleVsPreflight() {
         Almost every real API call, JSON body, bearer token, is preflighted. That is why the next section matters so
         much.
       </p>
+      <p className="aside">
+        Simplified: the spec has more conditions. A safelisted header value must be at most 128 bytes, and a request
+        whose body is a <code className="chip">ReadableStream</code>, or an asynchronous XMLHttpRequest with a body and
+        upload event listeners, is preflighted too.
+      </p>
+      <SourceLinks links={[sources.safelistedMethod, sources.safelistedHeader, sources.preflightFlag]} />
     </section>
   )
 }

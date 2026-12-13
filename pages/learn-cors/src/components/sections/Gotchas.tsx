@@ -1,4 +1,5 @@
 import { gotchas } from '../../data/cors'
+import { SourceLinks } from '../SourceLinks'
 import styles from './Gotchas.module.css'
 
 export function Gotchas() {
@@ -15,6 +16,7 @@ export function Gotchas() {
             <div>
               <div className={styles.title}>{g.title}</div>
               <div className={styles.body}>{g.body}</div>
+              <SourceLinks links={g.sourceLinks} />
             </div>
           </div>
         ))}

@@ -299,6 +299,72 @@ export const flowScenarios: FlowScenario[] = [
   },
 ]
 
+export interface SourceLink {
+  label: string
+  href: string
+}
+
+/** Sources for the per-claim "Sources:" lines (SourceLinks). Prose links in Hero are written in place. */
+export const sources = {
+  allowOrigin: {
+    label: 'Fetch: Access-Control-Allow-Origin',
+    href: 'https://fetch.spec.whatwg.org/#http-access-control-allow-origin',
+  },
+  allowMethods: {
+    label: 'Fetch: Access-Control-Allow-Methods',
+    href: 'https://fetch.spec.whatwg.org/#http-access-control-allow-methods',
+  },
+  allowHeaders: {
+    label: 'Fetch: Access-Control-Allow-Headers',
+    href: 'https://fetch.spec.whatwg.org/#http-access-control-allow-headers',
+  },
+  allowCredentials: {
+    label: 'Fetch: Access-Control-Allow-Credentials',
+    href: 'https://fetch.spec.whatwg.org/#http-access-control-allow-credentials',
+  },
+  maxAge: {
+    label: 'Fetch: Access-Control-Max-Age',
+    href: 'https://fetch.spec.whatwg.org/#http-access-control-max-age',
+  },
+  exposeHeaders: {
+    label: 'Fetch: Access-Control-Expose-Headers',
+    href: 'https://fetch.spec.whatwg.org/#http-access-control-expose-headers',
+  },
+  maxAgeCaps: {
+    label: 'MDN: Access-Control-Max-Age browser caps',
+    href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Max-Age',
+  },
+  safelistedMethod: {
+    label: 'Fetch: CORS-safelisted method',
+    href: 'https://fetch.spec.whatwg.org/#cors-safelisted-method',
+  },
+  safelistedHeader: {
+    label: 'Fetch: CORS-safelisted request-header',
+    href: 'https://fetch.spec.whatwg.org/#cors-safelisted-request-header',
+  },
+  preflightFlag: {
+    label: 'Fetch: use-CORS-preflight flag',
+    href: 'https://fetch.spec.whatwg.org/#use-cors-preflight-flag',
+  },
+  preflightFetch: { label: 'Fetch: CORS-preflight fetch', href: 'https://fetch.spec.whatwg.org/#cors-preflight-fetch' },
+  corsCheck: { label: 'Fetch: CORS check', href: 'https://fetch.spec.whatwg.org/#concept-cors-check' },
+  preflightCache: { label: 'Fetch: CORS-preflight cache', href: 'https://fetch.spec.whatwg.org/#cors-preflight-cache' },
+  redirectFetch: { label: 'Fetch: HTTP-redirect fetch', href: 'https://fetch.spec.whatwg.org/#http-redirect-fetch' },
+  credentials: {
+    label: 'Fetch: CORS protocol and credentials',
+    href: 'https://fetch.spec.whatwg.org/#cors-protocol-and-credentials',
+  },
+  httpCaches: {
+    label: 'Fetch: CORS protocol and HTTP caches',
+    href: 'https://fetch.spec.whatwg.org/#cors-protocol-and-http-caches',
+  },
+  serializeOrigin: {
+    label: 'Fetch: Serializing a request origin',
+    href: 'https://fetch.spec.whatwg.org/#serializing-a-request-origin',
+  },
+  fetchMethod: { label: 'Fetch: fetch() method', href: 'https://fetch.spec.whatwg.org/#dom-global-fetch' },
+} satisfies Record<string, SourceLink>
+
 export interface HeaderDoc {
   name: string
   tag: string
@@ -306,6 +372,7 @@ export interface HeaderDoc {
   tone: 'required' | 'default'
   example: string
   desc: string
+  sourceLinks: SourceLink[]
 }
 
 export const headerDocs: HeaderDoc[] = [
@@ -315,6 +382,7 @@ export const headerDocs: HeaderDoc[] = [
     tone: 'required',
     example: 'Access-Control-Allow-Origin: https://app.example.com',
     desc: 'The one header that must be present. It takes a single value: one exact origin, or "*". You cannot comma-separate a list. To support several origins (say production and staging), check the incoming Origin header against your own allowlist and echo back the matching one. If it is missing or does not match the page origin, the browser blocks the response.',
+    sourceLinks: [sources.allowOrigin],
   },
   {
     name: 'Access-Control-Allow-Methods',
@@ -322,6 +390,7 @@ export const headerDocs: HeaderDoc[] = [
     tone: 'default',
     example: 'Access-Control-Allow-Methods: GET, POST, PUT, DELETE',
     desc: 'Sent on the OPTIONS response. Lists the HTTP methods allowed for the actual request. Only consulted during a preflight.',
+    sourceLinks: [sources.allowMethods],
   },
   {
     name: 'Access-Control-Allow-Headers',
@@ -329,6 +398,7 @@ export const headerDocs: HeaderDoc[] = [
     tone: 'default',
     example: 'Access-Control-Allow-Headers: Content-Type, Authorization',
     desc: 'Sent on the OPTIONS response. Lists the request headers the client is permitted to send. Custom headers must appear here or the preflight fails.',
+    sourceLinks: [sources.allowHeaders],
   },
   {
     name: 'Access-Control-Allow-Credentials',
@@ -336,13 +406,15 @@ export const headerDocs: HeaderDoc[] = [
     tone: 'default',
     example: 'Access-Control-Allow-Credentials: true',
     desc: 'Required when the request includes cookies via credentials:"include". Classic trigger: you move from JWT bearer tokens (which just worked) to cookie-based sessions, and everything breaks. You need this header server-side AND credentials:"include" client-side. When set, ACAO may NOT be "*", it must name the exact origin.',
+    sourceLinks: [sources.allowCredentials, sources.credentials],
   },
   {
     name: 'Access-Control-Max-Age',
     tag: 'PERF',
     tone: 'default',
     example: 'Access-Control-Max-Age: 86400',
-    desc: 'How long (seconds) the browser may cache this preflight result, so repeated calls skip the OPTIONS round-trip.',
+    desc: 'How long (seconds) the browser may cache this preflight result, so repeated calls skip the OPTIONS round-trip. The default is 5 seconds. The spec lets each browser impose a limit. Simplified: the caps vary by browser and version; MDN lists Chromium 76 and later at 7200 (2 hours) and Firefox at 86400 (24 hours).',
+    sourceLinks: [sources.maxAge, sources.maxAgeCaps],
   },
   {
     name: 'Access-Control-Expose-Headers',
@@ -350,6 +422,7 @@ export const headerDocs: HeaderDoc[] = [
     tone: 'default',
     example: 'Access-Control-Expose-Headers: X-Total-Count',
     desc: 'By default JS can only read a handful of response headers. List any others here to make them readable via response.headers.get().',
+    sourceLinks: [sources.exposeHeaders],
   },
 ]
 
@@ -533,31 +606,38 @@ export const debugSteps: DebugStep[] = [
 export interface Gotcha {
   title: string
   body: string
+  sourceLinks: SourceLink[]
 }
 
 export const gotchas: Gotcha[] = [
   {
     title: '"*" and credentials are mutually exclusive',
     body: 'If the request sends cookies, Access-Control-Allow-Origin cannot be "*". You must echo the exact origin and also send Access-Control-Allow-Credentials: true.',
+    sourceLinks: [sources.credentials],
   },
   {
     title: 'Your OPTIONS route returns 404 or 405',
     body: 'The framework routes OPTIONS to your handler, which rejects it. The preflight never gets its Allow-* headers, so the real request fails. Let the CORS middleware own OPTIONS.',
+    sourceLinks: [sources.preflightFetch],
   },
   {
     title: 'A redirect on the preflight fails it',
-    body: 'The preflight needs a 2xx answer, so a 301/302 on the OPTIONS request (e.g. missing trailing slash, http→https) is a network error. Redirects on the actual request are followed, but the redirect response must itself pass the CORS check and the new URL gets its own preflight. Call the final URL directly.',
+    body: 'The preflight needs a 2xx answer, so a 301/302 on the OPTIONS request (e.g. missing trailing slash, http→https) is a network error. Redirects on the actual request are followed, but the redirect response must itself pass the CORS check and the new URL gets its own preflight. Call the final URL directly. Simplified: each redirect hop has more rules; for example, when a server on another origin redirects to a different origin, even back to yours, the followed request carries Origin: null.',
+    sourceLinks: [sources.preflightFetch, sources.redirectFetch, sources.serializeOrigin],
   },
   {
     title: 'Forgetting Vary: Origin',
     body: 'If you echo the origin dynamically but a cache (CDN) stores one origin’s response and serves it to another, users get the wrong ACAO. Send Vary: Origin.',
+    sourceLinks: [sources.httpCaches],
   },
   {
     title: 'Reading a header that isn’t exposed',
     body: 'response.headers.get("X-Foo") returns null cross-origin unless X-Foo is named in Access-Control-Expose-Headers, even when the response is allowed.',
+    sourceLinks: [sources.exposeHeaders],
   },
   {
     title: 'Confusing it with a network error',
     body: 'A CORS failure surfaces to fetch as a generic TypeError with no status, so the details are only in the browser console, never in the Promise rejection.',
+    sourceLinks: [sources.fetchMethod],
   },
 ]
