@@ -78,7 +78,8 @@ jobs:
     name: Visual regression tests
     needs: playwright-version
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # With playwright-version (5), this stays under the 30 minutes the Dependabot auto-merge job waits for CI.
+    timeout-minutes: 20
     # Screenshots depend on fonts and rendering, so they are taken and compared only in this image.
     # Deploy calls this workflow too, so a screenshot mismatch on main blocks the deploy, as a failing e2e test does.
     container:

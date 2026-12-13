@@ -10,14 +10,19 @@ for (const colorScheme of ["light", "dark"] as const) {
       await page.goto("/", { waitUntil: "networkidle" });
       await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
       // Never compare, or save as a baseline, a page drawn with a fallback font.
-      const failedFonts = await page.evaluate(async () => {
+      // The fonts are @fontsource imports. If they stop applying, no font face exists
+      // at all, so also require at least one loaded face.
+      const fonts = await page.evaluate(async () => {
         // Load every face, also those used only below the fold, before reading the statuses.
         await Promise.allSettled([...document.fonts].map((font) => font.load()));
-        return [...document.fonts]
-          .filter((font) => font.status === "error")
-          .map((font) => font.family);
+        const faces = [...document.fonts];
+        return {
+          loaded: faces.filter((font) => font.status === "loaded").length,
+          failed: faces.filter((font) => font.status === "error").map((font) => font.family),
+        };
       });
-      expect(failedFonts).toEqual([]);
+      expect(fonts.failed).toEqual([]);
+      expect(fonts.loaded).toBeGreaterThan(0);
       await expect(page).toHaveScreenshot(`${colorScheme}.png`, { fullPage: true });
     });
   });
