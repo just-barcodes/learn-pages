@@ -72,6 +72,17 @@
   flex: none;
 }
 
+.whathappened__note {
+  margin: 9px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.whathappened__note b {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
 /* ---- stat grid ---- */
 
 .stat-grid {
@@ -183,4 +194,22 @@
   font-size: 11px;
   line-height: 1.4;
   color: var(--text-strong);
+}
+
+/* ---- scope ---- */
+
+.scope {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.scope p {
+  margin: 0 0 6px;
+}
+.scope p:last-child {
+  margin-bottom: 0;
+}
+.scope ul {
+  margin: 0 0 6px;
+  padding-left: 16px;
 }

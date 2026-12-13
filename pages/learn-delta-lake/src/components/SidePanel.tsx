@@ -1,6 +1,7 @@
 import type { TableState } from "../domain/types";
 import { CommitLog } from "./sidepanel/CommitLog";
 import { Legend } from "./sidepanel/Legend";
+import { Scope } from "./sidepanel/Scope";
 import { StatGrid } from "./sidepanel/StatGrid";
 import { WhatHappened } from "./sidepanel/WhatHappened";
 import "./sidepanel.css";
@@ -14,6 +15,7 @@ export function SidePanel({ state }: Props) {
     <aside className="sidepanel">
       <WhatHappened lastStep={state.lastStep} level={state.level} />
       <StatGrid state={state} />
+      <Scope />
       <Legend level={state.level} />
       <CommitLog log={state.log} />
     </aside>

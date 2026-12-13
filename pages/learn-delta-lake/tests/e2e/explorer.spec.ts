@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import pageMeta from "../../page.json" with { type: "json" };
 
 /** Read the numeric value of a stat card by its label. */
 async function stat(page: Page, label: string): Promise<number> {
@@ -51,13 +52,13 @@ test("the inspector is a modal dialog that traps Tab and returns focus", async (
   await expect(dialog).toHaveAttribute("aria-modal", "true");
   await expect(dialog).toBeFocused();
 
-  // Close is the first Tab stop and the last jump link the last one; Tab wraps between them.
+  // Close is the first Tab stop and the last protocol link the last one; Tab wraps between them.
   const close = dialog.getByRole("button", { name: "Close" });
-  const lastJump = dialog.locator(".jump-link").last();
+  const lastNoteLink = dialog.locator(".inspector-notes a").last();
   await page.keyboard.press("Tab");
   await expect(close).toBeFocused();
   await page.keyboard.press("Shift+Tab");
-  await expect(lastJump).toBeFocused();
+  await expect(lastNoteLink).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(close).toBeFocused();
 
@@ -66,7 +67,7 @@ test("the inspector is a modal dialog that traps Tab and returns focus", async (
   await expect(opener).toBeFocused();
 });
 
-test("an overflowing dialog body is a Tab stop, so the keyboard can scroll it", async ({
+test("Shift+Tab from the dialog lands on the last note link and scrolls it into view", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 380 });
@@ -75,13 +76,39 @@ test("an overflowing dialog body is a Tab stop, so the keyboard can scroll it", 
   const dialog = page.getByRole("dialog", { name: "d1.parquet" });
   const body = dialog.locator(".modal-body");
   const close = dialog.getByRole("button", { name: "Close" });
+  await expect(dialog).toBeFocused();
   expect(await body.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  // The body holds the protocol links, so Modal does not make it a Tab stop of its own (that
+  // fallback is only for a scroller with nothing focusable inside). Focusing a link inside
+  // it scrolls it into view, and ArrowUp then scrolls it back toward the top.
   await page.keyboard.press("Shift+Tab");
-  await expect(body).toBeFocused();
+  const lastNoteLink = body.locator(".inspector-notes a").last();
+  await expect(lastNoteLink).toBeFocused();
+  await expect(lastNoteLink).toBeInViewport();
+  const scrollTopAfterFocus = await body.evaluate((el) => el.scrollTop);
+  expect(scrollTopAfterFocus).toBeGreaterThan(0);
+  await page.keyboard.press("ArrowUp");
+  await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBeLessThan(scrollTopAfterFocus);
   await page.keyboard.press("Tab");
   await expect(close).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(body).toBeFocused();
+});
+
+test("Tab reaches a raw JSON block that overflows with nothing focusable inside", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.locator(".segmented__btn", { hasText: "Advanced" }).click();
+  await page.locator(".node--version", { hasText: "v0" }).focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: /0000\.json$/ });
+  const json = dialog.locator("pre.json");
+  expect(await json.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  // Modal adds a bare scroller like this to its Tab stops, so a keyboard user can scroll it.
+  const isFocused = () => json.evaluate((el) => el === document.activeElement);
+  for (let i = 0; i < 10 && !(await isFocused()); i++) await page.keyboard.press("Tab");
+  await expect(json).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => json.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
 });
 
 test("the row picker is a labelled modal dialog and returns focus", async ({ page }) => {
@@ -185,4 +212,64 @@ test("advanced deletion-vector delete masks rows and keeps the file", async ({ p
   // Data file is masked, not rewritten: still 2 files on disk.
   expect(await stat(page, "data files on disk")).toBe(2);
   await expect(page.locator(".node--dv").first()).toBeVisible();
+});
+
+test("the header states the audience and the protocol version", async ({ page }) => {
+  await expect(page.locator(".header__audience")).toHaveText("For: " + pageMeta.audience);
+  const version = page.locator(".header__version");
+  await expect(version).toHaveText(
+    "Models Delta protocol reader 1 / writer 2, and reader 3 / writer 7 once a table feature is on.",
+  );
+  await expect(version.getByRole("link", { name: "Delta protocol" })).toHaveAttribute(
+    "href",
+    "https://github.com/delta-io/delta/blob/master/PROTOCOL.md#protocol-evolution",
+  );
+});
+
+test("the scope card links what the page leaves out", async ({ page }) => {
+  const scope = page.locator(".scope");
+  for (const [name, href] of [
+    ["Liquid clustering", "https://docs.delta.io/delta-clustering/"],
+    ["Change data feed", "https://docs.delta.io/delta-change-data-feed/"],
+    ["UniForm", "https://docs.delta.io/delta-uniform/"],
+    ["concurrent writers", "https://docs.delta.io/concurrency-control/"],
+    [
+      "features by protocol version",
+      "https://docs.delta.io/versioning/#features-by-protocol-version",
+    ],
+  ]) {
+    await expect(scope.getByRole("link", { name })).toHaveAttribute("href", href);
+  }
+  await expect(scope).toContainText("reader 1 / writer 2");
+  await expect(scope).toContainText("one writer at a time");
+});
+
+test("the inspector links the protocol and marks simplifications", async ({ page }) => {
+  await page.locator(".node--data", { hasText: "d1.parquet" }).click();
+  const notes = page.getByRole("dialog").locator(".inspector-notes");
+  await expect(notes.getByRole("link", { name: "Add file and remove file" })).toHaveAttribute(
+    "href",
+    "https://github.com/delta-io/delta/blob/master/PROTOCOL.md#add-file-and-remove-file",
+  );
+  await expect(notes).toContainText("Simplified: File sizes are scaled down.");
+});
+
+test("a checkpoint step names the default interval and links its source", async ({ page }) => {
+  await page.locator(".action", { hasText: "Checkpoint" }).click();
+  const note = page.locator(".whathappened__note");
+  await expect(note).toContainText("Delta Spark writes one every 10 commits by default.");
+  await expect(note.getByRole("link", { name: "delta.checkpointInterval" })).toHaveAttribute(
+    "href",
+    /DeltaConfig\.scala#L480-L485$/,
+  );
+});
+
+test("a vacuum step names the default retention and links its source", async ({ page }) => {
+  await page.locator(".action", { hasText: "Vacuum" }).click();
+  const note = page.locator(".whathappened__note");
+  await expect(note).toContainText("The default is 7 days.");
+  await expect(note.getByRole("link", { name: "VACUUM" })).toHaveAttribute(
+    "href",
+    "https://docs.delta.io/delta-utility/#remove-files-no-longer-referenced-by-a-delta-table",
+  );
 });

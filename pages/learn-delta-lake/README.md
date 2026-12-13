@@ -24,8 +24,8 @@ up to it:
 
 > live files at version _N_ = (all `add`s 0..N) − (all `remove`s 0..N)
 
-Making that replay-and-subtract visible is the point of the app. Every ~10 commits
-Delta also writes a **checkpoint** (a Parquet snapshot of the live-file set) and
+Making that replay-and-subtract visible is the point of the app. By default, every 10
+commits Delta also writes a **checkpoint** (a Parquet snapshot of the live-file set) and
 updates `_last_checkpoint`, so readers start from the checkpoint and replay only
 the tail — the app draws that shortcut too.
 
@@ -89,10 +89,12 @@ src/
     graph.ts          Node cards + connector edges (log spine, actions, files)
     panels.ts         Stat cards, legend, operation accents
     inspector.ts      Inspector contents per node kind
+    notes.ts          Protocol links and simplification notes
     picker.ts         Delete-picker rows
+  sources.ts    Primary-source URLs the page links to
   state/        useTableModel — useReducer wrapper
   theme/        Token-based light/dark theming + useTheme + toggle
-  components/   Header, Toolbar, graph/, sidepanel/, Inspector, DeletePicker
+  components/   Header, Toolbar, ExternalLink, NoteText, graph/, sidepanel/, Inspector, DeletePicker
   styles/       Layout and base CSS
 ```
 
