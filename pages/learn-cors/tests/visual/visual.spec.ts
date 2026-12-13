@@ -7,8 +7,8 @@ import { navItems } from '../../src/data/cors'
 
 async function expectFontsLoaded(page: Page) {
   // Never compare, or save as a baseline, a page drawn with a fallback font.
-  // The fonts come from a Google Fonts stylesheet. If that request fails, no font
-  // face exists at all, so also require at least one loaded face.
+  // The fonts are @fontsource imports. If they stop applying, no font face exists
+  // at all, so also require at least one loaded face.
   const fonts = await page.evaluate(async () => {
     // Load every face, also those used only below the fold, before reading the statuses.
     await Promise.allSettled([...document.fonts].map((font) => font.load()))
