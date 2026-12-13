@@ -5,8 +5,10 @@ import {
   type GridColumn,
   type GridRow,
   type ManifestEntry,
+  type Note,
   type Summary,
 } from "../viewmodel/inspector";
+import { ExternalLink } from "./ExternalLink";
 import { Modal, ModalHeader } from "./Modal";
 import "./inspector.css";
 
@@ -53,8 +55,28 @@ export function Inspector({ state, dispatch }: Props) {
             dispatch={dispatch}
           />
         ) : null}
+        <Notes notes={m.notes} />
       </div>
     </Modal>
+  );
+}
+
+/** Spec links and simplification markers for the inspected file. */
+function Notes({ notes }: { notes: Note[] }) {
+  return (
+    <ul className="inspector-notes">
+      {notes.map((n) => (
+        <li key={n.tag + n.text}>
+          <b>{n.tag}:</b> {n.text}
+          {n.link ? (
+            <>
+              {" "}
+              <ExternalLink href={n.link.href}>{n.link.label}</ExternalLink>
+            </>
+          ) : null}
+        </li>
+      ))}
+    </ul>
   );
 }
 

@@ -70,6 +70,7 @@ src/
     panels.ts         Stat cards, legend, operation accents
     inspector.ts      Inspector contents per node kind
     picker.ts         Delete-picker rows
+  sources.ts    Primary-source URLs the page links to
   state/        useTableModel — useReducer wrapper
   theme/        Token-based light/dark theming + useTheme + toggle
   components/   Header, Toolbar, graph/, sidepanel/, Inspector, DeletePicker

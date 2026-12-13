@@ -2,6 +2,10 @@ import type { Action } from "../domain/reducer";
 import type { DetailLevel, TableState } from "../domain/types";
 import { ThemeToggle } from "../theme/ThemeToggle";
 import type { ResolvedTheme } from "../theme/useTheme";
+import { TABLE_FORMAT_VERSION } from "../domain/specs";
+import { sources } from "../sources";
+import pageMeta from "../../page.json";
+import { ExternalLink } from "./ExternalLink";
 import "./header.css";
 
 interface Props {
@@ -28,6 +32,13 @@ export function Header({ state, dispatch, resolved, onToggleTheme }: Props) {
         <p className="header__subtitle">
           Run commits and watch how metadata and data files rewire. Click any node to inspect it;
           click a snapshot to time-travel.
+        </p>
+        <p className="header__subtitle">
+          <span className="header__audience">For: {pageMeta.audience}</span>{" "}
+          <span className="header__version">
+            Models format version {TABLE_FORMAT_VERSION} of the{" "}
+            <ExternalLink href={sources.formatVersioning}>Iceberg table spec</ExternalLink>.
+          </span>
         </p>
       </div>
       <div className="header__spacer" />

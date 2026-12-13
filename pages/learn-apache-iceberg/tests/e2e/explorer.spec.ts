@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import pageMeta from "../../page.json" with { type: "json" };
 
 /** Read the numeric value of a stat card by its label. */
 async function stat(page: Page, label: string): Promise<number> {
@@ -50,13 +51,13 @@ test("the inspector is a modal dialog that traps Tab and returns focus", async (
   await expect(dialog).toHaveAttribute("aria-modal", "true");
   await expect(dialog).toBeFocused();
 
-  // Close is the first Tab stop and the last jump link the last one; Tab wraps between them.
+  // Close is the first Tab stop and the last spec link the last one; Tab wraps between them.
   const close = dialog.getByRole("button", { name: "Close" });
-  const lastJump = dialog.locator(".jump-link").last();
+  const lastNoteLink = dialog.locator(".inspector-notes a").last();
   await page.keyboard.press("Tab");
   await expect(close).toBeFocused();
   await page.keyboard.press("Shift+Tab");
-  await expect(lastJump).toBeFocused();
+  await expect(lastNoteLink).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(close).toBeFocused();
 
@@ -65,22 +66,28 @@ test("the inspector is a modal dialog that traps Tab and returns focus", async (
   await expect(opener).toBeFocused();
 });
 
-test("an overflowing dialog body is a Tab stop, so the keyboard can scroll it", async ({
-  page,
-}) => {
+test("Tab reaches the links in an overflowing dialog body and scrolls it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 380 });
   await page.locator(".node--data", { hasText: "d1.parquet" }).first().focus();
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog", { name: "d1.parquet" });
   const body = dialog.locator(".modal-body");
   const close = dialog.getByRole("button", { name: "Close" });
+  await expect(dialog).toBeFocused();
   expect(await body.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  // The body holds the spec links, so Modal does not make it a Tab stop of its own (that
+  // fallback is only for a scroller with nothing focusable inside). Focusing a link inside
+  // it scrolls it into view, and ArrowUp then scrolls it back toward the top.
   await page.keyboard.press("Shift+Tab");
-  await expect(body).toBeFocused();
+  const lastNoteLink = body.locator(".inspector-notes a").last();
+  await expect(lastNoteLink).toBeFocused();
+  await expect(lastNoteLink).toBeInViewport();
+  const scrollTopAfterFocus = await body.evaluate((el) => el.scrollTop);
+  expect(scrollTopAfterFocus).toBeGreaterThan(0);
+  await page.keyboard.press("ArrowUp");
+  await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBeLessThan(scrollTopAfterFocus);
   await page.keyboard.press("Tab");
   await expect(close).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(body).toBeFocused();
 });
 
 test("the row picker is a labelled modal dialog and returns focus", async ({ page }) => {
@@ -211,4 +218,41 @@ test("the theme toggle flips light and dark", async ({ page }) => {
   const second = await html.getAttribute("data-theme");
   expect(first).not.toBe(second);
   expect(new Set([first, second])).toEqual(new Set(["dark", "light"]));
+});
+
+test("the header states the audience from page.json and the spec version", async ({ page }) => {
+  const audience = page.locator(".header__audience");
+  const version = page.locator(".header__version");
+  await expect(audience).toHaveText("For: " + pageMeta.audience);
+  await expect(version).toHaveText("Models format version 2 of the Iceberg table spec.");
+  await expect(version.getByRole("link", { name: "Iceberg table spec" })).toHaveAttribute(
+    "href",
+    "https://iceberg.apache.org/spec/#format-versioning",
+  );
+});
+
+test("the scope card links what the page leaves out", async ({ page }) => {
+  const scope = page.locator(".scope");
+  for (const [name, href] of [
+    ["REST catalog", "https://iceberg.apache.org/rest-catalog-spec/"],
+    ["Equality delete files", "https://iceberg.apache.org/spec/#equality-delete-files"],
+    ["deletion vectors", "https://iceberg.apache.org/spec/#deletion-vectors"],
+    ["row lineage", "https://iceberg.apache.org/spec/#row-lineage"],
+    ["multi-engine support", "https://iceberg.apache.org/multi-engine-support/"],
+  ]) {
+    await expect(scope.getByRole("link", { name })).toHaveAttribute("href", href);
+  }
+  await expect(scope).toContainText("Models format version 2");
+  await expect(scope).toContainText("(which replace position delete files)");
+});
+
+test("the inspector links the spec and marks simplifications", async ({ page }) => {
+  await page.locator(".node--manifest", { hasText: "m1.avro" }).click();
+  const notes = page.locator(".modal-panel .inspector-notes");
+  await expect(notes.getByRole("link", { name: "Manifests" })).toHaveAttribute(
+    "href",
+    "https://iceberg.apache.org/spec/#manifests",
+  );
+  await expect(notes).toContainText("Simplified: Decoded from Avro");
+  await expect(notes).toContainText("Iceberg's default target for a data file is 512 MB.");
 });
