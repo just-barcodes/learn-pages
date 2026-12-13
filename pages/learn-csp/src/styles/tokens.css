@@ -1,0 +1,102 @@
+/*
+ * Palette: printed specification. Warm paper, near-black ink, and three verdict colours
+ * (allowed green, blocked vermilion, reported amber) that always come with a text label.
+ * Light is the default; dark follows the system unless <html data-theme> pins a choice.
+ */
+:root {
+  --font-text: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --measure: 44rem;
+  --wide: 74rem;
+
+  color-scheme: light;
+  --paper: #f6f4ee;
+  --paper-raised: #fbfaf6;
+  --panel: #edeae1;
+  --code-bg: #ebe7dc;
+  --ink: #1c2120;
+  --ink-2: #474f4c;
+  --ink-3: #5c6460;
+  --rule: #d6d1c3;
+  --rule-strong: #858071;
+  --accent: #2c4aa8;
+  --accent-bg: #e2e7f6;
+  --focus: #2c4aa8;
+
+  --allow: #1b6644;
+  --allow-bg: #d9eee1;
+  --block: #b0241a;
+  --block-bg: #f8dfda;
+  --report: #855600;
+  --report-bg: #f4e6c4;
+
+  --tok-directive: #2c4aa8;
+  --tok-keyword: #7a3594;
+  --tok-host: #1b6644;
+  --tok-scheme: #0b6672;
+  --tok-nonce-hash: #855600;
+  --tok-invalid: #b0241a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #121514;
+    --paper-raised: #171b19;
+    --panel: #1c2220;
+    --code-bg: #1f2523;
+    --ink: #e8e5dc;
+    --ink-2: #bdbab0;
+    --ink-3: #a19e95;
+    --rule: #2d3431;
+    --rule-strong: #737a76;
+    --accent: #a3b8ff;
+    --accent-bg: #222b45;
+    --focus: #a3b8ff;
+
+    --allow: #74d3a0;
+    --allow-bg: #173322;
+    --block: #ff8f80;
+    --block-bg: #3d1c17;
+    --report: #f2c463;
+    --report-bg: #352a10;
+
+    --tok-directive: #a3b8ff;
+    --tok-keyword: #dbaaf2;
+    --tok-host: #74d3a0;
+    --tok-scheme: #80d4df;
+    --tok-nonce-hash: #f2c463;
+    --tok-invalid: #ff8f80;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121514;
+  --paper-raised: #171b19;
+  --panel: #1c2220;
+  --code-bg: #1f2523;
+  --ink: #e8e5dc;
+  --ink-2: #bdbab0;
+  --ink-3: #a19e95;
+  --rule: #2d3431;
+  --rule-strong: #737a76;
+  --accent: #a3b8ff;
+  --accent-bg: #222b45;
+  --focus: #a3b8ff;
+
+  --allow: #74d3a0;
+  --allow-bg: #173322;
+  --block: #ff8f80;
+  --block-bg: #3d1c17;
+  --report: #f2c463;
+  --report-bg: #352a10;
+
+  --tok-directive: #a3b8ff;
+  --tok-keyword: #dbaaf2;
+  --tok-host: #74d3a0;
+  --tok-scheme: #80d4df;
+  --tok-nonce-hash: #f2c463;
+  --tok-invalid: #ff8f80;
+}
