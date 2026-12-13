@@ -9,7 +9,8 @@ Rules for every page in this repository. Rules 1 to 12 were adopted on 2026-12-1
 
 ## Content
 
-3. **Accurate and complete within scope.** Check claims against primary sources (specification, official docs, source code) and link them. Show the version covered and a "last verified" date. Mark anything uncertain or simplified.
+3. **Accurate and complete within scope.** Check claims against primary sources (specification, official docs, source code) and link them. Show the version covered (the spec, docs or software version the page matches). Mark anything uncertain or simplified.
+   - 2026-12-13: Pages no longer show a "last verified" date.
 4. **Interactive where it teaches.** An interaction earns its place when changing an input shows a consequence better than prose would. No decorative animation. A simulation must match real behaviour or say where it simplifies.
 5. **Notes live elsewhere.** Personal learning notes go on the personal website and link to the page; the page links back. The page itself is not a diary.
 
