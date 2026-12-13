@@ -1,0 +1,22 @@
+[
+  {
+    "file": "pages/learn-llm-agents/src/sections/BuildUp/SafetyPanel.tsx",
+    "text": "✋",
+    "reason": "Approval state marker in the human sign-off demo. Replacing it changes the page's look, which needs a page pull request."
+  },
+  {
+    "file": "pages/learn-llm-agents/src/sections/BuildUp/SafetyPanel.tsx",
+    "text": "✅",
+    "reason": "Approval state marker in the human sign-off demo. Replacing it changes the page's look, which needs a page pull request."
+  },
+  {
+    "file": "pages/learn-llm-agents/src/sections/BuildUp/safetyData.ts",
+    "text": "✋",
+    "reason": "Approval state marker in the human sign-off demo. Replacing it changes the page's look, which needs a page pull request."
+  },
+  {
+    "file": "pages/learn-llm-agents/src/sections/BuildUp/safetyData.ts",
+    "text": "✅",
+    "reason": "Approval state marker in the human sign-off demo. Replacing it changes the page's look, which needs a page pull request."
+  }
+]
