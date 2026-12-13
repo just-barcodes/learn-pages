@@ -54,7 +54,11 @@ function assembledSite(t: TestContext) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const pagesDir = join(root, "pages");
   for (const slug of ["learn-live", "learn-other"]) writeBuiltPage(join(pagesDir, slug, "dist"));
-  writeFile(join(root, "site-dist", "index.html"), "<html><head></head><body></body></html>");
+  writeFile(
+    join(root, "site-dist", "index.html"),
+    `<html><head><link rel="icon" href="./favicon.svg"></head><body></body></html>`,
+  );
+  writeFile(join(root, "site-dist", "favicon.svg"), "<svg/>");
   const rootDist = join(root, "dist");
   const options = {
     pages: ["learn-live", "learn-other"].map((slug) => ({ slug, title: slug, summary: "S", audience: "A" })),
@@ -116,6 +120,32 @@ test("refuses a live page with a file that is not content-hashed", (t) => {
   const site = assembledSite(t);
   writeFile(join(site.options.pagesDir, "learn-live", "dist", "data", "tables.json"), "{}");
   assert.throws(() => assemble(site.options), /data\/tables\.json is not content-hashed/);
+});
+
+test("refuses a live page whose icon link does not resolve", (t) => {
+  const site = assembledSite(t);
+  rmSync(join(site.options.pagesDir, "learn-live", "dist", "favicon.svg"));
+  assert.throws(() => assemble(site.options), /pages\/learn-live\/dist:\n {2}index\.html links icon "\.\/favicon\.svg"/);
+});
+
+test("refuses a live page whose icon link leaves its own folder", (t) => {
+  const site = assembledSite(t);
+  const index = join(site.options.pagesDir, "learn-live", "dist", "index.html");
+  writeFile(index, PAGE_HTML.replace("./favicon.svg", "../favicon.svg"));
+  writeFile(join(site.options.pagesDir, "learn-live", "favicon.svg"), "<svg/>");
+  assert.throws(() => assemble(site.options), /pages\/learn-live\/dist:\n {2}index\.html links icon "\.\.\/favicon\.svg"/);
+});
+
+test("refuses a site whose root favicon is missing, which the landing page and drafts/ link", (t) => {
+  const site = assembledSite(t);
+  rmSync(join(site.options.siteDist, "favicon.svg"));
+  assert.throws(() => assemble(site.options), (error: Error) => {
+    assert.match(error.message, /^dist:\n/);
+    assert.match(error.message, /^ {2}index\.html links icon "\.\/favicon\.svg"/m);
+    assert.match(error.message, /^ {2}drafts\/index\.html links icon "\.\.\/favicon\.svg"/m);
+    assert.match(error.message, /^ {2}drafts\/learn-live\/index\.html links icon "\.\.\/\.\.\/favicon\.svg"/m);
+    return true;
+  });
 });
 
 test("serves a new page's preview at drafts/<target>/ with noindex and the pull request sha", (t) => {

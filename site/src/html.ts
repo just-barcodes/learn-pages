@@ -26,13 +26,15 @@ export function injectHead(html: string, tags: string[]): string {
   return `${html.slice(0, headEnd)}${tags.join("\n")}\n${html.slice(headEnd)}`;
 }
 
-function renderDocument(title: string, body: string, head = ""): string {
+/** rootPath leads from the page to the site root, where the favicon is. */
+function renderDocument(title: string, body: string, rootPath: string, head = ""): string {
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${escapeHtml(title)}</title>
+    <link rel="icon" type="image/svg+xml" href="${rootPath}favicon.svg" />
     ${NOINDEX_META}${head}
     <style>
       :root {
@@ -65,6 +67,7 @@ export function renderDraftStub(slug: string): string {
   return renderDocument(
     "Published",
     `    <p>No working preview is open for this page. It is published at <a href="${redirectUrl}">${redirectUrl}</a>.</p>`,
+    "../../",
     `\n    <meta http-equiv="refresh" content="0; url=${redirectUrl}" />`,
   );
 }
@@ -111,5 +114,5 @@ ${previews.map(renderPreviewRow).join("\n")}
       </tbody>
     </table>`;
   const notice = warning === undefined ? "" : `    <p role="alert"><strong>Warning:</strong> ${escapeHtml(warning)}</p>\n`;
-  return renderDocument("Previews", `    <h1>Previews</h1>\n${notice}${content}`);
+  return renderDocument("Previews", `    <h1>Previews</h1>\n${notice}${content}`, "../");
 }

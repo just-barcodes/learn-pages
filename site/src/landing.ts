@@ -17,6 +17,7 @@ export function renderLanding(pages: PageMeta[]): string {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Learning pages</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="description" content="Interactive pages, each teaching one technical topic." />
     <style>
       :root {

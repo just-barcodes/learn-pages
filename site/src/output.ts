@@ -8,6 +8,7 @@ import {
   renderDraftsIndex,
   renderDraftStub,
 } from "./html.ts";
+import { iconProblems } from "./icons.ts";
 import type { PageMeta } from "./metadata.ts";
 import { DRAFTS_DIR, markBroken, PREVIEWS_FILE, type Preview } from "./previews.ts";
 
@@ -44,7 +45,8 @@ export interface AssembleOptions {
  * Build the live site into rootDist: the landing page, robots.txt and every page at <slug>/.
  * Under drafts/: a stub forwarding to the live page for every page, and an empty index.
  * Every HTML file carries a build marker with liveSha. Throws if a page ships a file that is
- * not content-hashed.
+ * not content-hashed, or if an HTML file has no icon link or an icon link that does not resolve
+ * to a file in its page folder (for pages) or in rootDist.
  */
 export function assemble({ pages, pagesDir, siteDist, rootDist, liveSha }: AssembleOptions): void {
   rmSync(rootDist, { recursive: true, force: true });
@@ -56,7 +58,8 @@ export function assemble({ pages, pagesDir, siteDist, rootDist, liveSha }: Assem
     if (!existsSync(join(builtDir, "index.html"))) {
       throw new Error(`pages/${page.slug}/dist/index.html is missing; build the page first`);
     }
-    const problems = cacheProblems(builtDir);
+    // Checked per page too, so an icon link cannot rely on a file outside the page's folder.
+    const problems = [...cacheProblems(builtDir), ...iconProblems(builtDir)];
     if (problems.length > 0) {
       throw new Error(`pages/${page.slug}/dist:\n  ${problems.join("\n  ")}`);
     }
@@ -65,6 +68,8 @@ export function assemble({ pages, pagesDir, siteDist, rootDist, liveSha }: Assem
   injectIntoEveryHtmlFile(rootDist, [buildMarker(liveSha)]);
   for (const page of pages) writeStub(rootDist, page.slug, liveSha);
   writeDraftsIndex(rootDist, [], liveSha);
+  const problems = iconProblems(rootDist);
+  if (problems.length > 0) throw new Error(`dist:\n  ${problems.join("\n  ")}`);
 }
 
 export interface PreviewEntry {
