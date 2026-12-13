@@ -8,7 +8,9 @@ test('sidebar links switch sections, update the hash and work with Back', async 
   await page.goto('/')
   await expect(sidebar(page).getByRole('link', { name: /What is CORS/ })).toHaveAttribute('aria-current', 'page')
 
-  await sidebar(page).getByRole('link', { name: /Request flow/ }).click()
+  await sidebar(page)
+    .getByRole('link', { name: /Request flow/ })
+    .click()
   await expect(page).toHaveURL(/#flow$/)
   await expect(page.getByRole('heading', { level: 2, name: 'How a request actually flows' })).toBeVisible()
   await expect(sidebar(page).getByRole('link', { name: /Request flow/ })).toHaveAttribute('aria-current', 'page')
@@ -114,7 +116,12 @@ test('playground buttons expose their pressed state', async ({ page }) => {
   await page.getByRole('button', { name: 'PUT', exact: true }).click()
   await expect(page.getByRole('button', { name: 'PUT', exact: true, pressed: true })).toBeVisible()
 
-  for (const name of ['Include credentials', 'Access-Control-Allow-Methods', 'Access-Control-Allow-Headers', 'Access-Control-Allow-Credentials']) {
+  for (const name of [
+    'Include credentials',
+    'Access-Control-Allow-Methods',
+    'Access-Control-Allow-Headers',
+    'Access-Control-Allow-Credentials',
+  ]) {
     const row = page.getByRole('button', { name: new RegExp(`^${name}`) })
     await expect(row).toHaveAttribute('aria-pressed', 'false')
     await row.click()

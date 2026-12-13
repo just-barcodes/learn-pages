@@ -12,8 +12,7 @@ export function SameOrigin() {
       </p>
       <p className="prose">
         An <strong>origin</strong> is the triple <span className="chip">scheme + host + port</span>. Change any one and
-        it is a different origin. Compared against{' '}
-        <span className={styles.okOrigin}>https://app.example.com</span>:
+        it is a different origin. Compared against <span className={styles.okOrigin}>https://app.example.com</span>:
       </p>
 
       <div className={styles.table}>

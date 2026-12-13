@@ -1,5 +1,6 @@
 {
-  "name": "iceberg-explorer",
+  "name": "learn-apache-iceberg",
+  "private": true,
   "version": "1.0.0",
   "description": "Interactive visualization of what happens inside an Apache Iceberg table as you run commits.",
   "type": "module",
@@ -14,9 +15,8 @@
     "typecheck": "tsc -b --noEmit",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "format": "prettier --check .",
-    "format:check": "prettier --check .",
-    "format:write": "prettier --write ."
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

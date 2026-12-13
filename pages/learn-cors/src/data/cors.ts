@@ -389,7 +389,11 @@ export const setupGroups: SetupGroup[] = [
         src: 'github.com',
         href: 'https://github.com/adamchainz/django-cors-headers',
       },
-      { name: 'FastAPI · CORSMiddleware', src: 'fastapi.tiangolo.com', href: 'https://fastapi.tiangolo.com/tutorial/cors/' },
+      {
+        name: 'FastAPI · CORSMiddleware',
+        src: 'fastapi.tiangolo.com',
+        href: 'https://fastapi.tiangolo.com/tutorial/cors/',
+      },
       { name: 'Starlette', src: 'starlette.io', href: 'https://www.starlette.io/middleware/#corsmiddleware' },
     ],
   },
@@ -397,7 +401,11 @@ export const setupGroups: SetupGroup[] = [
     label: 'RUBY',
     links: [
       { name: 'Rails · rack-cors', src: 'github.com', href: 'https://github.com/cyu/rack-cors' },
-      { name: 'Sinatra · sinatra-cross_origin', src: 'github.com', href: 'https://github.com/britg/sinatra-cross_origin' },
+      {
+        name: 'Sinatra · sinatra-cross_origin',
+        src: 'github.com',
+        href: 'https://github.com/britg/sinatra-cross_origin',
+      },
     ],
   },
   {
@@ -433,7 +441,11 @@ export const setupGroups: SetupGroup[] = [
   {
     label: '.NET',
     links: [
-      { name: 'ASP.NET Core · CORS', src: 'learn.microsoft.com', href: 'https://learn.microsoft.com/aspnet/core/security/cors' },
+      {
+        name: 'ASP.NET Core · CORS',
+        src: 'learn.microsoft.com',
+        href: 'https://learn.microsoft.com/aspnet/core/security/cors',
+      },
     ],
   },
   {

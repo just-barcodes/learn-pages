@@ -33,7 +33,10 @@ test("the stub forwards to the live page by relative URL and is noindex", () => 
 });
 
 test("the stub links the site favicon two folders up", () => {
-  assert.match(renderDraftStub("learn-cors"), /<link rel="icon" type="image\/svg\+xml" href="\.\.\/\.\.\/favicon\.svg" \/>/);
+  assert.match(
+    renderDraftStub("learn-cors"),
+    /<link rel="icon" type="image\/svg\+xml" href="\.\.\/\.\.\/favicon\.svg" \/>/,
+  );
 });
 
 test("the index links the site favicon one folder up", () => {

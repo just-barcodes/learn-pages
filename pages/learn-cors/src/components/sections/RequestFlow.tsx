@@ -35,8 +35,7 @@ export function RequestFlow() {
   const advance = (dir: number) => setStep((s) => Math.min(Math.max(s + dir, 0), steps.length - 1))
 
   const stepColor = markerColor(cur.marker, cur.arrow)
-  const wireColor =
-    cur.arrow === 'request' ? 'var(--accent)' : cur.arrow === 'response' ? 'var(--ok)' : 'var(--border)'
+  const wireColor = cur.arrow === 'request' ? 'var(--accent)' : cur.arrow === 'response' ? 'var(--ok)' : 'var(--border)'
   const badgeColor =
     cur.marker === 'ok' ? 'var(--ok)' : cur.marker === 'blocked' ? 'var(--danger-strong)' : 'var(--accent)'
   const label = cur.marker === 'ok' || cur.marker === 'blocked' ? `${markerGlyph(cur.marker)} ${cur.label}` : cur.label
@@ -47,9 +46,9 @@ export function RequestFlow() {
     <section id="flow" className="section">
       <h2 className="h2">How a request actually flows</h2>
       <p className="lead">
-        Pick a scenario and step through it. Some succeed; the rest are the failures people actually hit. The line
-        shows the current hop: a blue arrow flows from browser to server on the way out, a green one flows back on the
-        reply. Each step shows the exact bytes on the wire and what the browser decides.
+        Pick a scenario and step through it. Some succeed; the rest are the failures people actually hit. The line shows
+        the current hop: a blue arrow flows from browser to server on the way out, a green one flows back on the reply.
+        Each step shows the exact bytes on the wire and what the browser decides.
       </p>
 
       <div className={styles.frame}>
@@ -85,7 +84,14 @@ export function RequestFlow() {
                   boxShadow: browserActive ? `0 0 0 3px color-mix(in srgb, ${stepColor} 22%, transparent)` : 'none',
                 }}
               >
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style={{ stroke: 'var(--accent)' }} strokeWidth="1.8">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  style={{ stroke: 'var(--accent)' }}
+                  strokeWidth="1.8"
+                >
                   <rect x="3" y="4" width="18" height="14" rx="2" />
                   <path d="M3 8h18" />
                   <circle cx="6" cy="6" r="0.6" style={{ fill: 'var(--accent)' }} />
@@ -104,7 +110,14 @@ export function RequestFlow() {
                   boxShadow: serverActive ? `0 0 0 3px color-mix(in srgb, ${stepColor} 22%, transparent)` : 'none',
                 }}
               >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ stroke: 'var(--warn-ink)' }} strokeWidth="1.8">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  style={{ stroke: 'var(--warn-ink)' }}
+                  strokeWidth="1.8"
+                >
                   <rect x="4" y="4" width="16" height="6" rx="1.5" />
                   <rect x="4" y="14" width="16" height="6" rx="1.5" />
                   <path d="M8 7h.01M8 17h.01" />
@@ -117,7 +130,9 @@ export function RequestFlow() {
             <div className={styles.wireArea}>
               <div className={styles.wire} data-dir={cur.arrow} style={{ '--wire': wireColor } as CSSProperties} />
               {cur.arrow === 'request' && <span className={styles.arrowRight} style={{ borderLeftColor: wireColor }} />}
-              {cur.arrow === 'response' && <span className={styles.arrowLeft} style={{ borderRightColor: wireColor }} />}
+              {cur.arrow === 'response' && (
+                <span className={styles.arrowLeft} style={{ borderRightColor: wireColor }} />
+              )}
               <div className={styles.wireLabel} style={{ color: stepColor, borderColor: stepColor }}>
                 {label}
               </div>

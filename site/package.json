@@ -5,6 +5,9 @@
   "description": "Landing page generator, assembly of the deployable output, preview build and merge.",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "node --test \"src/**/*.test.ts\"",
     "build": "node src/build.ts",
     "test:e2e": "playwright test --project=e2e",
@@ -13,6 +16,9 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
   }

@@ -14,7 +14,8 @@ export function BrowserVsCurl() {
         <div className={styles.head}>
           <span className={styles.headLabel}>SAME REQUEST, TWO CLIENTS</span>
           <span className={styles.headMeta}>
-            server sends: <span className={styles.headMetaValue}>Access-Control-Allow-Origin: https://app.example.com</span>
+            server sends:{' '}
+            <span className={styles.headMetaValue}>Access-Control-Allow-Origin: https://app.example.com</span>
           </span>
         </div>
 
@@ -67,9 +68,8 @@ export function BrowserVsCurl() {
 
         <div className={styles.foot}>
           <strong style={{ color: 'var(--text)' }}>Consequence:</strong> a{' '}
-          <b>CORS error can never be “fixed” from the front-end</b>. Removing it means changing what the{' '}
-          <em>server</em> sends. It also means CORS is worthless as a server-side security control, it stops browsers,
-          not attackers.
+          <b>CORS error can never be “fixed” from the front-end</b>. Removing it means changing what the <em>server</em>{' '}
+          sends. It also means CORS is worthless as a server-side security control, it stops browsers, not attackers.
         </div>
       </div>
     </section>

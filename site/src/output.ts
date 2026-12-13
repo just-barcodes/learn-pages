@@ -1,13 +1,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { cacheProblems, filesUnder } from "./hashed.ts";
-import {
-  buildMarker,
-  injectHead,
-  NOINDEX_META,
-  renderDraftsIndex,
-  renderDraftStub,
-} from "./html.ts";
+import { buildMarker, injectHead, NOINDEX_META, renderDraftsIndex, renderDraftStub } from "./html.ts";
 import { iconProblems } from "./icons.ts";
 import type { PageMeta } from "./metadata.ts";
 import { DRAFTS_DIR, markBroken, PREVIEWS_FILE, type Preview } from "./previews.ts";

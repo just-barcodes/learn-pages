@@ -56,6 +56,7 @@ Run from the repository root. pnpm is pinned in `packageManager`; run it through
 
 - `corepack pnpm install`: install every workspace.
 - `corepack pnpm typecheck`, `lint`, `format:check`, `test`, `test:e2e`: run that check in every workspace that defines it.
+- Every workspace, a new page included, defines `typecheck`, `lint` (oxlint), `format` (Prettier, writes) and `format:check` (Prettier, checks only), with its own `.oxlintrc.json` and `.prettierrc.json`.
 - Before the first `test:e2e`, install Chromium once per workspace: `corepack pnpm --dir <workspace> exec playwright install chromium` (see README.md).
 - `corepack pnpm test:visual`: the screenshot comparison. Run it only in the Playwright Docker image that CI uses: screenshots taken elsewhere differ in fonts and rendering.
 - `corepack pnpm build`: build every workspace, then assemble `dist/` (landing page at the root, each page in `dist/<name>/`).

@@ -36,7 +36,10 @@ test("reads unquoted attribute values", () => {
 test("allows references to pages and folders", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "hashed-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  writeFileSync(join(dir, "index.html"), `<a href="./other/"></a><a href="about.html"></a><a href=".."></a><a href="."></a>`);
+  writeFileSync(
+    join(dir, "index.html"),
+    `<a href="./other/"></a><a href="about.html"></a><a href=".."></a><a href="."></a>`,
+  );
   assert.deepEqual(cacheProblems(dir), []);
 });
 

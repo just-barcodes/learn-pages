@@ -6,8 +6,9 @@ export function Options() {
       <h2 className="h2">The OPTIONS preflight</h2>
       <p className="lead">
         Before sending a non-simple request, the browser sends an automatic <code className="chip">OPTIONS</code>{' '}
-        request that carries no body. It is asking: <em>“I am about to send a PUT with an Authorization header from this
-        origin, is that allowed?”</em> Your server must answer, or the real request never leaves the browser.
+        request that carries no body. It is asking:{' '}
+        <em>“I am about to send a PUT with an Authorization header from this origin, is that allowed?”</em> Your server
+        must answer, or the real request never leaves the browser.
       </p>
 
       <div className={styles.pair}>

@@ -36,7 +36,7 @@ Requires Node.js 22.18 or newer. pnpm is pinned in `package.json` and runs throu
 corepack pnpm install
 corepack pnpm typecheck
 corepack pnpm lint
-corepack pnpm format:check
+corepack pnpm format:check   # corepack pnpm format writes the fixes
 corepack pnpm test
 corepack pnpm test:e2e     # Playwright; needs browsers, see below
 corepack pnpm test:visual  # screenshot comparison; CI runs it in the Playwright Docker image, see docs/visual-tests.md

@@ -53,9 +53,7 @@ const SHORT_SHA_LENGTH = 7;
 
 /** Pull requests that get previews: from this repository, not from Dependabot. */
 export function eligiblePullRequests(pullRequests: PullRequest[]): PullRequest[] {
-  return pullRequests.filter(
-    (pr) => !pr.isCrossRepository && !DEPENDABOT_LOGINS.has(pr.author?.login ?? ""),
-  );
+  return pullRequests.filter((pr) => !pr.isCrossRepository && !DEPENDABOT_LOGINS.has(pr.author?.login ?? ""));
 }
 
 /** Page folders touched by a list of changed file paths (`pages/<slug>/...`). Sorted, unique. */
@@ -108,8 +106,7 @@ export function assignTargets(
   );
   const targets = new Map<string, string>();
   const taken = new Set<string>();
-  const isFree = (target: string, slug: string) =>
-    !taken.has(target) && (target === slug || !liveSlugs.has(target));
+  const isFree = (target: string, slug: string) => !taken.has(target) && (target === slug || !liveSlugs.has(target));
   for (const { prNumber, slug, target } of previous) {
     const key = previewKey(prNumber, slug);
     if (wanted.has(key) && isFree(target, slug) && !targets.has(key)) {

@@ -9,9 +9,6 @@ test("links to every page under its folder name", async ({ page }) => {
 
   await page.goto("/");
   for (const meta of pageMetas) {
-    await expect(page.getByRole("link", { name: meta.title, exact: true })).toHaveAttribute(
-      "href",
-      `./${meta.slug}/`,
-    );
+    await expect(page.getByRole("link", { name: meta.title, exact: true })).toHaveAttribute("href", `./${meta.slug}/`);
   }
 });

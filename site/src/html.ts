@@ -113,6 +113,7 @@ export function renderDraftsIndex(previews: Preview[], warning?: string): string
 ${previews.map(renderPreviewRow).join("\n")}
       </tbody>
     </table>`;
-  const notice = warning === undefined ? "" : `    <p role="alert"><strong>Warning:</strong> ${escapeHtml(warning)}</p>\n`;
+  const notice =
+    warning === undefined ? "" : `    <p role="alert"><strong>Warning:</strong> ${escapeHtml(warning)}</p>\n`;
   return renderDocument("Previews", `    <h1>Previews</h1>\n${notice}${content}`, "../");
 }

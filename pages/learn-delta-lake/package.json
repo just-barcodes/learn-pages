@@ -1,5 +1,6 @@
 {
-  "name": "delta-explorer",
+  "name": "learn-delta-lake",
+  "private": true,
   "version": "1.0.0",
   "description": "Interactive visualization of what happens inside a Delta Lake table as you run commits.",
   "type": "module",
@@ -9,9 +10,8 @@
     "preview": "vite preview",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "format": "prettier --check .",
+    "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "format:write": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test --project=e2e",
