@@ -1,4 +1,5 @@
 import { headerDocs } from '../../data/cors'
+import { SourceLinks } from '../SourceLinks'
 import styles from './HeaderDocs.module.css'
 
 export function HeaderDocs() {
@@ -14,6 +15,7 @@ export function HeaderDocs() {
             </div>
             <div className={styles.example}>{h.example}</div>
             <div className={styles.desc}>{h.desc}</div>
+            <SourceLinks links={h.sourceLinks} />
           </div>
         ))}
       </div>
