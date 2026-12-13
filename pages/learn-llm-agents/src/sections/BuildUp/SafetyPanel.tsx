@@ -1,4 +1,6 @@
 import { Term } from '../../components/glossary/Term.tsx';
+import { SourceLinks } from '../../components/SourceLinks/SourceLinks.tsx';
+import { sources } from '../../data/sources.ts';
 import { FlowDiagram, type FlowNode } from '../../components/FlowDiagram/FlowDiagram.tsx';
 import {
   GuardNode,
@@ -158,6 +160,12 @@ export function SafetyPanel() {
             notion of truth. It is only predicting the next likely word, and the likely
             word is not always the true one.
           </p>
+          <p className={text.note}>
+            Simplified: “no notion of truth” overstates it. A model can abstain when it is
+            uncertain. Hallucinations persist partly because training and evaluation
+            reward a confident guess over admitting uncertainty.
+          </p>
+          <SourceLinks links={[sources.openaiHallucination]} />
         </div>
         <div className={styles.card}>
           <div className={styles.cardTitle}>

@@ -1,5 +1,5 @@
 {
   "title": "What is an AI agent?",
   "summary": "An interactive, visual explainer of how a plain chat model becomes a full AI agent: tools, retrieval, orchestration, safety, and protocols.",
-  "audience": "Developers who have used chat models and want to understand how agents are built around them."
+  "audience": "Anyone curious how chat models become agents; no technical background needed."
 }

@@ -37,10 +37,32 @@
   max-width: 720px;
   margin: 0 0 26px;
 }
+/* Groups a .small paragraph with its "Simplified" note and sources. The group takes
+   .small's width and bottom gap, so the note sits directly under the paragraph. */
+.withNote {
+  max-width: 720px;
+  margin-bottom: 26px;
+}
+.withNote > .small {
+  margin-bottom: 0;
+}
 .eyebrow {
   font: 700 15px var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--fg-dim);
   margin: 0 0 12px;
+}
+/* "Simplified" and "Sources:" notes. 13.5px matches the panel prose they annotate
+   (.small, card bodies); smaller cards pass a size class to SourceLinks. --fg-muted keeps 4.5:1 contrast, unlike --fg-dim in .small. */
+.note {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  margin: 10px 0 0;
+}
+/* Links inside --fg-muted text: --fg with an underline keeps 4.5:1. */
+.linksInMutedText a {
+  color: var(--fg);
+  text-decoration: underline;
 }
