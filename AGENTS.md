@@ -47,9 +47,9 @@ When a change is meant to alter how a page looks (a page PR, a new page, or a de
 
 1. Add the `preview` label to the pull request, then push a commit (`git commit --allow-empty` works). Adding a label alone does not start CI. The run regenerates the baselines in the same image, uploads them as the `visual-baselines` artifact, and fails until they are committed.
 2. Download the artifact into an empty directory outside the repository (`gh run download <run-id> -n visual-baselines -D <dir>`). It keeps the repository paths (`pages/<name>/tests/visual/__screenshots__/`, `site/tests/visual/__screenshots__/`). Copy only the `.png` files under those paths into the repository; do not unpack the artifact over the working copy, because the pull request's own code builds it. Use `git diff` and `git status` to find the changed and new images, and look at each one.
-3. Commit them, remove the label, and push. The run passes when the committed baselines match.
+3. Commit them and push. The run passes when the committed baselines match, with or without the label.
 
-The same label also starts a preview deploy (see Previews); a Dependabot pull request gets none.
+The same label also starts a preview deploy (see Previews); a Dependabot pull request gets none. Removing the label also takes the preview down, so keep it while the preview is needed.
 
 On a Dependabot pull request, auto-merge stops once someone else pushes to it, so merge it by hand after step 3.
 
