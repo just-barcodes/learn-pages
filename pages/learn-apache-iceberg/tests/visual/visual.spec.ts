@@ -3,6 +3,23 @@ import { expect, test, type Page } from "@playwright/test";
 // Visual regression test. It compares the page with committed baseline screenshots.
 // Baselines come from the Playwright Docker image; see AGENTS.md.
 
+async function expectModalOpened(page: Page) {
+  // Without this wait, the screenshot sometimes caught the modal mid fade-in.
+  const overlay = page.locator(".modal-overlay");
+  await expect(overlay).toHaveCSS("opacity", "1");
+  await expect(page.locator(".modal-panel")).toHaveCSS("opacity", "1");
+  // Finished animations with fill "both" stay in getAnimations(), so wait until none still runs.
+  await expect
+    .poll(() =>
+      overlay.evaluate((element) =>
+        element
+          .getAnimations({ subtree: true })
+          .every((animation) => animation.playState === "finished"),
+      ),
+    )
+    .toBe(true);
+}
+
 async function expectFontsLoaded(page: Page) {
   // Never compare, or save as a baseline, a page drawn with a fallback font.
   // The fonts are @fontsource imports. If they stop applying, no font face exists
@@ -102,13 +119,8 @@ for (const colorScheme of ["light", "dark"] as const) {
       await expect(page.locator(".modal-panel .grid")).toBeVisible();
       // Keep hover styles out of the screenshot.
       await page.mouse.move(0, 0);
-      // toHaveScreenshot finishes running animations, but in CI it still captured the
-      // modal halfway through its entrance animation. Let every animation and
-      // transition end by itself.
-      await page.evaluate(() =>
-        Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
-      );
-      await expect(page).toHaveScreenshot(`${colorScheme}-modal.png`);
+      await expectModalOpened(page);
+      await expect(page).toHaveScreenshot(`${colorScheme}-modal.png`, { animations: "disabled" });
     });
   });
 }
