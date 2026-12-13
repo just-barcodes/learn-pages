@@ -4,7 +4,7 @@
 import { expect, test } from "@playwright/test";
 
 // Visual regression test. It compares the whole page with a committed baseline
-// screenshot. Baselines come from the Playwright Docker image; see AGENTS.md.
+// screenshot. Baselines come from the Playwright Docker image; see docs/visual-tests.md.
 for (const colorScheme of ["light", "dark"] as const) {
   test.describe(`${colorScheme} colour scheme`, () => {
     test.use({ colorScheme });

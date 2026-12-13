@@ -11,7 +11,7 @@ export default defineConfig({
   use: { baseURL, trace: "on-first-retry" },
   projects: [
     { name: "e2e", testDir: "./tests/e2e", use: { ...devices["Desktop Chrome"] } },
-    // Screenshot comparison, one test at a time. Baselines come from the Playwright Docker image; see AGENTS.md.
+    // Screenshot comparison, one test at a time. Baselines come from the Playwright Docker image; see docs/visual-tests.md.
     {
       name: "visual",
       testDir: "./tests/visual",

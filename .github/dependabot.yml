@@ -18,7 +18,7 @@ updates:
     groups:
       # Playwright first: a dependency joins the first group that matches. A new
       # Playwright can change the screenshots, which holds its pull request until
-      # the baselines are updated (see AGENTS.md), so it must not hold the rest.
+      # the baselines are updated (see docs/visual-tests.md), so it must not hold the rest.
       playwright:
         patterns:
           - "@playwright/test"

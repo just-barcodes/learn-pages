@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { navItems } from '../../src/data/cors'
 
 // Visual regression test. It compares every section of the page with a committed
-// baseline screenshot. Baselines come from the Playwright Docker image; see AGENTS.md.
+// baseline screenshot. Baselines come from the Playwright Docker image; see docs/visual-tests.md.
 // The page shows one section at a time, chosen by the URL hash.
 
 async function expectFontsLoaded(page: Page) {

@@ -15,14 +15,15 @@ Each page lives in `pages/<name>/` and is served at `/<name>/`. The landing page
 3. Check the deployed commit with `<meta name="build" content="<commit sha>">`, present in every generated HTML page.
 4. Give feedback on the pull request. Merging publishes the page.
 
-Previews are `noindex`, disallowed in `robots.txt` and not linked from the landing page.
+Previews are `noindex`, disallowed in `robots.txt` and not linked from the landing page. Details: [docs/previews.md](docs/previews.md).
 
 ## Layout
 
 ```
 pages/<name>/        one pnpm workspace per page, with its own styling and identity
 site/                landing page generator, assembly of the deployable output, preview build and merge
-docs/page-rules.md   the twelve rules for every page
+docs/page-rules.md   the thirteen rules for every page
+docs/                page briefs, brief template, previews, visual tests
 AGENTS.md            instructions for agents
 .github/             CI, deploy, preview and Dependabot for the whole repository
 ```
@@ -38,7 +39,7 @@ corepack pnpm lint
 corepack pnpm format:check
 corepack pnpm test
 corepack pnpm test:e2e     # Playwright; needs browsers, see below
-corepack pnpm test:visual  # screenshot comparison; CI runs it in the Playwright Docker image, see AGENTS.md
+corepack pnpm test:visual  # screenshot comparison; CI runs it in the Playwright Docker image, see docs/visual-tests.md
 corepack pnpm build        # builds every page and assembles dist/
 ```
 
