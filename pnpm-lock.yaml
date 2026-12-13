@@ -378,6 +378,64 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.12))
 
+  pages/learn-opentelemetry:
+    dependencies:
+      '@fontsource/inter-tight':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/jetbrains-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/red-hat-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/red-hat-text':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/source-code-pro':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource/source-serif-4':
+        specifier: ^5.3.2
+        version: 5.3.2
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.65.2
+        version: 1.65.2
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.12
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: ^6.3.1
+        version: 6.3.1(vite@8.4.2(@types/node@26.6.12))
+      oxlint:
+        specifier: ^1.97.0
+        version: 1.97.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: ^7.0.2007
+        version: 7.0.2009
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.2
+        version: 8.4.2(@types/node@26.6.12)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.12)(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.12))
+
   site:
     devDependencies:
       '@playwright/test':
@@ -424,6 +482,24 @@ packages:
 
   '@fontsource/ibm-plex-sans@5.3.1':
     resolution: {integrity: sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA==}
+
+  '@fontsource/inter-tight@5.3.1':
+    resolution: {integrity: sha512-q809I3p/tzwdSKadHK0D9KL8euYuqtomY6pzW8i/0m34pLyvqY63VstSocaAiZHnHU4Zkr/sPPBpE8z2rkqSYQ==}
+
+  '@fontsource/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
+
+  '@fontsource/red-hat-mono@5.3.1':
+    resolution: {integrity: sha512-ewJJJjI17rLigzVLubUK46rE7zwArQRuklFFS5NC01lAk5OZ5r03krGSY1ijHLG/SBK76qottHSH/KKgN1Ej1Q==}
+
+  '@fontsource/red-hat-text@5.3.1':
+    resolution: {integrity: sha512-fVpwrOF8s6ZoNaWnXuV13Ju8e7ASoOap+qkSglL9GZLIJZJZ7mhFmkOXaucxixQ1Ktjid6b4bn/YRCP5iiUeIA==}
+
+  '@fontsource/source-code-pro@5.3.2':
+    resolution: {integrity: sha512-pQX3lBJMQ+GXkMUy3zuRX5y4TUdeugcSqK6zsAJ3uEP2n54MArqx/S9f1y5JEzmfrm7kZWUQpQrfVWAoxr6ksA==}
+
+  '@fontsource/source-serif-4@5.3.2':
+    resolution: {integrity: sha512-HA1ODuOAOy/gNDqPIqzFA9R6d0zmqtpHVBnhZzDBfvWVodYSy57CD0V5hHdduZ+67YV6w10tZqJ2ngrUAwuWKQ==}
 
   '@jridgewell/resolve-uri@3.1.3':
     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
@@ -1392,6 +1468,18 @@ snapshots:
   '@fontsource/ibm-plex-mono@5.3.2': {}
 
   '@fontsource/ibm-plex-sans@5.3.1': {}
+
+  '@fontsource/inter-tight@5.3.1': {}
+
+  '@fontsource/jetbrains-mono@5.3.1': {}
+
+  '@fontsource/red-hat-mono@5.3.1': {}
+
+  '@fontsource/red-hat-text@5.3.1': {}
+
+  '@fontsource/source-code-pro@5.3.2': {}
+
+  '@fontsource/source-serif-4@5.3.2': {}
 
   '@jridgewell/resolve-uri@3.1.3': {}
 

@@ -1,0 +1,249 @@
+.wr {
+  --bg: #f3efe6;
+  --text: #1d2433;
+  --muted: #5e6472;
+  --rule: #d8d0bf;
+  --ink: #1f3d8a;
+  --f-v: #6b7280;
+  --f-t: #1f3d8a;
+  --f-p: #9a3412;
+  --f-s: #166534;
+  --bad: #b91c1c;
+  --box: #fbf8f2;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 'Red Hat Text', system-ui, sans-serif;
+  min-height: 100vh;
+  padding: 40px 16px 64px;
+}
+
+:root[data-theme='dark'] .wr {
+  --bg: #121212;
+  --text: #ece6d8;
+  --muted: #a39d90;
+  --rule: #2e2b26;
+  --ink: #f5b84a;
+  --f-v: #9ca3af;
+  --f-t: #f5b84a;
+  --f-p: #fb923c;
+  --f-s: #86efac;
+  --bad: #f87171;
+  --box: #1a1917;
+}
+
+.wr > * {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wr code,
+.wr pre,
+.wr h1,
+.wr h2 {
+  font-family: 'Red Hat Mono', ui-monospace, monospace;
+}
+
+.wr h1 {
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  font-weight: 600;
+  margin: 0 0 24px;
+  color: var(--ink);
+}
+
+.wr h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-top: 2px solid var(--text);
+  padding-top: 10px;
+  margin: 44px 0 10px;
+}
+
+.wr__num {
+  color: var(--ink);
+  margin-right: 8px;
+}
+
+.wr__header-hero {
+  border: 1px solid var(--rule);
+  background: var(--box);
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.wr__header-hero code {
+  font-size: clamp(0.9rem, 2.4vw, 1.35rem);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.wr__f--v {
+  color: var(--f-v);
+}
+.wr__f--t {
+  color: var(--f-t);
+}
+.wr__f--p {
+  color: var(--f-p);
+}
+.wr__f--s {
+  color: var(--f-s);
+}
+
+.wr__header-hero dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.wr__header-hero dt {
+  font-family: 'Red Hat Mono', monospace;
+  font-weight: 600;
+}
+
+.wr__header-hero dl div:nth-child(1) dt {
+  color: var(--f-v);
+}
+.wr__header-hero dl div:nth-child(2) dt {
+  color: var(--f-t);
+}
+.wr__header-hero dl div:nth-child(3) dt {
+  color: var(--f-p);
+}
+.wr__header-hero dl div:nth-child(4) dt {
+  color: var(--f-s);
+}
+
+.wr__header-hero dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.wr__lede {
+  font-size: 1.15rem;
+}
+
+.wr__meta,
+.wr__dim {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.wr__goals {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.wr__goals li {
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+
+.wr__goals code {
+  color: var(--ink);
+}
+
+.wr__toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.wr__toggles button {
+  font: 13px 'Red Hat Mono', monospace;
+  background: var(--box);
+  color: var(--text);
+  border: 1px solid var(--rule);
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.wr__toggles button[aria-pressed='true'] {
+  border-color: var(--bad);
+  color: var(--bad);
+  text-decoration: line-through;
+}
+
+.wr__toggles button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.wr__log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px solid var(--ink);
+}
+
+.wr__log li {
+  padding: 4px 0 4px 14px;
+  font-size: 14px;
+}
+
+.wr__log--dropped {
+  border-left: 2px dashed var(--bad);
+  margin-left: -2px;
+}
+
+.wr__log--dropped .wr__name {
+  text-decoration: line-through;
+  text-decoration-color: var(--muted);
+}
+
+.wr__hop {
+  margin: 6px 0;
+}
+
+.wr__boundary {
+  font: 600 12px 'Red Hat Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.wr pre {
+  background: var(--box);
+  border: 1px solid var(--rule);
+  padding: 6px 10px;
+  margin: 4px 0;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wr__span code {
+  white-space: pre;
+}
+
+.wr__bad {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.wr__exports {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.wr__before {
+  color: var(--muted);
+}
+
+.wr__toggles {
+  border: none;
+  padding: 0;
+}
+
+.wr__toggles legend {
+  font: 600 12px 'Red Hat Mono', monospace;
+  color: var(--muted);
+  width: 100%;
+  margin-bottom: 4px;
+}

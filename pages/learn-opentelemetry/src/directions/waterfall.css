@@ -1,0 +1,247 @@
+.wf {
+  --bg: #f6f6f3;
+  --panel: #ffffff;
+  --text: #1b1d22;
+  --muted: #5d636e;
+  --line: #dcdcd6;
+  --accent: #0f766e;
+  --frontend: #0b7268;
+  --checkout: #a35a00;
+  --email: #7c4dcc;
+  --warn: #b42318;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 'Inter Tight', system-ui, sans-serif;
+  min-height: 100vh;
+  padding: 32px 16px 64px;
+}
+
+:root[data-theme='dark'] .wf {
+  --bg: #101216;
+  --panel: #171a20;
+  --text: #e4e6ea;
+  --muted: #9aa1ad;
+  --line: #2a2f38;
+  --accent: #4fd1c5;
+  --frontend: #3cc4b4;
+  --checkout: #f0a43a;
+  --email: #a98bf0;
+  --warn: #ff7b6b;
+}
+
+.wf > * {
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wf code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.86em;
+}
+
+.wf h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  margin: 0.2em 0 0.4em;
+  letter-spacing: -0.02em;
+}
+
+.wf h2 {
+  font: 600 12px/1.4 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 40px auto 12px;
+}
+
+.wf__crumb,
+.wf__meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.wf__lede {
+  font-size: 1.2rem;
+  max-width: 44em;
+}
+
+.wf__goals ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.wf__goals li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.wf__goal-id {
+  font: 600 12px 'JetBrains Mono', monospace;
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.wf__hint {
+  color: var(--muted);
+  margin: 0 auto 10px;
+}
+
+.wf__toggles {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.wf__toggles legend {
+  font: 600 11px 'JetBrains Mono', monospace;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.wf__toggles label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.wf__toggles input {
+  accent-color: var(--warn);
+}
+
+.wf__traces {
+  margin-top: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 12px 12px;
+}
+
+.wf__trace + .wf__trace {
+  border-top: 1px dashed var(--line);
+  margin-top: 8px;
+}
+
+.wf__trace-id {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0 4px;
+}
+
+.wf__orphan,
+.wf__dropped,
+.wf__empty {
+  color: var(--warn);
+  font-size: 13px;
+}
+
+.wf__row {
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) 1fr 130px;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  padding: 3px 0;
+}
+
+.wf__svc {
+  font-weight: 600;
+  color: var(--svc);
+}
+
+.wf__row[data-service='frontend'] {
+  --svc: var(--frontend);
+}
+.wf__row[data-service='checkout'] {
+  --svc: var(--checkout);
+}
+.wf__row[data-service='email'] {
+  --svc: var(--email);
+}
+
+.wf__lane {
+  position: relative;
+  height: 12px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%);
+}
+
+.wf__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--svc);
+}
+
+.wf__ids {
+  color: var(--muted);
+}
+
+.wf__section {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.wf__section-gutter span {
+  display: block;
+  height: 8px;
+  width: 20px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+.wf__section h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.wf__section p {
+  margin: 4px 0;
+}
+
+.wf__goals-tag {
+  display: flex;
+  gap: 4px;
+}
+
+.wf__goals-tag span {
+  font: 600 11px 'JetBrains Mono', monospace;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+.wf__before {
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .wf__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .wf__section {
+    grid-template-columns: 1fr;
+  }
+  .wf__section-gutter {
+    display: none;
+  }
+}

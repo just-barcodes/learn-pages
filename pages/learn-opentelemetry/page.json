@@ -1,0 +1,5 @@
+{
+  "title": "OpenTelemetry under the hood",
+  "summary": "Mockups: what the OpenTelemetry SDK produces, how a trace crosses services, and how any backend can read it.",
+  "audience": "Developers who have used OpenTelemetry instrumentation and want to understand what happens underneath."
+}
