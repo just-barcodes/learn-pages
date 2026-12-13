@@ -126,7 +126,7 @@ jobs:
         if: steps.decide.outputs.hold-reason == '' && steps.ci.outputs.hold-reason == ''
         run: |
           # The ruleset on main also refuses the merge unless the required checks passed.
-          gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"
+          gh pr merge "$PR" --rebase --match-head-commit "$HEAD_SHA"
           gh workflow run deploy.yml --ref main
 
       - name: Hold for review

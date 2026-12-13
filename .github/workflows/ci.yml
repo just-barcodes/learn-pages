@@ -38,11 +38,8 @@ jobs:
           node-version: "22"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Install the Playwright browser for every workspace that has end-to-end tests
-        run: |
-          for config in pages/*/playwright.config.ts site/playwright.config.ts; do
-            pnpm --dir "$(dirname "$config")" exec playwright install --with-deps chromium
-          done
+      # Every workspace uses the same @playwright/test version (see playwright-version), so one install serves all.
+      - run: pnpm --dir site exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

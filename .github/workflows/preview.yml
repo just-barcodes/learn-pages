@@ -4,7 +4,8 @@ name: Preview
 # an artifact of this run, then starts Deploy on main, which adds them under /drafts/.
 # Pull request code runs only here, with a read-only token and no cache, never in Deploy.
 # Deploy treats the artifact as untrusted data. Also starts Deploy when such a pull request
-# closes or loses the label, so its preview goes away.
+# closes or loses the label, so its preview goes away. A merge into main needs no start here:
+# the push to main runs Deploy, and a second run would replace it in Deploy's queue.
 
 on:
   pull_request:
@@ -73,7 +74,9 @@ jobs:
       ((contains(fromJSON('["labeled", "unlabeled"]'), github.event.action) &&
         github.event.label.name == 'preview') ||
        (contains(fromJSON('["opened", "synchronize", "reopened", "closed"]'), github.event.action) &&
-        contains(github.event.pull_request.labels.*.name, 'preview')))
+        contains(github.event.pull_request.labels.*.name, 'preview'))) &&
+      (github.event.action != 'closed' || github.event.pull_request.merged != true ||
+       github.event.pull_request.base.ref != 'main')
     runs-on: ubuntu-latest
     permissions:
       actions: write
