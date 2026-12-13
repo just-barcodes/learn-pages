@@ -1,0 +1,5 @@
+{
+  "title": "Content Security Policy",
+  "summary": "Edit a policy and watch which scripts, styles and requests on a real-looking page are allowed or blocked, and why: fallbacks, nonces, hashes, 'strict-dynamic', reporting and Trusted Types.",
+  "audience": "Web developers who know HTTP headers, same-origin and CORS, and want to deploy a CSP that actually stops XSS."
+}
