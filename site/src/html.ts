@@ -69,6 +69,15 @@ export function renderDraftStub(slug: string): string {
   );
 }
 
+/** The build time as `2026-12-13 14:05 UTC` in a <time> element, or a dash if there is none. */
+function renderBuiltAt(builtAt: string | undefined): string {
+  const date = new Date(builtAt ?? NaN);
+  if (Number.isNaN(date.getTime())) return "-";
+  const iso = date.toISOString();
+  const [day, time] = iso.split("T");
+  return `<time datetime="${iso}">${day} ${time?.slice(0, "HH:MM".length)} UTC</time>`;
+}
+
 function renderPreviewRow(preview: Preview): string {
   const short = escapeHtml(shortSha(preview.headSha));
   const link =
@@ -81,6 +90,7 @@ function renderPreviewRow(preview: Preview): string {
           <td>${preview.kind}</td>
           <td><a href="${escapeHtml(preview.prUrl)}">#${preview.prNumber}</a></td>
           <td><code>${short}</code></td>
+          <td>${renderBuiltAt(preview.builtAt)}</td>
           <td>${link}</td>
         </tr>`;
 }
@@ -94,7 +104,7 @@ export function renderDraftsIndex(previews: Preview[], warning?: string): string
         : ""
       : `    <table>
       <thead>
-        <tr><th>Title</th><th>Slug</th><th>Kind</th><th>Pull request</th><th>Head</th><th>Preview</th></tr>
+        <tr><th>Title</th><th>Slug</th><th>Kind</th><th>Pull request</th><th>Head</th><th>Last update</th><th>Preview</th></tr>
       </thead>
       <tbody>
 ${previews.map(renderPreviewRow).join("\n")}

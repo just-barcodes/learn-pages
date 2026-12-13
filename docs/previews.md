@@ -4,7 +4,7 @@
 
 1. Open a pull request from a branch of this repository and add the label `preview`. Forks and Dependabot get no preview.
 2. Every page the pull request adds or changes under `pages/` is deployed to `/drafts/<name>/`. A deleted page gets no preview. If another open preview pull request already has that folder, this one gets `/drafts/<name>-pr<N>/`; between two new ones, the lower number gets the plain name. The URL stays the same while the pull request is open, unless the folder record cannot be read (see below).
-3. Review at `https://learn.rupprechter.ch/drafts/<name>/?v=<short sha>`. The query string bypasses the browser's HTML cache (observed: `cache-control: max-age=600` on HTML). `/drafts/` lists the previews with their pull request, head sha and link. A preview that fails to build is listed as broken. A pull request whose build has not finished yet appears after its first build.
+3. Review at `https://learn.rupprechter.ch/drafts/<name>/?v=<short sha>`. The query string bypasses the browser's HTML cache (observed: `cache-control: max-age=600` on HTML). `/drafts/` lists the previews with their pull request, head sha, link and last update: the time the Preview workflow uploaded the build of that head (the artifact's `created_at`, in UTC). A preview recorded before that column existed shows a dash until a deploy finds its build. A preview that fails to build is listed as broken. A pull request whose build has not finished yet appears after its first build.
 4. Check what is deployed with `<meta name="build" content="<commit sha>">` in every generated HTML page: the pull request head for a preview, `main` for everything else.
 5. Give feedback on the pull request. Merging publishes the page at `/<name>/`.
 
