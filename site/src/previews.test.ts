@@ -173,6 +173,18 @@ test("reads a valid previews.json", () => {
   assert.deepEqual(parsePreviews([makePreview({})]), [makePreview({})]);
 });
 
+test("reads a previews.json with and without the build time", () => {
+  const withTime = makePreview({ builtAt: "2026-12-13T14:05:22Z" });
+  assert.deepEqual(parsePreviews([makePreview({}), withTime]), [makePreview({}), withTime]);
+});
+
+test("keeps an entry with an invalid build time, without the build time", () => {
+  const invalid = ["2026-12-13 14:05", "2026-13-45T14:05:22Z", "2026-12-13T14:05:22+01:00", "<b>", "", 0, null];
+  for (const builtAt of invalid) {
+    assert.deepEqual(parsePreviews([{ ...makePreview({}), builtAt }]), [makePreview({})], JSON.stringify(builtAt));
+  }
+});
+
 test("refuses a previews.json with an entry of the wrong shape or with an unsafe folder", () => {
   const good = {
     prNumber: 3,
@@ -230,7 +242,8 @@ test("rejects a build report that is not an object with a page list", () => {
 
 
 test("marks a preview broken and keeps the rest of it", () => {
-  assert.deepEqual(markBroken(makePreview({})), makePreview({ status: "broken" }));
+  const builtAt = "2026-12-12T09:00:00Z";
+  assert.deepEqual(markBroken(makePreview({ builtAt })), makePreview({ builtAt, status: "broken" }));
 });
 
 test("plans one preview per built page: changed if the page is live, new otherwise", () => {
@@ -245,8 +258,23 @@ test("plans one preview per built page: changed if the page is live, new otherwi
   ]);
 });
 
+const planWithTime = (builtAt: string | undefined) => planPreviews([{ pr: pr(5), report, builtAt }], [], new Set());
+const plannedFields = { prNumber: 5, prUrl: pr(5).url, target: "learn-a" };
+
+test("a planned preview carries the artifact's build time", () => {
+  assert.deepEqual(planWithTime("2026-12-13T14:05:22Z"), [
+    makePreview({ ...plannedFields, builtAt: "2026-12-13T14:05:22Z" }),
+  ]);
+});
+
+test("a planned preview has no build time when the artifact has none or an invalid one", () => {
+  for (const builtAt of [undefined, "not a time", "2026-12-13T14:05:22+01:00"]) {
+    assert.deepEqual(planWithTime(builtAt), [makePreview(plannedFields)], String(builtAt));
+  }
+});
+
 test("a pull request without a usable build keeps its deployed previews, as broken", () => {
-  const held = makePreview({ prNumber: 3, target: "learn-a" });
+  const held = makePreview({ prNumber: 3, target: "learn-a", builtAt: "2026-12-12T09:00:00Z" });
   const previews = planPreviews(
     [
       { pr: pr(3), report: null },
@@ -257,7 +285,7 @@ test("a pull request without a usable build keeps its deployed previews, as brok
   );
   assert.deepEqual(previews, [
     makePreview({ prNumber: 2, prUrl: pr(2).url, target: "learn-a-pr2" }),
-    markBroken(held),
+    makePreview({ prNumber: 3, target: "learn-a", builtAt: "2026-12-12T09:00:00Z", status: "broken" }),
   ]);
 });
 

@@ -43,6 +43,22 @@ test("the index lists title, slug, kind, pull request, head sha and a cache-bust
   assert.match(html, /<a href="\.\/learn-x-pr42\/\?v=abcdef0">learn-x-pr42\/<\/a>/);
 });
 
+test("the index shows the build time in UTC with its machine value", () => {
+  const html = renderDraftsIndex([{ ...preview, builtAt: "2026-12-13T14:05:59.999Z" }]);
+  assert.match(html, /<th>Last update<\/th>/);
+  assert.match(html, /<td><time datetime="2026-12-13T14:05:59\.999Z">2026-12-13 14:05 UTC<\/time><\/td>/);
+});
+
+test("the index shows a dash for a preview recorded without a build time", () => {
+  const html = renderDraftsIndex([preview]);
+  assert.match(html, /<code>abcdef0<\/code><\/td>\s*<td>-<\/td>/);
+  assert.doesNotMatch(html, /<time/);
+});
+
+test("the index shows a dash rather than failing for a build time that is not a date", () => {
+  assert.match(renderDraftsIndex([{ ...preview, builtAt: "soon" }]), /<td>-<\/td>/);
+});
+
 test("the index marks a broken preview and links nothing for it", () => {
   const html = renderDraftsIndex([{ ...preview, status: "broken" }]);
   assert.match(html, /not available/);

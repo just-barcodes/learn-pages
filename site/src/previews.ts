@@ -13,6 +13,11 @@ export interface Preview {
   title: string;
   kind: "new" | "changed";
   status: "ok" | "broken";
+  /**
+   * When GitHub created the artifact of this build, as an ISO 8601 UTC time. Absent in records
+   * written before the field existed.
+   */
+  builtAt?: string;
 }
 
 /** A pull request as `gh pr list --json number,url,headRefOid,isCrossRepository,author` prints it. */
@@ -152,6 +157,15 @@ const SAFE_FOLDER = /^[a-z0-9][a-z0-9_-]*$/i;
 
 const FULL_SHA = /^[0-9a-f]{40}$/;
 
+// The form GitHub's REST API uses for created_at, for example 2026-12-13T14:05:22Z (checked with
+// `gh api repos/{owner}/{repo}/actions/artifacts?name=preview` on this repository).
+const UTC_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+
+/** Whether a value is a valid UTC time in the form GitHub's REST API returns. */
+function isUtcTimestamp(value: unknown): value is string {
+  return typeof value === "string" && UTC_TIMESTAMP.test(value) && !Number.isNaN(Date.parse(value));
+}
+
 /** Whether a name can be a folder under drafts/. */
 export function isSafeFolder(name: string): boolean {
   return SAFE_FOLDER.test(name);
@@ -184,12 +198,15 @@ export function markBroken(preview: Preview): Preview {
  * Previews from a parsed previews.json, the record of which folder each preview owns. Throws if
  * any entry does not validate. Deploy then gives every preview a new folder, so changing the
  * Preview fields needs a record that the next deploy can still read, or preview URLs move.
+ * builtAt is only shown, so an invalid one is dropped instead of failing the entry.
  */
 export function parsePreviews(data: unknown): Preview[] {
   if (!Array.isArray(data)) throw new Error(`${PREVIEWS_FILE} is not a list`);
   const invalidIndex = data.findIndex((entry) => !isPreview(entry));
   if (invalidIndex !== -1) throw new Error(`${PREVIEWS_FILE}: entry ${invalidIndex} is not a valid preview`);
-  return data as Preview[];
+  return (data as Preview[]).map(({ builtAt, ...preview }) =>
+    isUtcTimestamp(builtAt) ? { ...preview, builtAt } : preview,
+  );
 }
 
 /** What the Preview workflow reports for one pull request head, in report.json of its artifact. */
@@ -231,6 +248,8 @@ export function parseBuildReport(data: unknown, expectedHeadSha: string): BuildR
 export interface PullRequestBuild {
   pr: PullRequest;
   report: BuildReport | null;
+  /** The artifact's created_at, as the GitHub REST API returns it. Not yet validated. */
+  builtAt?: string;
 }
 
 /**
@@ -238,6 +257,8 @@ export interface PullRequestBuild {
  * preview per page in its report: `changed` if the page is live, `new` otherwise. A pull request
  * without a usable build keeps its previews from the previous deployment, marked broken, so their
  * folder names stay reserved. Previews of pull requests that are no longer open are dropped.
+ * A new preview carries its artifact's build time only if that is valid, so a bad value never
+ * makes previews.json unreadable; a kept preview keeps its previous build time.
  * Builds are null when the open pull requests are unknown: then every previous preview stays,
  * marked broken.
  */
@@ -247,7 +268,7 @@ export function planPreviews(
   liveSlugs: Set<string>,
 ): Preview[] {
   if (builds === null) return previous.map(markBroken);
-  const reported = builds.flatMap(({ pr, report }) => (report === null ? [] : [{ pr, report }]));
+  const reported = builds.flatMap(({ pr, report, builtAt }) => (report === null ? [] : [{ pr, report, builtAt }]));
   const unbuilt = builds
     .filter(({ report }) => report === null)
     .flatMap(({ pr }) => previous.filter((p) => p.prNumber === pr.number).map(markBroken));
@@ -259,7 +280,7 @@ export function planPreviews(
     previous,
     liveSlugs,
   );
-  const planned = reported.flatMap(({ pr, report }) =>
+  const planned = reported.flatMap(({ pr, report, builtAt }) =>
     report.pages.map((page): Preview => {
       const target = targets.get(previewKey(pr.number, page.slug));
       if (target === undefined) throw new Error(`no folder for #${pr.number} ${page.slug}`);
@@ -272,6 +293,7 @@ export function planPreviews(
         title: page.title,
         kind: liveSlugs.has(page.slug) ? "changed" : "new",
         status: page.status,
+        ...(isUtcTimestamp(builtAt) ? { builtAt } : {}),
       };
     }),
   );

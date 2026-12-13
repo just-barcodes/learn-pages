@@ -139,7 +139,7 @@ function downloadBuilds(pullRequests: PullRequest[]): DownloadedBuild[] {
     const download = downloadBuild(pr, artifact, remainingBytes);
     if (download === null) return { pr, report: null };
     remainingBytes -= download.bytes;
-    return { pr, report: download.report, artifactDir: download.artifactDir };
+    return { pr, report: download.report, builtAt: artifact.created_at, artifactDir: download.artifactDir };
   });
 }
 
