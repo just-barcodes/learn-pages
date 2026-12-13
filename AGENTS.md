@@ -45,7 +45,7 @@ CI compares every page and the landing page with the committed baselines, in lig
 
 When a change is meant to alter how a page looks (a page PR, a new page, or a dependency update that changes rendering), update the baselines deliberately:
 
-1. Add the `preview` label to the pull request, then push a commit (`git commit --allow-empty` works). Adding a label alone does not start CI. The run regenerates the baselines in the same image, uploads them as the `visual-baselines` artifact, and fails until they are committed.
+1. Add the `preview` label to the pull request, then push a commit (`git commit --allow-empty` works). Adding a label alone does not start CI. The run regenerates the baselines in the same image, uploads them as the `visual-baselines` artifact, and fails while a regenerated baseline differs from the committed one.
 2. Download the artifact into an empty directory outside the repository (`gh run download <run-id> -n visual-baselines -D <dir>`). It keeps the repository paths (`pages/<name>/tests/visual/__screenshots__/`, `site/tests/visual/__screenshots__/`). Copy only the `.png` files under those paths into the repository; do not unpack the artifact over the working copy, because the pull request's own code builds it. Use `git diff` and `git status` to find the changed and new images, and look at each one.
 3. Commit them and push. The run passes when the committed baselines match, with or without the label.
 
