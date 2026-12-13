@@ -38,6 +38,7 @@ corepack pnpm lint
 corepack pnpm format:check
 corepack pnpm test
 corepack pnpm test:e2e     # Playwright; needs browsers, see below
+corepack pnpm test:visual  # screenshot comparison; CI runs it in the Playwright Docker image, see AGENTS.md
 corepack pnpm build        # builds every page and assembles dist/
 ```
 

@@ -54,6 +54,7 @@ pnpm run build        # type-check + production bundle in dist/
 pnpm run preview      # serve the production build
 pnpm test             # unit tests (Vitest)
 pnpm run test:e2e     # end-to-end smoke tests (Playwright)
+pnpm run test:visual  # screenshot comparison (Playwright; Docker image only, see AGENTS.md)
 pnpm run typecheck    # tsc, no emit
 pnpm run lint         # oxlint
 ```
