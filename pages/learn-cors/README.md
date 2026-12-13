@@ -24,7 +24,7 @@ pnpm run dev        # start the dev server
 | `pnpm run lint`    | Run oxlint (`pnpm run lint:fix` to autofix)     |
 | `pnpm run test`    | Unit tests (Vitest)                            |
 | `pnpm run test:e2e` | Browser tests (Playwright)                    |
-| `pnpm run test:visual` | Screenshot comparison (Playwright; Docker image only, see AGENTS.md) |
+| `pnpm run test:visual` | Screenshot comparison (Playwright; Docker image only, see docs/visual-tests.md) |
 
 Run `pnpm exec playwright install chromium` once before the first `pnpm run test:e2e`.
 

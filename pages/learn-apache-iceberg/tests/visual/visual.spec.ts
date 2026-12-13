@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // Visual regression test. It compares the page with committed baseline screenshots.
-// Baselines come from the Playwright Docker image; see AGENTS.md.
+// Baselines come from the Playwright Docker image; see docs/visual-tests.md.
 
 async function expectModalOpened(page: Page) {
   // Without this wait, the screenshot sometimes caught the modal mid fade-in.
