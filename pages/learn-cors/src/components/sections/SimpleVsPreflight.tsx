@@ -54,7 +54,6 @@ export function SimpleVsPreflight() {
             <li>
               <code className="chip">Authorization</code> or any custom header
             </li>
-            <li>reading certain response headers, etc.</li>
           </ul>
         </div>
       </div>

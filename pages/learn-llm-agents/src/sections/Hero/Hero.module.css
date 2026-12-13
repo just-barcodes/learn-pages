@@ -1,7 +1,7 @@
 .hero {
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: clamp(48px, 9vw, 88px) var(--page-pad) clamp(40px, 7vw, 64px);
+  padding: clamp(66px, 9vw, 88px) var(--page-pad) clamp(40px, 7vw, 64px);
   text-align: center;
 }
 

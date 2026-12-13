@@ -24,6 +24,11 @@
   animation: popIn 0.2s ease both;
 }
 
+/* The panel takes focus only so the dialog is announced; it needs no ring. */
+.modal-panel:focus {
+  outline: none;
+}
+
 .modal-head {
   display: flex;
   align-items: center;

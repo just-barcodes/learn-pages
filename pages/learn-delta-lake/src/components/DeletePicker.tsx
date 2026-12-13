@@ -28,7 +28,7 @@ export function DeletePicker({ state, dispatch }: Props) {
   const confirm = () => dispatch({ type: update ? "confirmUpdate" : "confirmDelete" });
 
   return (
-    <Modal onClose={cancel} width={560}>
+    <Modal onClose={cancel} width={560} label={`${verb} rows`}>
       <div className="modal-head">
         <span className={"pill " + (update ? "node--data" : "node--remove")}>
           {verb.toUpperCase()}

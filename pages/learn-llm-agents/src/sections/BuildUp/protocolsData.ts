@@ -6,7 +6,7 @@ export interface RelatedStandard {
 export const RELATED_STANDARDS: RelatedStandard[] = [
   {
     name: 'Tool / function-calling schemas',
-    desc: 'Each model API defines a JSON shape for declaring tools and emitting tool_use calls, the low-level format MCP builds on.',
+    desc: "Each model API defines a JSON shape for declaring tools and emitting tool_use calls. MCP is separate: JSON-RPC 2.0 messages with JSON Schema tool definitions, which the host translates into its model's format.",
   },
   {
     name: 'OpenAPI',

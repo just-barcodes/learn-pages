@@ -6,7 +6,7 @@ evolve the partition spec, evolve the schema, and run a query planner, then watc
 how the metadata and data files rewire. Click any node to inspect it; click a
 snapshot to time-travel. Supports light and dark mode.
 
-**Live demo:** https://just-barcodes.github.io/learn-apache-iceberg/
+**Live demo:** https://learn.rupprechter.ch/learn-apache-iceberg/
 
 Reimplemented from scratch (React + TypeScript + Vite) from the Claude Design
 project **Apache Iceberg Visualization Tool**.

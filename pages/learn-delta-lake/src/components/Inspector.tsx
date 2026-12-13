@@ -21,7 +21,7 @@ export function Inspector({ state, dispatch }: Props) {
   const close = () => dispatch({ type: "closeInspect" });
 
   return (
-    <Modal onClose={close} width={640}>
+    <Modal onClose={close} width={640} label={m.title}>
       <ModalHeader
         pillKind={m.pillKind}
         pill={m.pill}

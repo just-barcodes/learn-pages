@@ -146,12 +146,7 @@ export function ContextWindowDemo() {
 
   return (
     <div className={styles.demo} ref={demoRef}>
-      {coach && (
-        <>
-          <div className={styles.coachOverlay} />
-          <div className={styles.coachHint}>click here to advance →</div>
-        </>
-      )}
+      {coach && <div className={styles.coachOverlay} />}
       <div className={styles.controls}>
         <div className={styles.modeToggle} role="group" aria-label="Reasoning mode">
           <button
@@ -181,6 +176,7 @@ export function ContextWindowDemo() {
           >
             {ctx.done ? 'Chat complete ✓' : 'Step →'}
           </button>
+          {coach && <div className={styles.coachHint}>click to advance ↑</div>}
         </div>
       </div>
 

@@ -52,7 +52,7 @@ export function Header({ state, dispatch, resolved, onToggleTheme }: Props) {
       </button>
       <a
         className="icon-link"
-        href="https://github.com/just-barcodes/learn-apache-iceberg"
+        href="https://github.com/just-barcodes/learn-pages/tree/main/pages/learn-apache-iceberg"
         target="_blank"
         rel="noreferrer"
         aria-label="View source on GitHub"
