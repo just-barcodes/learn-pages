@@ -2,6 +2,10 @@ import type { Action } from "../domain/reducer";
 import type { DetailLevel, TableState } from "../domain/types";
 import { ThemeToggle } from "../theme/ThemeToggle";
 import type { ResolvedTheme } from "../theme/useTheme";
+import { BASE_PROTOCOL, DV_PROTOCOL } from "../domain/schema";
+import { sources } from "../sources";
+import pageMeta from "../../page.json";
+import { ExternalLink } from "./ExternalLink";
 import "./header.css";
 
 interface Props {
@@ -28,6 +32,14 @@ export function Header({ state, dispatch, resolved, onToggleTheme }: Props) {
         <p className="header__subtitle">
           Run commits and watch the transaction log and data files rewire. Click any node to inspect
           it; click a version to time-travel.
+        </p>
+        <p className="header__subtitle">
+          <span className="header__audience">For: {pageMeta.audience}</span>{" "}
+          <span className="header__version">
+            Models <ExternalLink href={sources.protocolEvolution}>Delta protocol</ExternalLink>{" "}
+            reader {BASE_PROTOCOL.minReader} / writer {BASE_PROTOCOL.minWriter}, and reader{" "}
+            {DV_PROTOCOL.minReader} / writer {DV_PROTOCOL.minWriter} once a table feature is on.
+          </span>
         </p>
       </div>
       <div className="header__spacer" />

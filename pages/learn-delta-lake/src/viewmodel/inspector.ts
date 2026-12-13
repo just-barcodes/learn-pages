@@ -1,8 +1,17 @@
 import { tsMs } from "../domain/ids";
 import { commitAt, liveFileIds, liveFilesAt, protocolAt, schemaIdAt } from "../domain/replay";
-import { GEN_MONTH, TABLE_ID } from "../domain/schema";
+import { DV_PROTOCOL, GEN_MONTH, TABLE_ID } from "../domain/schema";
 import { fieldInSchema, SCHEMA_DEFS, type SchemaField } from "../domain/schemas";
 import type { Action, FileStats, NodeKind, OrderRecord, TableState } from "../domain/types";
+import { sources } from "../sources";
+import {
+  ACTION_FIELDS_NOTE,
+  CHECKPOINT_INTERVAL_NOTE,
+  DATA_SIZE_NOTE,
+  DV_FORMAT_NOTE,
+  type Note,
+  protocolNote,
+} from "./notes";
 
 type Align = "left" | "right";
 
@@ -40,6 +49,8 @@ interface Base {
   pill: string;
   title: string;
   subtitle: string;
+  /** Protocol links and simplification markers, shown under the view. */
+  notes: Note[];
 }
 
 export type InspectorModel =
@@ -253,6 +264,13 @@ export function buildInspector(state: TableState): InspectorModel {
       pill: "TABLE",
       title: "orders",
       subtitle: "materialized table @ v" + state.selected + " · schema-v" + selSchemaId,
+      notes: [
+        protocolNote(
+          "Action reconciliation",
+          sources.actionReconciliation,
+          "How a reader computes the table from the log:",
+        ),
+      ],
       view: "grid",
       cols,
       rows: gridRows(all, dset, fields),
@@ -285,6 +303,10 @@ export function buildInspector(state: TableState): InspectorModel {
       pill: "JSON",
       title: String(cmt.version).padStart(20, "0") + ".json",
       subtitle: "commit " + cmt.version + " · " + cmt.op,
+      notes: [
+        protocolNote("Delta log entries", sources.deltaLogEntries),
+        ...(advanced ? [ACTION_FIELDS_NOTE] : []),
+      ],
       view: "json",
       caption:
         "One commit file in _delta_log/. It lists the actions applied at this version — the delta on top of the previous version, not the full table.",
@@ -315,6 +337,14 @@ export function buildInspector(state: TableState): InspectorModel {
       open: true,
       pillKind: "data",
       pill: "PARQUET",
+      notes: [
+        protocolNote(
+          "Add file and remove file",
+          sources.addAndRemoveFile,
+          "How the log adds and removes this file:",
+        ),
+        DATA_SIZE_NOTE,
+      ],
       title: f.id + ".parquet",
       subtitle:
         f.records.length +
@@ -374,6 +404,14 @@ export function buildInspector(state: TableState): InspectorModel {
       pill: "BIN",
       title: dv.id + ".bin",
       subtitle: "deletion vector → " + dv.target + ".parquet",
+      notes: [
+        protocolNote(
+          "Deletion vectors",
+          sources.deletionVectors,
+          `Needs protocol reader ${DV_PROTOCOL.minReader} / writer ${DV_PROTOCOL.minWriter}. Defined in`,
+        ),
+        DV_FORMAT_NOTE,
+      ],
       view: "json",
       caption:
         "A deletion vector is a compact bitmap of deleted row positions in one Parquet file. Readers of that file drop these rows on the fly (merge-on-read) — no rewrite needed.",
@@ -410,6 +448,7 @@ export function buildInspector(state: TableState): InspectorModel {
       pill: "PARQUET",
       title: String(cp.version).padStart(20, "0") + ".checkpoint.parquet",
       subtitle: "state snapshot @ v" + cp.version,
+      notes: [protocolNote("Checkpoints", sources.checkpoints), CHECKPOINT_INTERVAL_NOTE],
       view: "json",
       caption:
         "A checkpoint is a Parquet snapshot of all live add actions through this version. _last_checkpoint points here so readers replay only the commits after it, instead of the whole log.",

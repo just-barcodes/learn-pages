@@ -1,5 +1,7 @@
 import type { DetailLevel, LastStep } from "../../domain/types";
+import { STEP_NOTES } from "../../viewmodel/notes";
 import { ACCENT_VAR } from "../../viewmodel/panels";
+import { NoteText } from "../NoteText";
 
 interface Props {
   lastStep: LastStep;
@@ -11,6 +13,7 @@ export function WhatHappened({ lastStep, level }: Props) {
   const accent = ACCENT_VAR[lastStep.op];
   // Simple keeps just the narrative; the mechanistic bullets appear from medium on.
   const showBullets = level !== "simple" && lastStep.bullets.length > 0;
+  const note = STEP_NOTES[lastStep.op];
   return (
     <div className="whathappened" style={{ ["--accent" as string]: accent }}>
       <div className="whathappened__eyebrow">
@@ -28,6 +31,11 @@ export function WhatHappened({ lastStep, level }: Props) {
             </li>
           ))}
         </ul>
+      ) : null}
+      {note ? (
+        <p className="whathappened__note">
+          <NoteText note={note} />
+        </p>
       ) : null}
     </div>
   );

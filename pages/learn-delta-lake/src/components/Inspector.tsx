@@ -6,7 +6,9 @@ import {
   type GridRow,
   type Summary,
 } from "../viewmodel/inspector";
+import type { Note } from "../viewmodel/notes";
 import { Modal, ModalHeader } from "./Modal";
+import { NoteText } from "./NoteText";
 import "./inspector.css";
 
 interface Props {
@@ -43,8 +45,22 @@ export function Inspector({ state, dispatch }: Props) {
             dispatch={dispatch}
           />
         )}
+        <Notes notes={m.notes} />
       </div>
     </Modal>
+  );
+}
+
+/** Protocol links and simplification markers for the inspected file. */
+function Notes({ notes }: { notes: Note[] }) {
+  return (
+    <ul className="inspector-notes">
+      {notes.map((n) => (
+        <li key={n.text}>
+          <NoteText note={n} />
+        </li>
+      ))}
+    </ul>
   );
 }
 

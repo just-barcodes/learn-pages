@@ -735,12 +735,11 @@ export function vacuum(s: TableState): TableState {
     lastStep: {
       op: "vacuum",
       title: "VACUUM reclaimed " + (gcD + gcX) + " file(s)",
-      body: "VACUUM physically deletes data files that were tombstoned (removed) and are older than the retention window (default 7 days; this demo uses 0 so you see the effect immediately). It writes no commit — the log is unchanged. But time travel to older versions that needed those files now breaks: their data is gone.",
+      body: "VACUUM physically deletes data files that were tombstoned (removed) and are older than the retention window. It writes no commit. The log is unchanged. But time travel to older versions that needed those files now breaks: their data is gone.",
       bullets: [
         gcD + " data file(s) deleted from disk",
         gcX + " deletion vector(s) cleaned up",
         "no new version — VACUUM does not commit to the log",
-        "default retention is 7 days; here it is 0 for the demo",
         "time travel to versions needing the deleted files no longer works",
       ],
     },
@@ -786,7 +785,7 @@ export function checkpoint(s: TableState): TableState {
     lastStep: {
       op: "checkpoint",
       title: "Checkpoint at version " + s.current,
-      body: "A checkpoint is a Parquet snapshot of the whole table state (all live add actions) at one version. Delta writes one automatically every ~10 commits. Readers then start from the checkpoint and replay only the commits after it, instead of replaying the entire log from version 0.",
+      body: "A checkpoint is a Parquet snapshot of the whole table state (all live add actions) at one version. Readers then start from the checkpoint and replay only the commits after it, instead of replaying the entire log from version 0.",
       bullets: [
         "snapshot of " + liveFiles.length + " live file(s) at version " + s.current,
         "_last_checkpoint now points here",
@@ -848,7 +847,7 @@ export function evolveSchema(s: TableState): TableState {
   const featureNote = needsFeature
     ? feature === "columnMapping"
       ? "enabled column mapping (reader 3 / writer 7) so the change is metadata-only"
-      : "enabled type widening (writer feature) so old files need no rewrite"
+      : "enabled type widening (a reader and writer feature) so old files need no rewrite"
     : "no protocol change needed";
   const committed = commit(s, {
     version,
