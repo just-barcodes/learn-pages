@@ -273,6 +273,9 @@ importers:
       oxlint-tsgolint:
         specifier: ^7.0.2007
         version: 7.0.2009
+      prettier:
+        specifier: ^3.10.2
+        version: 3.10.2
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -401,6 +404,15 @@ importers:
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.12
+      oxlint:
+        specifier: ^1.97.0
+        version: 1.97.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: ^7.0.2009
+        version: 7.0.2009
+      prettier:
+        specifier: ^3.10.2
+        version: 3.10.2
       typescript:
         specifier: ^7.0.2
         version: 7.0.2

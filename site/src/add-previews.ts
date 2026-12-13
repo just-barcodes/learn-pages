@@ -75,9 +75,16 @@ function openPreviewPullRequests(): PullRequest[] | null {
   try {
     const listed = JSON.parse(
       gh([
-        "pr", "list", "--state", "open", "--label", PREVIEW_LABEL,
-        "--limit", String(PULL_REQUEST_LIST_LIMIT),
-        "--json", "number,url,headRefOid,isCrossRepository,author",
+        "pr",
+        "list",
+        "--state",
+        "open",
+        "--label",
+        PREVIEW_LABEL,
+        "--limit",
+        String(PULL_REQUEST_LIST_LIMIT),
+        "--json",
+        "number,url,headRefOid,isCrossRepository,author",
       ]),
     ) as PullRequest[];
     if (listed.length >= PULL_REQUEST_LIST_LIMIT) throw new Error(`${listed.length} or more pull requests`);
@@ -90,7 +97,10 @@ function openPreviewPullRequests(): PullRequest[] | null {
 
 function previewArtifacts(): PreviewArtifact[] {
   const lines = gh([
-    "api", "--paginate", "--jq", ".artifacts[] | @json",
+    "api",
+    "--paginate",
+    "--jq",
+    ".artifacts[] | @json",
     `repos/{owner}/{repo}/actions/artifacts?name=${PREVIEW_ARTIFACT}&per_page=${ARTIFACTS_PAGE_SIZE}`,
   ]);
   return lines

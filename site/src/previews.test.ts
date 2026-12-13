@@ -214,7 +214,6 @@ test("refuses a previews.json with an entry of the wrong shape or with an unsafe
   assert.throws(() => parsePreviews({ not: "a list" }), /is not a list/);
 });
 
-
 test("accepts a build report for the expected head", () => {
   assert.deepEqual(parseBuildReport(report, SHA), report);
 });
@@ -240,7 +239,6 @@ test("rejects a build report that is not an object with a page list", () => {
   assert.equal(parseBuildReport({ headSha: SHA, pages: {} }, SHA), null);
 });
 
-
 test("marks a preview broken and keeps the rest of it", () => {
   const builtAt = "2026-12-12T09:00:00Z";
   assert.deepEqual(markBroken(makePreview({ builtAt })), makePreview({ builtAt, status: "broken" }));
@@ -253,8 +251,22 @@ test("plans one preview per built page: changed if the page is live, new otherwi
   ];
   const previews = planPreviews([{ pr: pr(5), report: { headSha: SHA, pages } }], [], new Set(["learn-live"]));
   assert.deepEqual(previews, [
-    makePreview({ prNumber: 5, prUrl: pr(5).url, slug: "learn-live", target: "learn-live", title: "Live", kind: "changed" }),
-    makePreview({ prNumber: 5, prUrl: pr(5).url, slug: "learn-new", target: "learn-new", title: "New", status: "broken" }),
+    makePreview({
+      prNumber: 5,
+      prUrl: pr(5).url,
+      slug: "learn-live",
+      target: "learn-live",
+      title: "Live",
+      kind: "changed",
+    }),
+    makePreview({
+      prNumber: 5,
+      prUrl: pr(5).url,
+      slug: "learn-new",
+      target: "learn-new",
+      title: "New",
+      status: "broken",
+    }),
   ]);
 });
 
@@ -324,7 +336,9 @@ test("never uses an artifact of a fork run, an expired one, one without a run, o
   const unusable: Record<string, PreviewArtifact> = {
     fork: artifact(1, { workflow_run: { id: 1, head_sha: SHA, repository_id: 1, head_repository_id: 2 } }),
     expired: artifact(2, { expired: true }),
-    "other head": artifact(3, { workflow_run: { id: 3, head_sha: "f".repeat(40), repository_id: 1, head_repository_id: 1 } }),
+    "other head": artifact(3, {
+      workflow_run: { id: 3, head_sha: "f".repeat(40), repository_id: 1, head_repository_id: 1 },
+    }),
     "no run": artifact(4, { workflow_run: null }),
   };
   for (const [name, candidate] of Object.entries(unusable)) {
@@ -355,7 +369,10 @@ test("a live page's stub is never taken by another page's preview folder", () =>
 
 test("only pages with a safe name and a page.json get a preview", () => {
   const files = ["pages/learn-a/x.ts", "pages/learn.v2/x.ts", "pages/gone/x.ts"];
-  assert.deepEqual(previewableSlugs(files, (slug) => slug !== "gone"), ["learn-a"]);
+  assert.deepEqual(
+    previewableSlugs(files, (slug) => slug !== "gone"),
+    ["learn-a"],
+  );
 });
 
 test("drops the previews of pull requests that are no longer open", () => {

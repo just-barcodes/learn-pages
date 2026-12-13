@@ -63,9 +63,7 @@ export function cacheProblems(dir: string): string[] {
   const unhashedReferenceProblems = files
     .filter((file) => file.endsWith(".html"))
     .flatMap((htmlFile) =>
-      localReferences(readFileSync(join(dir, htmlFile), "utf8")).flatMap((ref) =>
-        referenceProblems(htmlFile, ref),
-      ),
+      localReferences(readFileSync(join(dir, htmlFile), "utf8")).flatMap((ref) => referenceProblems(htmlFile, ref)),
     );
   return [...irregularEntryProblems, ...unhashedFileProblems, ...unhashedReferenceProblems];
 }

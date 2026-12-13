@@ -16,7 +16,8 @@ interface Props {
 /**
  * Draws the bezier connector lines between node cards straight into the shared SVG
  * overlay. Renders nothing itself; it measures laid-out DOM, so it runs in a layout
- * effect and redraws on state, theme, resize, and font-load.
+ * effect and redraws on state, theme, resize, and font-load. Nodes pop in with a
+ * transform animation that shifts their measured boxes, so it also redraws when one ends.
  */
 export function Connectors({ state, themeKey, mapRef, innerRef, svgRef }: Props) {
   const rafRef = useRef(0);
@@ -87,12 +88,14 @@ export function Connectors({ state, themeKey, mapRef, innerRef, svgRef }: Props)
     const inner = innerRef.current;
     const ro = new ResizeObserver(schedule);
     if (inner) ro.observe(inner);
+    inner?.addEventListener("animationend", schedule);
     window.addEventListener("resize", schedule);
     document.fonts?.ready.then(schedule).catch(() => {});
 
     return () => {
       cancelAnimationFrame(rafRef.current);
       ro.disconnect();
+      inner?.removeEventListener("animationend", schedule);
       window.removeEventListener("resize", schedule);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

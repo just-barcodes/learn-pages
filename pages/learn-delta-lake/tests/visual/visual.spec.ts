@@ -37,6 +37,21 @@ async function expectFontsLoaded(page: Page) {
   expect(fonts.loaded).toBeGreaterThan(0);
 }
 
+async function expectConnectorsSettled(page: Page) {
+  // Nodes pop in with a transform animation, and the connectors are redrawn when it ends.
+  // Wait for that redraw, so no screenshot shows lines measured on a node mid-animation.
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        document.getAnimations().every((animation) => animation.playState === "finished"),
+      ),
+    )
+    .toBe(true);
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  );
+}
+
 // Widening can change the height the page needs, so allow a few passes.
 const MAX_VIEWPORT_GROWTH_PASSES = 5;
 // A layout that still changes after this many reads fails the test with its last readings.
@@ -88,6 +103,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       await page.goto("/", { waitUntil: "networkidle" });
       await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
       await expectFontsLoaded(page);
+      await expectConnectorsSettled(page);
     });
 
     test("matches the baseline screenshot", async ({ page }) => {

@@ -7,12 +7,13 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "typecheck": "pnpm -r --if-present run typecheck",
-    "lint": "pnpm -r --if-present run lint",
-    "format:check": "pnpm -r --if-present run format:check",
-    "test": "pnpm -r --if-present run test",
-    "test:e2e": "pnpm -r --workspace-concurrency=1 --if-present run test:e2e",
-    "test:visual": "pnpm -r --workspace-concurrency=1 --if-present run test:visual",
-    "build": "pnpm -r --if-present run build && node site/src/assemble.ts"
+    "typecheck": "corepack pnpm -r --if-present run typecheck",
+    "lint": "corepack pnpm -r --if-present run lint",
+    "format": "corepack pnpm -r --if-present run format",
+    "format:check": "corepack pnpm -r --if-present run format:check",
+    "test": "corepack pnpm -r --if-present run test",
+    "test:e2e": "corepack pnpm -r --workspace-concurrency=1 --if-present run test:e2e",
+    "test:visual": "corepack pnpm -r --workspace-concurrency=1 --if-present run test:visual",
+    "build": "corepack pnpm -r --if-present run build && node site/src/assemble.ts"
   }
 }

@@ -25,9 +25,9 @@ export function Hero() {
         <span className="c-error">{'  '}requested resource.</span>
       </pre>
       <p className="note">
-        If that message brought you here: the request <em>reached</em> the server, and the server answered. The
-        browser simply refused to let your JavaScript read the answer. (If a preflight fails instead, the real request
-        is never sent; section 05 covers that.) Below is exactly why, and exactly what to change.
+        If that message brought you here: the request <em>reached</em> the server, and the server answered. The browser
+        simply refused to let your JavaScript read the answer. (If a preflight fails instead, the real request is never
+        sent; section 05 covers that.) Below is exactly why, and exactly what to change.
       </p>
     </section>
   )

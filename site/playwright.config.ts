@@ -29,7 +29,7 @@ export default defineConfig({
   webServer: {
     // The landing page is static HTML: generate it, then serve site/dist.
     // See the page configs: a killed preview leaves a Vite process lock behind.
-    command: `pnpm run build && vite preview --outDir dist --port ${PORT} --strictPort --bypass-lock`,
+    command: `corepack pnpm run build && vite preview --outDir dist --port ${PORT} --strictPort --bypass-lock`,
     url: baseURL,
     // Never reuse a running server: it would skip the rebuild above.
     reuseExistingServer: false,

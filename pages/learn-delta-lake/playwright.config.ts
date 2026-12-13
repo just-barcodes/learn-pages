@@ -7,7 +7,7 @@ const PREVIEW_PORT = 4173;
 const previewURL = `http://localhost:${PREVIEW_PORT}`;
 
 const devServer = {
-  command: `pnpm run dev --port ${PORT}`,
+  command: `corepack pnpm run dev --port ${PORT}`,
   url: baseURL,
   reuseExistingServer: !process.env.CI,
   timeout: 60_000,
@@ -17,7 +17,7 @@ const previewServer = {
   // Playwright kills the server without letting Vite remove its process lock, and
   // in the CI container the dead process lingers. --strictPort already stops a
   // second server on the same port.
-  command: `pnpm run build && pnpm exec vite preview --port ${PREVIEW_PORT} --strictPort --bypass-lock`,
+  command: `corepack pnpm run build && corepack pnpm exec vite preview --port ${PREVIEW_PORT} --strictPort --bypass-lock`,
   url: previewURL,
   // Never reuse a running server: it would skip the rebuild.
   reuseExistingServer: false,

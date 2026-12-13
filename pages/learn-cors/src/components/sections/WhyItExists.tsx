@@ -32,8 +32,7 @@ export function WhyItExists() {
 
       <p className="prose">
         This is why by default the browser refuses to expose a cross-origin response to scripts. CORS is the controlled
-        way a server backend relaxes that, saying{' '}
-        <em>“I know this origin, I trust it, let the response through.”</em>
+        way a server backend relaxes that, saying <em>“I know this origin, I trust it, let the response through.”</em>
       </p>
 
       <div className="callout" style={{ marginBottom: 16 }}>

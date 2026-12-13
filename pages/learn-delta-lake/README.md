@@ -7,6 +7,10 @@ transaction log and data files rewire.
 Click any node to inspect it; click a version to time-travel. Supports light and
 dark mode.
 
+**Live page:** https://learn.rupprechter.ch/learn-delta-lake/
+
+**Source:** [`pages/learn-delta-lake`](https://github.com/just-barcodes/learn-pages/tree/main/pages/learn-delta-lake) in this repository
+
 It is the sibling of [`learn-apache-iceberg`](../learn-apache-iceberg/): same
 architecture and teaching approach, but it models **Delta Lake's transaction log**
 instead of Iceberg's snapshot/manifest tree.

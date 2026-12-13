@@ -96,7 +96,9 @@ describe.each(['PUT', 'DELETE'] as const)('computeVerdict: preflighted %s', (met
   })
 
   it('reports a credentialed wildcard Allow-Origin before a missing Allow-Methods', () => {
-    const v = computeVerdict(stateWith({ method, creds: true, acao: 'wildcard', acam: false, acah: false, acac: false }))
+    const v = computeVerdict(
+      stateWith({ method, creds: true, acao: 'wildcard', acam: false, acah: false, acac: false }),
+    )
     expect(v.reason).toContain('may not be "*"')
   })
 

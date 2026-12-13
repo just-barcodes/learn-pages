@@ -18,7 +18,11 @@ export function Playground() {
   const set = (patch: Partial<PgState>) => setPg((prev) => ({ ...prev, ...patch }))
 
   const acaoDesc =
-    pg.acao === 'origin' ? 'echoing the exact origin' : pg.acao === 'wildcard' ? 'set to "*"' : 'not sent, click to cycle'
+    pg.acao === 'origin'
+      ? 'echoing the exact origin'
+      : pg.acao === 'wildcard'
+        ? 'set to "*"'
+        : 'not sent, click to cycle'
   const acaoOn = pg.acao !== 'none'
   const acaoDanger = pg.creds && pg.acao === 'wildcard'
 
@@ -53,7 +57,11 @@ export function Playground() {
               ))}
             </div>
             <div className={styles.rows}>
-              <button className={`${styles.row} ${pg.creds ? styles.rowOn : ''}`} aria-pressed={pg.creds} onClick={() => set({ creds: !pg.creds })}>
+              <button
+                className={`${styles.row} ${pg.creds ? styles.rowOn : ''}`}
+                aria-pressed={pg.creds}
+                onClick={() => set({ creds: !pg.creds })}
+              >
                 <span className={styles.rowText}>
                   <span className={styles.rowTitle}>Include credentials</span>
                   <span className={styles.rowDesc}>send cookies / Authorization (credentials: "include")</span>
@@ -70,7 +78,9 @@ export function Playground() {
             <div className={styles.rows}>
               <button
                 className={`${styles.row} ${acaoOn ? styles.rowOn : ''}`}
-                onClick={() => set({ acao: pg.acao === 'none' ? 'origin' : pg.acao === 'origin' ? 'wildcard' : 'none' })}
+                onClick={() =>
+                  set({ acao: pg.acao === 'none' ? 'origin' : pg.acao === 'origin' ? 'wildcard' : 'none' })
+                }
               >
                 <span className={styles.rowText}>
                   <span className={styles.rowTitleMono}>Access-Control-Allow-Origin</span>
@@ -79,7 +89,11 @@ export function Playground() {
                 <Toggle on={acaoOn} danger={acaoDanger} />
               </button>
 
-              <button className={`${styles.row} ${pg.acam ? styles.rowOn : ''}`} aria-pressed={pg.acam} onClick={() => set({ acam: !pg.acam })}>
+              <button
+                className={`${styles.row} ${pg.acam ? styles.rowOn : ''}`}
+                aria-pressed={pg.acam}
+                onClick={() => set({ acam: !pg.acam })}
+              >
                 <span className={styles.rowText}>
                   <span className={styles.rowTitleMono}>Access-Control-Allow-Methods</span>
                   <span className={styles.rowDesc}>lists GET, PUT, DELETE</span>
@@ -87,7 +101,11 @@ export function Playground() {
                 <Toggle on={pg.acam} />
               </button>
 
-              <button className={`${styles.row} ${pg.acah ? styles.rowOn : ''}`} aria-pressed={pg.acah} onClick={() => set({ acah: !pg.acah })}>
+              <button
+                className={`${styles.row} ${pg.acah ? styles.rowOn : ''}`}
+                aria-pressed={pg.acah}
+                onClick={() => set({ acah: !pg.acah })}
+              >
                 <span className={styles.rowText}>
                   <span className={styles.rowTitleMono}>Access-Control-Allow-Headers</span>
                   <span className={styles.rowDesc}>lists authorization, content-type</span>
@@ -95,7 +113,11 @@ export function Playground() {
                 <Toggle on={pg.acah} />
               </button>
 
-              <button className={`${styles.row} ${pg.acac ? styles.rowOn : ''}`} aria-pressed={pg.acac} onClick={() => set({ acac: !pg.acac })}>
+              <button
+                className={`${styles.row} ${pg.acac ? styles.rowOn : ''}`}
+                aria-pressed={pg.acac}
+                onClick={() => set({ acac: !pg.acac })}
+              >
                 <span className={styles.rowText}>
                   <span className={styles.rowTitleMono}>Access-Control-Allow-Credentials</span>
                   <span className={styles.rowDesc}>set to true</span>
