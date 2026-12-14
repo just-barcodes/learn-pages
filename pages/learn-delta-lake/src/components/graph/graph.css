@@ -226,3 +226,17 @@
   color: var(--version-line);
   margin-top: 2px;
 }
+
+@media (max-width: 900px) {
+  /* Height follows the graph, so a vertical swipe scrolls the page and a sideways one the graph. */
+  .graph-scroll {
+    flex: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .graph-inner {
+    padding: 16px 16px 24px;
+    gap: 56px;
+  }
+}

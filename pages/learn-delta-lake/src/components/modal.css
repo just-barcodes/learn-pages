@@ -86,3 +86,19 @@
   overflow: auto;
   padding: 16px 18px;
 }
+
+@media (max-width: 900px) {
+  .modal-overlay {
+    padding: 12px;
+  }
+  .modal-panel {
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+@media (pointer: coarse) {
+  .modal-close {
+    width: var(--touch-target);
+    height: var(--touch-target);
+  }
+}

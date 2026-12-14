@@ -29,32 +29,41 @@ export function Connectors({ state, themeKey, mapRef, innerRef, svgRef }: Props)
       const map = mapRef.current;
       if (!svg || !inner || !map) return;
 
+      // The SVG sits inside inner, so its old size counts towards inner's scroll size.
+      // Collapse it first, or it could never shrink (Advanced back to Simple).
+      svg.style.width = "0px";
+      svg.style.height = "0px";
+      // Then measure everything before the next write, so the browser lays out once per
+      // draw instead of once per edge.
       const w = inner.scrollWidth;
       const h = inner.scrollHeight;
+      const base = inner.getBoundingClientRect();
+      const rootStyle = getComputedStyle(document.documentElement);
+      // getBoundingClientRect reports post-zoom (device) pixels, but the SVG is sized
+      // in the pre-zoom layout space, so convert measured coordinates back by the zoom.
+      const zoom = parseFloat(rootStyle.getPropertyValue("--page-zoom")) || 1;
+      const measuredEdges = computeEdges(state).flatMap((e) => {
+        const a = map.get(e.from);
+        const b = map.get(e.to);
+        if (!a || !b) return [];
+        const ra = a.getBoundingClientRect();
+        const rb = b.getBoundingClientRect();
+        const color = rootStyle.getPropertyValue(e.colorVar).trim() || "#888";
+        return [{ e, ra, rb, color }];
+      });
+
       svg.setAttribute("width", String(w));
       svg.setAttribute("height", String(h));
       svg.style.width = w + "px";
       svg.style.height = h + "px";
       while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-      const base = inner.getBoundingClientRect();
-      const rootStyle = getComputedStyle(document.documentElement);
-      // getBoundingClientRect reports post-zoom (device) pixels, but the SVG is sized
-      // in the pre-zoom layout space, so convert measured coordinates back by the zoom.
-      const zoom = parseFloat(rootStyle.getPropertyValue("--page-zoom")) || 1;
-
-      for (const e of computeEdges(state)) {
-        const a = map.get(e.from);
-        const b = map.get(e.to);
-        if (!a || !b) continue;
-        const ra = a.getBoundingClientRect();
-        const rb = b.getBoundingClientRect();
+      for (const { e, ra, rb, color } of measuredEdges) {
         const x1 = (ra.right - base.left) / zoom;
         const y1 = (ra.top - base.top + ra.height / 2) / zoom;
         const x2 = (rb.left - base.left) / zoom;
         const y2 = (rb.top - base.top + rb.height / 2) / zoom;
         const dx = Math.max(30, (x2 - x1) * 0.5);
-        const color = rootStyle.getPropertyValue(e.colorVar).trim() || "#888";
 
         const path = document.createElementNS(SVG_NS, "path");
         path.setAttribute("d", `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`);
@@ -85,18 +94,27 @@ export function Connectors({ state, themeKey, mapRef, innerRef, svgRef }: Props)
 
     schedule();
 
+    // Phone browsers fire resize when their toolbar collapses during a scroll. Node
+    // positions depend only on the width, so a height-only resize needs no redraw.
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      schedule();
+    };
+
     const inner = innerRef.current;
     const ro = new ResizeObserver(schedule);
     if (inner) ro.observe(inner);
     inner?.addEventListener("animationend", schedule);
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", onResize);
     document.fonts?.ready.then(schedule).catch(() => {});
 
     return () => {
       cancelAnimationFrame(rafRef.current);
       ro.disconnect();
       inner?.removeEventListener("animationend", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", onResize);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, themeKey]);

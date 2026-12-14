@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { PHONE } from "../viewports";
 
 // Visual regression test. It compares the page with committed baseline screenshots.
 // Baselines come from the Playwright Docker image; see docs/visual-tests.md.
@@ -137,6 +138,17 @@ for (const colorScheme of ["light", "dark"] as const) {
       await page.mouse.move(0, 0);
       await expectModalOpened(page);
       await expect(page).toHaveScreenshot(`${colorScheme}-modal.png`, { animations: "disabled" });
+    });
+
+    // On a phone the panels stack and the page scrolls as one document. The toolbar and
+    // the graph scroll sideways in their own boxes; what they hide at first is reached by
+    // scrolling them, which the e2e tests in tests/e2e/phone.spec.ts cover.
+    test.describe("phone", () => {
+      test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
+
+      test("matches the baseline screenshot", async ({ page }) => {
+        await expect(page).toHaveScreenshot(`${colorScheme}-phone.png`, { fullPage: true });
+      });
     });
   });
 }

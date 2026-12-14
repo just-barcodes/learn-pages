@@ -213,3 +213,16 @@
   margin: 0 0 6px;
   padding-left: 16px;
 }
+
+/* Narrow screens: the panel's cards join the page column; layout.css orders them. */
+@media (max-width: 900px) {
+  .sidepanel {
+    display: contents;
+  }
+  .sidepanel > * {
+    margin: 0 16px 15px;
+  }
+  .sidepanel > .whathappened {
+    margin: 12px 16px;
+  }
+}

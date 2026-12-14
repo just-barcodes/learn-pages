@@ -56,6 +56,17 @@ export function Modal({ onClose, width, label, children }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
+  // While open, the page behind the dialog does not scroll. The page scrolls only at
+  // 900px and below; wider, the app fills the viewport and the lock changes nothing.
+  useEffect(() => {
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = previousOverflow;
+    };
+  }, []);
+
   // While open: keep Tab inside the panel. On close: refocus the opener.
   useEffect(() => {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
