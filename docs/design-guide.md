@@ -88,7 +88,7 @@ Animate state changes only: something appears, moves, is removed, or is in fligh
 ### Phone, keyboard and accessibility
 
 - Design the phone layout in the mockups. At 375 px the page has no horizontal overflow; wide code, tables and diagrams scroll inside their own frame or switch to a stacked layout.
-- Touch targets are at least 44 by 44 CSS px on touch screens (`@media (pointer: coarse)`, WCAG 2.5.5). Dense desktop controls may be smaller, down to 24 by 24 px (WCAG 2.5.8).
+- Touch targets are at least 44 by 44 CSS px on touch screens (`@media (pointer: coarse)`, WCAG 2.5.5). Dense desktop controls may be smaller, down to 24 by 24 px (WCAG 2.5.8). Links inside a sentence are exempt (the inline exception of both criteria).
 - Nothing is available on hover only.
 - When controls stack above a diagram on a phone, show the feedback next to the control, so a tap never changes something off screen.
 - Everything clickable is a `button` or an `a` with a visible focus style in both themes. Use `aria-pressed` for toggles, `aria-current` for the current item, `<label>` for inputs, `aria-hidden="true"` on decorative SVG.
@@ -109,10 +109,9 @@ Animate state changes only: something appears, moves, is removed, or is in fligh
 
 The removal test keeps the `CURRENT` badge (it shows which snapshot the table reads) and the note "merge-on-read → delete file" (it corrects the belief that deletes rewrite Parquet files). It drops the `preview` tag on the `orders` table node, which never changes.
 
-Do not copy its gaps, listed as of 2026-12-13:
+Do not copy its gaps, listed as of 2026-12-14:
 
-- No phone layout: the app is zoomed and fixed to the viewport (`src/styles/layout.css`), and its only media query selects the dark theme.
-- Header buttons stay below 44 px on touch screens, and node pill labels are 8.5 px before the page zoom. In light mode `--text-faint` on the page background is about 2.3:1, and white pill text on the data file colour about 3.4:1.
+- Small labels sit below the 12 px floor: node pill labels render at about 10 px on desktop (8.5 px times the 1.2 page zoom). The phone layout (900 px and narrower) drops the zoom so the panels fit, so on a phone they render at 8.5 px and the 11 px controls at 11 px. This is an accepted exception to the 12 px label floor for now, because the page look must not change; it is to be judged on the phone preview (decided 2026-12-14). In light mode `--text-faint` on the page background is about 2.3:1, and white pill text on the data file colour about 3.4:1.
 - Animations ignore `prefers-reduced-motion`, and there is no pre-paint theme script.
 - It predates rules 9, 11 and 13. The page itself shows no goals, pitfalls or section ids.
 

@@ -154,3 +154,27 @@
   color: #fff;
   cursor: pointer;
 }
+
+@media (max-width: 900px) {
+  .picker__footer {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+  /* iOS Safari zooms the page into a focused field whose text is smaller than 16px. */
+  .picker__random-input {
+    font-size: 16px;
+  }
+}
+
+@media (pointer: coarse) {
+  .picker__row,
+  .picker__random-btn,
+  .picker__random-input,
+  .picker__cancel,
+  .picker__confirm {
+    min-height: var(--touch-target);
+  }
+  .picker__random-input {
+    width: var(--touch-target);
+  }
+}

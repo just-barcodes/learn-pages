@@ -8,7 +8,7 @@
 - A page that shows one section at a time takes one per section (see `learn-cors`).
 - A page that scrolls inside panels adds one taken with the viewport grown until no scroll container overflows (see `learn-apache-iceberg`).
 
-Content clipped by `overflow: hidden` is not measured. Content reached by interaction is covered by the e2e tests. To catch styling regressions in overlays and verdict panels, `learn-apache-iceberg` and `learn-delta-lake` also screenshot an open modal and `learn-cors` a blocked playground verdict (decided 2026-12-13). A new page copies the spec of the page whose layout it shares.
+Content clipped by `overflow: hidden` is not measured. Content reached by interaction is covered by the e2e tests. To catch styling regressions in overlays and verdict panels, `learn-apache-iceberg` and `learn-delta-lake` also screenshot an open modal and `learn-cors` a blocked playground verdict (decided 2026-12-13). A page with its own phone layout (`learn-apache-iceberg`) also takes one full-page screenshot at 390 by 844 in each theme. Growing that viewport would switch back to the desktop layout, so what its sideways-scrolling boxes hide is covered by the phone e2e tests (decided 2026-12-14). A new page copies the spec of the page whose layout it shares, with `tests/viewports.ts` when the spec imports it.
 
 ## Screenshot baselines
 
