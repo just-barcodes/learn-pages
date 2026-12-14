@@ -105,3 +105,11 @@ input::placeholder {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+@media (pointer: coarse) {
+  .theme-toggle,
+  .icon-link {
+    width: var(--touch-target);
+    height: var(--touch-target);
+  }
+}

@@ -14,3 +14,33 @@
   display: flex;
   min-height: 0;
 }
+
+/* Phones and narrow tablets: the page scrolls as one document and stacks, top to bottom:
+   header and toolbar, "What just happened" (next to the controls that change it, as
+   docs/design-guide.md asks), the graph (which scrolls sideways in its own box), then the
+   other side panel cards. .app__main and .sidepanel use display: contents, so their
+   children are ordered here. Desktop layout above this width is unchanged. */
+@media (max-width: 900px) {
+  /* The page scrolls here; keep the scrollbar's width when a dialog hides it. */
+  html {
+    scrollbar-gutter: stable;
+  }
+  .app {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding-bottom: 13px;
+  }
+  .app__main {
+    display: contents;
+  }
+  .sidepanel > .whathappened {
+    order: 1;
+  }
+  .graph-scroll {
+    order: 2;
+  }
+  .sidepanel > :not(.whathappened) {
+    order: 3;
+  }
+}

@@ -267,3 +267,16 @@
   font-weight: 600;
   color: var(--text-strong);
 }
+
+@media (max-width: 900px) {
+  /* Wide tables scroll sideways inside the dialog instead of being cut off. */
+  .grid-wrap {
+    overflow-x: auto;
+  }
+}
+
+@media (pointer: coarse) {
+  .jump-link {
+    min-height: var(--touch-target);
+  }
+}

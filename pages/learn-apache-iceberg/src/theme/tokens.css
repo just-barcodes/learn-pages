@@ -244,3 +244,15 @@
     --delete-line: #e06a4a;
   }
 }
+
+/* Smallest touch target on touch screens (WCAG 2.5.5); used by the (pointer: coarse) rules. */
+:root {
+  --touch-target: 44px;
+}
+
+/* Phones and narrow tablets lay the panels out for their own width at the original scale. */
+@media (max-width: 900px) {
+  :root {
+    --page-zoom: 1;
+  }
+}
