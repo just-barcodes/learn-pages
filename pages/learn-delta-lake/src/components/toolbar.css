@@ -374,3 +374,52 @@
   padding: 3px 8px;
   cursor: pointer;
 }
+
+/* Narrow screens: the actions form one row that scrolls sideways, so the toolbar stays
+   short and the feedback card below it stays in view after a tap. */
+@media (max-width: 900px) {
+  .toolbar {
+    padding: 5px 0;
+  }
+  .toolbar__spacer {
+    display: none;
+  }
+  .toolbar__actions {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    /* A scroll box clips on all sides; leave room for focus rings and hover shadows. */
+    padding: 4px 16px 8px;
+  }
+  .toolbar__actions > * {
+    flex: none;
+  }
+  .view-badge {
+    margin: 0 16px;
+  }
+  /* iOS Safari zooms the page into a focused field whose text is smaller than 16px. */
+  .append__input,
+  .query__select,
+  .query__input {
+    font-size: 16px;
+  }
+}
+
+@media (pointer: coarse) {
+  .action,
+  .append__main,
+  .append__input,
+  .append__step,
+  .delete-mode__btn,
+  .query__select,
+  .query__input,
+  .query__run,
+  .query__clear,
+  .view-badge__jump {
+    min-height: var(--touch-target);
+  }
+  /* Two step buttons, the 1px divider between them, and the stepper's 1.5px left border. */
+  .append__stepper {
+    width: calc(2 * var(--touch-target) + 2.5px);
+  }
+}

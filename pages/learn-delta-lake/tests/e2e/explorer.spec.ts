@@ -70,7 +70,7 @@ test("the inspector is a modal dialog that traps Tab and returns focus", async (
 test("Shift+Tab from the dialog lands on the last note link and scrolls it into view", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 380 });
+  await page.setViewportSize({ width: 390, height: 300 });
   await page.locator(".node--data", { hasText: "d1.parquet" }).first().focus();
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog", { name: "d1.parquet" });
