@@ -102,7 +102,7 @@
 }
 
 /* Narrow screens: logo and title on the first row, then the controls in their DOM order
-   (detail level, Reset table, source link, theme toggle), wrapping as the width needs. */
+   (detail level, Pitfalls, Reset table, source link, theme toggle), wrapping as the width needs. */
 @media (max-width: 900px) {
   .header {
     flex-wrap: wrap;

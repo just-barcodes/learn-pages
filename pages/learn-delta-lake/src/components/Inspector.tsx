@@ -25,8 +25,7 @@ export function Inspector({ state, dispatch }: Props) {
   return (
     <Modal onClose={close} width={640} label={m.title}>
       <ModalHeader
-        pillKind={m.pillKind}
-        pill={m.pill}
+        pill={{ kind: m.pillKind, content: m.pill }}
         title={m.title}
         subtitle={m.subtitle}
         mono
