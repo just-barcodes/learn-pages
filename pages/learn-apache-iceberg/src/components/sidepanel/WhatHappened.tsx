@@ -17,8 +17,12 @@ export function WhatHappened({ lastStep, level }: Props) {
         <span className="whathappened__dot" />
         <span>What just happened</span>
       </div>
-      <div className="whathappened__title">{lastStep.title}</div>
-      <div className="whathappened__body">{lastStep.body}</div>
+      <div className="whathappened__title" aria-live="polite">
+        {lastStep.title}
+      </div>
+      <div className="whathappened__body" aria-live="polite">
+        {lastStep.body}
+      </div>
       {showBullets ? (
         <ul className="whathappened__bullets">
           {lastStep.bullets.map((b, i) => (

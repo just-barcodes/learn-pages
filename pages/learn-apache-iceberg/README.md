@@ -27,6 +27,12 @@ so each level teaches one layer:
   evolution, schema evolution (add/rename/drop/widen columns, resolved by stable
   field id), per-column min/max stats, and raw metadata/Avro JSON.
 
+## Pitfalls
+
+The header's Pitfalls button opens a dialog of common mistakes (also linkable as
+`#pitfalls`). Its data is in `src/viewmodel/pitfalls.ts`. A demo button raises the
+detail level if needed and runs the explorer into the state the pitfall describes.
+
 ## Getting started
 
 ```sh
@@ -70,10 +76,11 @@ src/
     panels.ts         Stat cards, legend, operation accents
     inspector.ts      Inspector contents per node kind
     picker.ts         Delete-picker rows
+    pitfalls.ts       Pitfall content and the actions of each demo
   sources.ts    Primary-source URLs the page links to
-  state/        useTableModel — useReducer wrapper
+  state/        useTableModel (useReducer wrapper), useHashDialog (dialog open while the URL hash names it)
   theme/        Token-based light/dark theming + useTheme + toggle
-  components/   Header, Toolbar, graph/, sidepanel/, Inspector, DeletePicker
+  components/   Header, Toolbar, graph/, sidepanel/, Inspector, DeletePicker, Pitfalls
   styles/       Layout and base CSS
 ```
 
@@ -83,7 +90,9 @@ A `TableState` holds the `metas`, `snapshots`, `manifests`, `dataFiles`, and
 `deleteFiles` that make up the table, plus the current/selected snapshot and UI
 state. Every commit (`append`, `confirmDelete`, `compact`, `expire`, `evolve`,
 `evolveSchema`) is a pure function `TableState → TableState`, dispatched through a reducer. The
-UI is a pure projection of this state.
+UI is a pure projection of this state. The one exception is the Pitfalls dialog:
+its open state follows the URL hash, so it lives in `state/useHashDialog`, outside
+the reducer, which stays free of browser APIs.
 
 ### Theming
 
