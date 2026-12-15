@@ -45,10 +45,9 @@ export function ProtocolsPanel() {
             Model Context Protocol · Anthropic, 2024 · now at {protocolHost.mcp}
           </div>
           <p className={styles.protocolBody}>
-            One standard way for a tool or data source to describe itself to any agent,
-            like USB-C for tools. An <b>MCP server</b> exposes its tools, resources, and
-            prompts; the agent (the client) discovers and calls them without custom glue
-            for each one.
+            One standard way for a tool or data source to describe itself to any agent. An{' '}
+            <b>MCP server</b> exposes its tools, resources, and prompts; the agent (the
+            client) discovers and calls them without custom glue for each one.
           </p>
           <p className={styles.protocolNote}>
             Solves the M×N problem: wrap a service as an MCP server once, and every

@@ -1,21 +1,7 @@
 import { Section } from '../../components/Section/Section.tsx';
-import { Tabs, type TabItem } from '../../components/Tabs/Tabs.tsx';
+import { Tabs } from '../../components/Tabs/Tabs.tsx';
 import text from '../../styles/text.module.css';
-import { ConversationPanel } from './ConversationPanel.tsx';
-import { ToolsPanel } from './ToolsPanel.tsx';
-import { RagPanel } from './RagPanel.tsx';
-import { OrchestrationPanel } from './OrchestrationPanel.tsx';
-import { SafetyPanel } from './SafetyPanel.tsx';
-import { ProtocolsPanel } from './ProtocolsPanel.tsx';
-
-const tabs: TabItem[] = [
-  { id: 'chat', label: '1 · LLM chat', render: () => <ConversationPanel /> },
-  { id: 'tools', label: '2 · Simple agent (tools)', render: () => <ToolsPanel /> },
-  { id: 'rag', label: '3 · Retrieval (RAG)', render: () => <RagPanel /> },
-  { id: 'orch', label: '4 · Orchestration', render: () => <OrchestrationPanel /> },
-  { id: 'safety', label: '5 · Safety & limits', render: () => <SafetyPanel /> },
-  { id: 'proto', label: '6 · Protocols', render: () => <ProtocolsPanel /> },
-];
+import { tabs } from './tabs.tsx';
 
 /** The tabbed walkthrough: a plain chat model grown into an agent, one capability per tab. */
 export function BuildUp() {

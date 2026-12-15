@@ -175,7 +175,7 @@ export function SafetyPanel() {
             Guardrails
           </div>
           <p className={styles.cardBody}>
-            The rules of the building: what the agent may never do, which actions need a
+            The limits set around the agent: what it may never do, which actions need a
             human’s sign-off, and what gets filtered on the way in and out. They live in
             layers: policy in the system prompt, classifiers on inputs and outputs, tool
             allow-lists, sandboxes, and a human in the loop for anything irreversible.

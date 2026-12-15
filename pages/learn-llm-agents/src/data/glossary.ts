@@ -60,23 +60,33 @@ export const glossary = {
     definition:
       "A list of numbers that captures the meaning of a piece of text. Texts with similar meaning get similar numbers, which is how the harness finds passages 'close' to a question.",
   },
+  harness: {
+    title: 'Harness',
+    definition:
+      'The software around the model that turns it into an agent. It builds the prompt, runs the tools the model asks for and sends the results back. The model itself only reads what it is sent and writes back text or a request to run a tool.',
+  },
   hallucination: {
     title: 'Hallucination',
     definition:
-      'When the model writes something confident and false. It isn’t lying; it predicts plausible text, and plausible is not always true. Grounding it in retrieved documents and tool results is the main cure.',
+      'When the model writes something confident and false. It isn’t lying; it predicts plausible text, and plausible is not always true. Grounding it in retrieved documents and tool results makes it less likely, but does not rule it out.',
   },
   mcp: {
     title: 'MCP · Model Context Protocol',
-    definition: `An open standard (created by Anthropic in 2024, now hosted by ${protocolHost.mcp}) that lets any tool or data source describe itself to any agent the same way, like USB-C for tools. Servers expose tools, resources, and prompts over JSON-RPC; the agent discovers and calls them uniformly.`,
+    definition: `An open standard (created by Anthropic in 2024, now hosted by ${protocolHost.mcp}) that lets any tool or data source describe itself to any agent the same way. Servers expose tools, resources, and prompts over JSON-RPC; the agent discovers and calls them uniformly.`,
   },
   a2a: {
     title: 'A2A · Agent2Agent',
     definition: `An open protocol (created by Google in 2025, now hosted by ${protocolHost.a2a}) for agents built by different teams or vendors to talk to each other: discover one another’s skills, hand off tasks, and exchange results over HTTP (JSON-RPC, gRPC or REST). Where MCP connects an agent to tools, A2A connects agents to agents.`,
   },
+  injection: {
+    title: 'Prompt injection',
+    definition:
+      'Instructions hidden in text the agent reads, such as a web page, an email or a document, written to make the model do something its builder did not intend. To the model they are just more text in the prompt.',
+  },
   guardrails: {
     title: 'Guardrails',
     definition:
-      'The rules of the building: what the agent may never do, which actions need a human sign-off, what gets filtered. Built in layers, from system-prompt policy to sandboxes and human-in-the-loop for irreversible actions.',
+      'The limits set around the agent: what it may never do, which actions need a human sign-off, what gets filtered. Built in layers, from system-prompt policy to sandboxes and human-in-the-loop for irreversible actions.',
   },
   evals: {
     title: 'Evals',

@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './Tabs.module.css';
+import { tabHash } from './tabHash.ts';
 
 export interface TabItem {
   id: string;
@@ -8,17 +9,44 @@ export interface TabItem {
   render: () => React.ReactNode;
 }
 
+/** The index of the item this URL hash names, or -1. */
+function indexFromHash(items: TabItem[], hash: string): number {
+  return items.findIndex((item) => hash === tabHash(item.id));
+}
+
 /**
  * An accessible tabbed panel (WAI-ARIA tabs pattern) with roving-tabindex
  * arrow-key navigation. Only the selected panel is mounted.
+ *
+ * Each tab is linkable as #tab-<id>: a link to it selects the tab, and selecting
+ * a tab replaces the hash without adding a history entry.
  */
 export function Tabs({ items, initial = 0 }: { items: TabItem[]; initial?: number }) {
-  const [active, setActive] = useState(initial);
+  const [active, setActive] = useState(() => {
+    const fromHash = indexFromHash(items, window.location.hash);
+    return fromHash >= 0 ? fromHash : initial;
+  });
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const fromHash = indexFromHash(items, window.location.hash);
+      if (fromHash < 0) return;
+      setActive(fromHash);
+      tabRefs.current[fromHash]?.focus();
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [items]);
+
+  function select(index: number) {
+    setActive(index);
+    window.history.replaceState(null, '', tabHash(items[index].id));
+  }
 
   function focusTab(index: number) {
     const next = (index + items.length) % items.length;
-    setActive(next);
+    select(next);
     tabRefs.current[next]?.focus();
   }
 
@@ -48,7 +76,7 @@ export function Tabs({ items, initial = 0 }: { items: TabItem[]; initial?: numbe
             aria-controls={`panel-${item.id}`}
             tabIndex={i === active ? 0 : -1}
             className={i === active ? `${styles.tab} ${styles.tabActive}` : styles.tab}
-            onClick={() => setActive(i)}
+            onClick={() => select(i)}
             onKeyDown={onKeyDown}
           >
             {item.label}

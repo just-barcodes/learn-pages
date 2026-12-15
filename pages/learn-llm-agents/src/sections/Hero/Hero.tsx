@@ -116,6 +116,10 @@ export function Hero() {
         <a href={sources.agentFrameworks.href}>agent frameworks</a>, and{' '}
         <a href={sources.agentMemory.href}>memory</a> that lasts across conversations.
       </p>
+      <p className={`${styles.framing} ${text.linksInMutedText}`}>
+        After the walkthrough: <a href="#pitfalls">common misunderstandings</a> about
+        agents.
+      </p>
 
       <div className={styles.core}>
         <div className={styles.flowRow}>
