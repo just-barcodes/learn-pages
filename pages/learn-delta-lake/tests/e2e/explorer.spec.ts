@@ -273,3 +273,15 @@ test("a vacuum step names the default retention and links its source", async ({ 
     "https://docs.delta.io/delta-utility/#remove-files-no-longer-referenced-by-a-delta-table",
   );
 });
+
+test("the result card puts aria-live on its title and body, not on the card or bullets", async ({
+  page,
+}) => {
+  const card = page.locator(".whathappened");
+  await expect(card).not.toHaveAttribute("aria-live");
+  await expect(card.locator(".whathappened__title")).toHaveAttribute("aria-live", "polite");
+  await expect(card.locator(".whathappened__body")).toHaveAttribute("aria-live", "polite");
+  await page.locator(".append__main").click();
+  await expect(card.locator(".whathappened__bullets")).toBeVisible();
+  await expect(card.locator(".whathappened__bullets")).not.toHaveAttribute("aria-live");
+});

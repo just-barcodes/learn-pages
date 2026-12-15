@@ -127,7 +127,12 @@ async function expectStacked(page: Page) {
 
 async function expectHeaderControlsInside(page: Page) {
   await expectInsideViewport(page, page.locator(".header__level"), "detail level");
-  await expectInsideViewport(page, page.locator(".header .btn-ghost"), "Reset table");
+  await expectInsideViewport(page, page.getByRole("button", { name: "Pitfalls" }), "Pitfalls");
+  await expectInsideViewport(
+    page,
+    page.getByRole("button", { name: "Reset table" }),
+    "Reset table",
+  );
   await expectInsideViewport(page, page.locator(".icon-link"), "source link");
   await expectInsideViewport(page, page.locator(".theme-toggle"), "theme toggle");
 }
@@ -186,6 +191,13 @@ async function openDataFileDialog(page: Page) {
 async function openDeletePicker(page: Page) {
   await page.getByRole("button", { name: /^Delete rows/ }).tap();
   const dialog = page.getByRole("dialog", { name: "Delete rows" });
+  await expect(dialog).toBeVisible();
+  return dialog;
+}
+
+async function openPitfallsDialog(page: Page) {
+  await page.getByRole("button", { name: "Pitfalls" }).tap();
+  const dialog = page.getByRole("dialog", { name: "Pitfalls" });
   await expect(dialog).toBeVisible();
   return dialog;
 }
@@ -377,7 +389,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       const badge = page.locator(".view-badge__value");
       await page.locator(".append__main").tap();
       await expect(badge).toHaveText("v1");
-      await page.locator(".header .btn-ghost").tap();
+      await page.getByRole("button", { name: "Reset table" }).tap();
       await expect(badge).toHaveText("v0");
     });
 
@@ -445,6 +457,14 @@ for (const colorScheme of ["light", "dark"] as const) {
       await dialog.getByRole("button", { name: "Cancel" }).tap();
       await expect(dialog).toBeHidden();
     });
+
+    test("opens the pitfalls by touch and fits them in the viewport", async ({ page }) => {
+      const dialog = await openPitfallsDialog(page);
+      await expectInsideViewport(page, page.locator(".modal-panel"), "dialog");
+      await expectTouchTargets(page, page.locator(".modal-panel"));
+      await dialog.getByRole("button", { name: "Close" }).tap();
+      await expect(dialog).toBeHidden();
+    });
   });
 
   test.describe(`short phone, ${colorScheme} colour scheme`, () => {
@@ -462,6 +482,17 @@ for (const colorScheme of ["light", "dark"] as const) {
       await expect(lastLink).not.toBeInViewport();
       await body.evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
       await expect(lastLink).toBeInViewport();
+    });
+
+    test("scrolls the pitfalls inside the dialog to the last demo", async ({ page }) => {
+      const dialog = await openPitfallsDialog(page);
+      await expectInsideViewport(page, page.locator(".modal-panel"), "dialog");
+      const body = dialog.locator(".modal-body");
+      await expectScrollsInside(body, "y", "dialog body");
+      const lastDemo = dialog.locator(".pitfall__demo button").last();
+      await expect(lastDemo).not.toBeInViewport();
+      await body.evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
+      await expect(lastDemo).toBeInViewport();
     });
   });
 

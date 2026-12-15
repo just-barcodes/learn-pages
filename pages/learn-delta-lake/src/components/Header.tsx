@@ -1,3 +1,4 @@
+import type { RefObject } from "react";
 import type { Action } from "../domain/reducer";
 import type { DetailLevel, TableState } from "../domain/types";
 import { ThemeToggle } from "../theme/ThemeToggle";
@@ -13,6 +14,8 @@ interface Props {
   dispatch: (action: Action) => void;
   resolved: ResolvedTheme;
   onToggleTheme: () => void;
+  onOpenPitfalls: () => void;
+  pitfallsButtonRef: RefObject<HTMLButtonElement | null>;
 }
 
 const LEVELS: { key: DetailLevel; label: string }[] = [
@@ -21,7 +24,14 @@ const LEVELS: { key: DetailLevel; label: string }[] = [
   { key: "advanced", label: "Advanced" },
 ];
 
-export function Header({ state, dispatch, resolved, onToggleTheme }: Props) {
+export function Header({
+  state,
+  dispatch,
+  resolved,
+  onToggleTheme,
+  onOpenPitfalls,
+  pitfallsButtonRef,
+}: Props) {
   return (
     <header className="header">
       <div className="header__logo">
@@ -59,6 +69,15 @@ export function Header({ state, dispatch, resolved, onToggleTheme }: Props) {
           ))}
         </div>
       </div>
+      <button
+        ref={pitfallsButtonRef}
+        type="button"
+        className="btn-ghost"
+        aria-haspopup="dialog"
+        onClick={onOpenPitfalls}
+      >
+        Pitfalls
+      </button>
       <button type="button" className="btn-ghost" onClick={() => dispatch({ type: "reset" })}>
         Reset table
       </button>

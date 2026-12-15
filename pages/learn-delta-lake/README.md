@@ -46,6 +46,12 @@ each level teaches one layer:
   resolved by column-mapping id), the data-skipping query planner, per-column
   `add.stats`, and the raw commit / deletion-vector / checkpoint JSON.
 
+## Pitfalls
+
+The header's Pitfalls button opens a dialog of common mistakes (also linkable as
+`#pitfalls`). Its data is in `src/viewmodel/pitfalls.ts`. A demo button raises the
+detail level if needed and runs the explorer into the state the pitfall describes.
+
 ## Getting started
 
 ```sh
@@ -91,10 +97,11 @@ src/
     inspector.ts      Inspector contents per node kind
     notes.ts          Protocol links and simplification notes
     picker.ts         Delete-picker rows
+    pitfalls.ts       Pitfall content and the actions of each demo
   sources.ts    Primary-source URLs the page links to
-  state/        useTableModel — useReducer wrapper
+  state/        useTableModel (useReducer wrapper), useHashDialog (dialog open while the URL hash names it)
   theme/        Token-based light/dark theming + useTheme + toggle
-  components/   Header, Toolbar, ExternalLink, NoteText, graph/, sidepanel/, Inspector, DeletePicker
+  components/   Header, Toolbar, ExternalLink, NoteText, graph/, sidepanel/, Inspector, DeletePicker, Pitfalls
   styles/       Layout and base CSS
 ```
 
@@ -103,7 +110,10 @@ src/
 A `TableState` holds the `commits` (the log), `checkpoints`, `dataFiles`, and
 `deletionVectors` that make up the table, plus the current/selected version and UI
 state. Every operation is a pure function `TableState → TableState`, dispatched
-through a reducer. The UI is a pure projection of this state.
+through a reducer. The UI is a pure projection of this state. Like the theme
+(`theme/useTheme`), the Pitfalls dialog's open state lives outside the reducer:
+it follows the URL hash, so it is in `state/useHashDialog`, and the reducer stays
+free of browser APIs.
 
 The seven operations map to Delta commands:
 

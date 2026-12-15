@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import "./modal.css";
 
 interface Props {
@@ -6,6 +6,8 @@ interface Props {
   width: number;
   /** Accessible name of the dialog. */
   label: string;
+  /** A ref to the element to focus on close when nothing had focus at open, as when a link opens the dialog. */
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }
 
@@ -45,8 +47,10 @@ function nextStopIndex(current: number, count: number, backwards: boolean): numb
  * inside, and gives focus back to the opener when it closes. Closes on backdrop click and
  * Escape.
  */
-export function Modal({ onClose, width, label, children }: Props) {
+export function Modal({ onClose, width, label, fallbackFocusRef, children }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
+  // Read once at open, like the opener itself.
+  const initialFallbackFocusRef = useRef(fallbackFocusRef);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -69,7 +73,11 @@ export function Modal({ onClose, width, label, children }: Props) {
 
   // While open: keep Tab inside the panel. On close: refocus the opener.
   useEffect(() => {
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const active = document.activeElement;
+    const opener =
+      active instanceof HTMLElement && active !== document.body
+        ? active
+        : (initialFallbackFocusRef.current?.current ?? null);
     // Move focus by hand on every Tab, so the order is the same in every browser,
     // whatever its own Tab settings.
     const trapTab = (e: KeyboardEvent) => {
@@ -104,7 +112,9 @@ export function Modal({ onClose, width, label, children }: Props) {
       className="modal-overlay"
       role="presentation"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        // detail > 1 is the second click of a double-click. If the first click opened the
+        // dialog, the second can land here; it should not close the dialog again.
+        if (e.target === e.currentTarget && e.detail <= 1) onClose();
       }}
     >
       <div
@@ -123,19 +133,19 @@ export function Modal({ onClose, width, label, children }: Props) {
 }
 
 interface HeaderProps {
-  pillKind: string;
-  pill: ReactNode;
+  /** A pill coloured by node kind; omit it for a dialog about no one kind. */
+  pill?: { kind: string; content: ReactNode };
   title: string;
   subtitle: string;
   mono?: boolean;
   onClose: () => void;
 }
 
-/** Shared modal header: a colored kind pill, a title/subtitle, and a close button. */
-export function ModalHeader({ pillKind, pill, title, subtitle, mono, onClose }: HeaderProps) {
+/** Shared modal header: an optional colored kind pill, a title/subtitle, and a close button. */
+export function ModalHeader({ pill, title, subtitle, mono, onClose }: HeaderProps) {
   return (
     <div className="modal-head">
-      <span className={`pill node--${pillKind}`}>{pill}</span>
+      {pill ? <span className={`pill node--${pill.kind}`}>{pill.content}</span> : null}
       <div className="modal-head__titles">
         <div className={"modal-head__title" + (mono ? " modal-head__title--mono" : "")}>
           {title}
