@@ -32,8 +32,8 @@ export function ConversationPanel() {
           <p className={styles.cardBody}>
             The builder’s standing instructions, silently pinned to the top of every
             message: who the assistant is, what its job is, the rules it follows, the tone
-            it takes. You never see it, but it shapes every reply, and it is the main
-            steering wheel a builder has.
+            it takes. You never see it, but it shapes every reply, and it is the main way
+            a builder controls how the assistant behaves.
           </p>
         </div>
         <div className={styles.card}>

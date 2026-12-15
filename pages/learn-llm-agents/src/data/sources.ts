@@ -49,6 +49,38 @@ export const sources = {
     label: 'OpenAPI Specification',
     href: 'https://spec.openapis.org/oas/latest.html',
   },
+  anthropicToolSearch: {
+    label: 'Anthropic: Tool search tool',
+    href: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool',
+  },
+  anthropicMessages: {
+    label: 'Anthropic: Working with the Messages API',
+    href: 'https://platform.claude.com/docs/en/build-with-claude/working-with-messages',
+  },
+  anthropicContextWindows: {
+    label: 'Anthropic: Context windows',
+    href: 'https://platform.claude.com/docs/en/build-with-claude/context-windows',
+  },
+  anthropicWritingTools: {
+    label: 'Anthropic: Writing effective tools for agents',
+    href: 'https://www.anthropic.com/engineering/writing-tools-for-agents',
+  },
+  anthropicHallucinations: {
+    label: 'Anthropic: Reduce hallucinations',
+    href: 'https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations',
+  },
+  anthropicContextualRetrieval: {
+    label: 'Anthropic: Contextual retrieval',
+    href: 'https://www.anthropic.com/engineering/contextual-retrieval',
+  },
+  mcpArchitecture: {
+    label: 'MCP: Architecture',
+    href: 'https://modelcontextprotocol.io/specification/2026-07-28/architecture',
+  },
+  owaspPromptInjection: {
+    label: 'OWASP: LLM01 Prompt injection',
+    href: 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/',
+  },
   openaiHallucination: {
     label: 'OpenAI: Why language models hallucinate',
     href: 'https://openai.com/index/why-language-models-hallucinate/',
