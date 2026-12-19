@@ -1,0 +1,5 @@
+{
+  "title": "How containers run",
+  "summary": "What happens below docker run: the chain from the CLI to runc, the kernel features a container is made of, and what an image really is.",
+  "audience": "Developers who use Docker, Podman or Kubernetes every day and want to know what the tools do underneath."
+}
