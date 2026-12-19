@@ -1,0 +1,5 @@
+{
+  "title": "Event-driven systems and their brokers",
+  "summary": "Mockups: events, queues, logs and the brokers behind them, followed through one parcel delivery system.",
+  "audience": "Developers who have published and consumed messages on several brokers and want one model that explains all of them."
+}

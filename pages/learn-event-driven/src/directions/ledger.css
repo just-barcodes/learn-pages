@@ -1,0 +1,443 @@
+/* Direction 3: stream browser. Slate neutrals, one green accent, records as a dense table with
+   tabular numbers, a contents rail on the left. */
+.dir-ledger {
+  --bg: #fbfcfd;
+  --rail: #eef1f4;
+  --surface: #ffffff;
+  --ink: #1b2530;
+  --muted: #56636f;
+  --rule: #d5dce3;
+  --accent: #157347;
+  --accent-ink: #ffffff;
+  --bad: #b42318;
+  color-scheme: light;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 'Fira Sans',
+    system-ui,
+    sans-serif;
+}
+
+:root[data-theme='dark'] .dir-ledger {
+  --bg: #12171c;
+  --rail: #181f26;
+  --surface: #1a2129;
+  --ink: #e3e8ed;
+  --muted: #9eabb7;
+  --rule: #2c3640;
+  --accent: #5fd49a;
+  --accent-ink: #0d1a13;
+  --bad: #ff8a80;
+  color-scheme: dark;
+}
+
+.lg-rail {
+  background: var(--rail);
+  border-right: 1px solid var(--rule);
+  padding: 24px 16px;
+  font-size: 14px;
+  position: sticky;
+  top: 33px;
+  align-self: start;
+  max-height: calc(100vh - 33px);
+  overflow-y: auto;
+}
+
+.lg-rail ol {
+  margin: 4px 0 16px;
+  padding-left: 1.3em;
+}
+
+.lg-rail li + li {
+  margin-top: 4px;
+}
+
+.lg-rail a {
+  color: var(--ink);
+}
+
+.lg-part {
+  display: block;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 2px 6px;
+  border-left: 3px solid transparent;
+}
+
+.lg-part[aria-current='page'] {
+  border-left-color: var(--accent);
+}
+
+.dir-ledger a:focus-visible,
+.dir-ledger button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lg-main {
+  padding: 32px 32px 96px;
+  max-width: 980px;
+}
+
+.lg-head h1 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.lg-meta {
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.lg-open {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.lg-open h2 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+.lg-open p {
+  margin: 0;
+}
+
+.dir-ledger .goals {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.lg-section {
+  scroll-margin-top: 48px;
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.lg-section h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.lg-section p {
+  max-width: 70ch;
+}
+
+.dir-ledger .goal-tags {
+  font:
+    13px 'Fira Mono',
+    ui-monospace,
+    monospace;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.dir-ledger .later,
+.lg-backref,
+.lg-predict,
+.lg-simplify {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.lg-interaction {
+  margin-top: 20px;
+}
+
+/* Controls */
+.dir-ledger .ctl {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  background: var(--rail);
+  border: 1px solid var(--rule);
+}
+
+.dir-ledger .ctl-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dir-ledger .ctl-choice {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.dir-ledger .ctl-legend {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.dir-ledger .ctl-options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.dir-ledger .ctl-options button {
+  border-radius: 0;
+  margin-right: -1px;
+}
+
+.dir-ledger .ctl-options button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.dir-ledger .ctl-options button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.dir-ledger .ctl-why {
+  grid-column: 2;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dir-ledger button {
+  font:
+    14px 'Fira Sans',
+    sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 3px 10px;
+  min-height: 30px;
+  cursor: pointer;
+}
+
+.dir-ledger button[aria-pressed='true'] {
+  font-weight: 600;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.dir-ledger button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lg-verdict {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+}
+
+.lg-verdict p {
+  margin: 0;
+}
+
+.lg-verdict p + p {
+  margin-top: 4px;
+}
+
+/* Records */
+.lg-frame {
+  overflow-x: auto;
+}
+
+.lg-records {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+  font:
+    13px/1.3 'Fira Mono',
+    ui-monospace,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-records caption {
+  text-align: left;
+  font:
+    14px 'Fira Sans',
+    sans-serif;
+  color: var(--muted);
+  padding-bottom: 6px;
+}
+
+.lg-records th,
+.lg-records td {
+  text-align: left;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lg-records th {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.lg-records .num {
+  text-align: right;
+}
+
+.lg-key {
+  border-left: 4px solid var(--parcel-color);
+  padding-left: 6px;
+}
+
+.dir-ledger .parcel--4711 {
+  --parcel-color: var(--parcel-4711);
+}
+.dir-ledger .parcel--4712 {
+  --parcel-color: var(--parcel-4712);
+}
+.dir-ledger .parcel--4713 {
+  --parcel-color: var(--parcel-4713);
+}
+
+.dir-ledger .is-blocked td {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.dir-ledger .is-failing td:last-child,
+.dir-ledger .is-dead-lettered td:last-child {
+  color: var(--bad);
+}
+
+.lg-role-data-team td:nth-child(2),
+.lg-role-dlq td:nth-child(2) {
+  font-style: italic;
+}
+
+.lg-lane-notes {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.lg-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font:
+    13px 'Fira Mono',
+    monospace;
+  color: var(--muted);
+}
+
+/* Reference parts */
+.dir-ledger .sheet {
+  margin-top: 16px;
+}
+
+.dir-ledger .sheet h3 {
+  font-size: 1.2rem;
+  margin: 0 0 6px;
+}
+
+.dir-ledger .sheet-version {
+  font:
+    13px 'Fira Mono',
+    monospace;
+  color: var(--muted);
+}
+
+.dir-ledger .sheet dl {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.dir-ledger .sheet dl > div {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 16px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dir-ledger .sheet dt {
+  color: var(--muted);
+}
+
+.dir-ledger .sheet dd {
+  margin: 0;
+}
+
+.dir-ledger .table-frame {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.dir-ledger .table-frame table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 640px;
+  font-size: 14px;
+}
+
+.dir-ledger .table-frame caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 6px;
+}
+
+.dir-ledger .table-frame th,
+.dir-ledger .table-frame td {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.dir-ledger .table-frame thead th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (max-width: 760px) {
+  .dir-ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lg-rail {
+    position: static;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lg-main {
+    padding: 24px 16px 64px;
+  }
+  .lg-open {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .dir-ledger .ctl-choice {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .dir-ledger .ctl-why {
+    grid-column: 1;
+  }
+  .dir-ledger .sheet dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .dir-ledger button {
+    min-height: 44px;
+  }
+}

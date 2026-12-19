@@ -1,0 +1,508 @@
+/* Direction 2: dispatch board. Shipping-label black on white, signal yellow as the one accent,
+   condensed headings like depot signage, labels with monospace header fields. */
+.dir-dispatch {
+  --bg: #ffffff;
+  --panel: #f3f2ee;
+  --ink: #111111;
+  --muted: #55534d;
+  --rule: #111111;
+  --soft-rule: #cfccc4;
+  --accent: #ffcc00;
+  --focus: #111111;
+  --accent-ink: #111111;
+  --bad: #b3261e;
+  color-scheme: light;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 Barlow,
+    system-ui,
+    sans-serif;
+}
+
+:root[data-theme='dark'] .dir-dispatch {
+  --bg: #161614;
+  --panel: #201f1c;
+  --ink: #f1efe9;
+  --muted: #b3afa4;
+  --rule: #f1efe9;
+  --soft-rule: #3c3a35;
+  --accent: #ffd43b;
+  --focus: #ffd43b;
+  --accent-ink: #161614;
+  --bad: #ff8a80;
+  color-scheme: dark;
+}
+
+.dp-nav {
+  border-right: 3px solid var(--rule);
+  padding: 24px 16px;
+  font-size: 15px;
+}
+
+.dp-nav h2 {
+  font:
+    600 14px/1.2 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 16px 0 6px;
+}
+
+.dp-nav h2:first-child {
+  margin-top: 0;
+}
+
+.dp-nav ol,
+.dp-nav ul {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.dp-nav ul {
+  list-style: square;
+}
+
+.dp-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-block;
+  vertical-align: top;
+  padding: 2px 4px;
+}
+
+.dp-nav a[aria-current='page'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.dir-dispatch a:focus-visible,
+.dir-dispatch button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.dp-main {
+  padding: 32px 32px 96px;
+  max-width: 1000px;
+}
+
+.dp-open h1,
+.dp-heading {
+  font:
+    600 2.6rem/1.05 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0 0 12px;
+}
+
+.dp-heading {
+  font-size: 2.1rem;
+  border-bottom: 3px solid var(--rule);
+  padding-bottom: 6px;
+}
+
+.dp-title {
+  font:
+    600 14px 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.dp-meta {
+  margin: 0 0 4px;
+  color: var(--muted);
+}
+
+.dp-open-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 24px;
+  margin: 24px 0 40px;
+  padding: 16px;
+  border: 3px solid var(--rule);
+}
+
+.dp-open-grid h2 {
+  font:
+    600 1.1rem 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.dp-open-grid p {
+  margin: 0;
+}
+
+.dir-dispatch .goals {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.dp-section p {
+  max-width: 70ch;
+}
+
+.dir-dispatch .goal-tags {
+  font:
+    13px 'DM Mono',
+    ui-monospace,
+    monospace;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.dp-predict,
+.dp-simplify,
+.dir-dispatch .later {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.dp-interaction {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--panel);
+}
+
+/* Controls */
+.dir-dispatch .ctl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px 20px;
+}
+
+.dir-dispatch .ctl-presets {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dir-dispatch .ctl-choice {
+  display: grid;
+  gap: 4px;
+}
+
+.dir-dispatch .ctl-legend {
+  font:
+    600 13px 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dir-dispatch .ctl-options {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.dir-dispatch button {
+  font:
+    600 14px Barlow,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  border: 2px solid var(--rule);
+  margin: 0 -2px 0 0;
+  padding: 4px 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.dir-dispatch .ctl-presets button {
+  margin: 0;
+}
+
+.dir-dispatch button[aria-pressed='true'] {
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.dir-dispatch button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dir-dispatch .ctl-why {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dp-verdict {
+  margin: 16px 0;
+  padding: 10px 14px;
+  border: 3px solid var(--rule);
+  background: var(--bg);
+  font-weight: 600;
+}
+
+.dp-verdict p {
+  margin: 0;
+}
+
+.dp-verdict p + p {
+  margin-top: 6px;
+}
+
+/* Chutes */
+.dp-board {
+  display: grid;
+  gap: 16px;
+}
+
+.dp-chutes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+}
+
+.dp-chute {
+  border-top: 3px solid var(--rule);
+  padding-top: 6px;
+}
+
+.dp-chute h3 {
+  font:
+    600 15px 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dp-chute h3 span {
+  font:
+    12px 'DM Mono',
+    monospace;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.dp-chute ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font:
+    12.5px/1.35 'DM Mono',
+    monospace;
+}
+
+.dp-chute li {
+  border-left: 5px solid var(--parcel-color);
+  padding: 2px 6px;
+  background: var(--bg);
+}
+
+.dp-off {
+  color: var(--muted);
+}
+
+.dp-label {
+  border: 1px solid var(--soft-rule);
+  border-left-width: 5px !important;
+}
+
+.dp-label strong {
+  display: block;
+  font-weight: 400;
+}
+
+.dp-label em {
+  display: block;
+  font-style: normal;
+  color: var(--bad);
+}
+
+.dp-label dl {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.dp-label dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+
+.dp-label dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.dir-dispatch .is-blocked {
+  border-style: dashed;
+}
+
+.dir-dispatch .is-failing,
+.dir-dispatch .is-dead-lettered {
+  outline: 2px solid var(--bad);
+}
+
+.dp-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.dp-chute--data-team,
+.dp-chute--dlq {
+  border-top-style: dashed;
+}
+
+.dp-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 12px;
+  border-top: 3px solid var(--rule);
+}
+
+.dp-pager a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Reference parts */
+.dir-dispatch .sheet {
+  margin-top: 24px;
+  border: 3px solid var(--rule);
+  padding: 16px;
+}
+
+.dir-dispatch .sheet h3 {
+  font:
+    600 1.6rem 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.dir-dispatch .sheet-version {
+  font:
+    14px 'DM Mono',
+    monospace;
+}
+
+.dir-dispatch .sheet dl {
+  margin: 0;
+}
+
+.dir-dispatch .sheet dl > div {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 16px;
+  padding: 5px 0;
+  border-top: 1px solid var(--soft-rule);
+}
+
+.dir-dispatch .sheet dt {
+  font:
+    600 14px 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+}
+
+.dir-dispatch .sheet dd {
+  margin: 0;
+}
+
+.dir-dispatch .table-frame {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+.dir-dispatch table {
+  border-collapse: collapse;
+  min-width: 640px;
+  width: 100%;
+  font-size: 15px;
+}
+
+.dir-dispatch caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 8px;
+}
+
+.dir-dispatch th,
+.dir-dispatch td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--soft-rule);
+  vertical-align: top;
+}
+
+.dir-dispatch thead th {
+  font:
+    600 14px 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+  border-bottom: 3px solid var(--rule);
+}
+
+.dir-dispatch tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+}
+
+@media (max-width: 760px) {
+  .dir-dispatch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dp-nav {
+    border-right: 0;
+    border-bottom: 3px solid var(--rule);
+  }
+  .dp-main {
+    padding: 24px 16px 64px;
+  }
+  .dp-open-grid {
+    grid-template-columns: 1fr;
+  }
+  .dp-open h1 {
+    font-size: 2.1rem;
+  }
+  .dir-dispatch .sheet dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .dp-pager {
+    flex-direction: column;
+  }
+}
+
+@media (pointer: coarse) {
+  .dir-dispatch button {
+    min-height: 44px;
+  }
+}
+
+.dir-dispatch .parcel--4711 {
+  --parcel-color: var(--parcel-4711);
+}
+.dir-dispatch .parcel--4712 {
+  --parcel-color: var(--parcel-4712);
+}
+.dir-dispatch .parcel--4713 {
+  --parcel-color: var(--parcel-4713);
+}
