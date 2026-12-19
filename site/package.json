@@ -14,7 +14,7 @@
     "test:visual": "playwright test --project=visual"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
