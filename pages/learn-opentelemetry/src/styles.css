@@ -1,0 +1,1055 @@
+:root {
+  --bg: #faf8f4;
+  --text: #2a2723;
+  --muted: #645e55;
+  --rule: #e2dbcf;
+  --accent: #3b6649;
+  --soft: #f1ede5;
+  --code-bg: #f3efe7;
+  --bad: #a3361f;
+  --frontend: #3b6649;
+  --checkout: #8a5d17;
+  --email: #6d4a7e;
+  --serif: "Source Serif 4", Georgia, serif;
+  --mono: "Source Code Pro", ui-monospace, monospace;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1b1e22;
+  --text: #e2ded6;
+  --muted: #a6a197;
+  --rule: #353a41;
+  --accent: #8fc5a0;
+  --soft: #23272c;
+  --code-bg: #202429;
+  --bad: #f19a84;
+  --frontend: #8fc5a0;
+  --checkout: #e0b56a;
+  --email: #c9a6dc;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 var(--serif);
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+}
+
+code {
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Focus moves to the heading on every section change. Show it only after keyboard use. */
+h1:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px 72px;
+}
+
+/* Masthead: page name on inner sections, theme switch. */
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+}
+
+.masthead__title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.masthead__title a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.theme {
+  margin-left: auto;
+  font: 15px var(--serif);
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  padding: 3px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Contents beside one section. */
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 48px;
+  margin-top: 24px;
+}
+
+.toc ol {
+  position: sticky;
+  top: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: toc;
+}
+
+.toc li {
+  counter-increment: toc;
+}
+
+.toc a {
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 6px 10px 6px 8px;
+  border-left: 2px solid transparent;
+}
+
+.toc a::before {
+  content: counter(toc) ".";
+}
+
+.toc a:hover {
+  color: var(--text);
+}
+
+.toc a[aria-current="page"] {
+  color: var(--text);
+  border-left-color: var(--accent);
+  background: var(--soft);
+}
+
+.section {
+  min-width: 0;
+}
+
+.section > p,
+.section > ul,
+.section > ol:not(.annotated),
+.section > h2,
+.section > dl {
+  max-width: 68ch;
+}
+
+.section h1 {
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 0 0 20px;
+}
+
+.section h1.title {
+  font-size: clamp(2.1rem, 5vw, 3rem);
+}
+
+.section h1.section__title {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+}
+
+.section h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 36px 0 8px;
+}
+
+.section ul {
+  padding-left: 1.2em;
+}
+
+.section li + li {
+  margin-top: 6px;
+}
+
+/* The mental model opens the page. */
+.model {
+  max-width: 36em;
+  font-size: 1.14em;
+  border-left: 3px solid var(--accent);
+  padding-left: 18px;
+}
+
+.model p {
+  margin: 0 0 12px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 18px;
+  margin: 28px 0 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.about dt {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.about dd {
+  margin: 0;
+}
+
+.goals {
+  padding-left: 1.4em;
+}
+
+.goals li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.before-note {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.note {
+  font-size: 16px;
+  color: var(--muted);
+  border-left: 2px solid var(--rule);
+  padding-left: 14px;
+}
+
+.bad {
+  color: var(--bad);
+}
+
+.steps li + li {
+  margin-top: 10px;
+}
+
+/* Code and tables. */
+pre {
+  margin: 16px 0;
+}
+
+/* Code and YAML wrap long lines instead of scrolling, so keyboard users can read all of it. */
+.code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  background: var(--code-bg);
+  border-left: 3px solid var(--rule);
+  padding: 12px 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.code code {
+  font-size: inherit;
+  overflow-wrap: inherit;
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 7px 14px 7px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+thead th {
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--text);
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+.compare th[scope="row"] {
+  width: 22%;
+}
+
+/* Interactions share one frame: a soft panel between two rules. */
+.builder,
+.inspector,
+.playground {
+  margin: 20px 0;
+  padding: 16px 18px 18px;
+  background: var(--soft);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+figcaption {
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 2px 0;
+}
+
+.check input {
+  accent-color: var(--accent);
+  flex: none;
+  transform: translateY(1px);
+}
+
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  padding: 3px 0;
+}
+
+select,
+button {
+  font: inherit;
+  color: var(--text);
+}
+
+select {
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  padding: 2px 6px;
+  max-width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/* Counts, IDs and times line up digit by digit. */
+table,
+.stage__count,
+.flow__count,
+.waterfall {
+  font-variant-numeric: tabular-nums;
+}
+
+td.num,
+th.num,
+.numbers td,
+.numbers th {
+  text-align: right;
+}
+
+/* Touch screens get targets of at least 44 by 44 px. */
+@media (pointer: coarse) {
+  button,
+  select,
+  .masthead__title a,
+  .toc a,
+  .pager a,
+  label.check {
+    min-height: 44px;
+  }
+  .processors__move button {
+    min-width: 44px;
+  }
+  .masthead__title a {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Trace builder. */
+.builder__controls {
+  margin-bottom: 14px;
+}
+
+.builder__choice {
+  margin-top: 10px;
+}
+
+.builder__reset {
+  display: block;
+  margin-top: 10px;
+}
+
+.builder__choice legend {
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+
+.waterfall__summary {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.waterfall__trace {
+  border-top: 1px solid var(--rule);
+  padding-top: 6px;
+  margin-top: 6px;
+}
+
+.waterfall__head {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.waterfall__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(180px, 15em) minmax(120px, 1fr) minmax(200px, 17em);
+  gap: 4px 14px;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 14.5px;
+}
+
+.row[data-service="frontend"] {
+  --service: var(--frontend);
+}
+
+.row[data-service="checkout"] {
+  --service: var(--checkout);
+}
+
+.row[data-service="email"] {
+  --service: var(--email);
+}
+
+.row__service {
+  font-weight: 600;
+  color: var(--service);
+}
+
+.row__lane {
+  position: relative;
+  height: 10px;
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+}
+
+.row__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  border-radius: 1px;
+  background: var(--service);
+}
+
+.row__ids {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.crossings {
+  width: 100%;
+  margin-top: 16px;
+  font-size: 14.5px;
+}
+
+.crossings caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.crossings th[scope="row"] {
+  font-weight: 400;
+  width: 24%;
+}
+
+.crossings__line {
+  display: block;
+  font-size: 12.5px;
+}
+
+.crossings tr[data-lost] td:last-child {
+  color: var(--bad);
+}
+
+/* SDK pipeline inspector. */
+.inspector__controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 24px;
+  margin-bottom: 16px;
+}
+
+.inspector__controls legend {
+  grid-column: 1 / -1;
+}
+
+.stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stage {
+  position: relative;
+}
+
+.stage + .stage::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 10px;
+  border-top: 1px solid var(--muted);
+}
+
+.stage button {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.stage button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.stage[data-inactive] button {
+  color: var(--muted);
+}
+
+.stage__name {
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+
+.stage__count {
+  font-size: 14px;
+}
+
+.stage__lost {
+  font-size: 13.5px;
+}
+
+.inspector__explain {
+  margin: 14px 0 0;
+  max-width: 44em;
+}
+
+/* Collector playground. */
+/* Named starting points above an interaction. */
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.presets legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.presets button,
+.builder__reset {
+  font: 14px var(--serif);
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.presets button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 600;
+}
+
+.fieldset__note {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.playground__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "controls yaml"
+    "flow flow";
+  gap: 18px 20px;
+}
+
+.playground__controls {
+  grid-area: controls;
+}
+
+.playground__controls fieldset + fieldset {
+  margin-top: 14px;
+}
+
+.playground__controls fieldset:disabled {
+  color: var(--muted);
+}
+
+.processors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.processors li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.processors li + li {
+  margin-top: 0;
+}
+
+.processors__move {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.processors__move button {
+  font-size: 13.5px;
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.processors__move button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.processors li[data-disabled] .check {
+  color: var(--muted);
+}
+
+.yaml {
+  grid-area: yaml;
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.flow {
+  grid-area: flow;
+}
+
+.flow__legend {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.key {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  vertical-align: -1px;
+  border: 1px solid var(--muted);
+}
+
+.key--kept {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Failed requests are striped as well as red, so they differ from passed ones without colour. */
+.key--failed {
+  background: var(--bad) repeating-linear-gradient(135deg, transparent 0 2px, var(--bg) 2px 3.5px);
+  border-color: var(--bad);
+}
+
+.key--has-password {
+  box-shadow: inset 0 -4px 0 var(--text);
+}
+
+.flow__stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.flow__stages li {
+  display: grid;
+  grid-template-columns: 12em max-content minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: center;
+  padding: 4px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.flow__out .flow__name {
+  font-weight: 600;
+}
+
+.flow__name {
+  font-size: 14px;
+}
+
+.flow__count {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.strip {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.strip__cell {
+  width: 11px;
+  height: 14px;
+  border: 1px solid var(--rule);
+}
+
+.strip__cell[data-kept] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.strip__cell[data-failed] {
+  background: var(--bad) repeating-linear-gradient(135deg, transparent 0 2px, var(--bg) 2px 3.5px);
+  border-color: var(--bad);
+}
+
+.strip__cell[data-has-password] {
+  box-shadow: inset 0 -4px 0 var(--text);
+}
+
+.flow__error {
+  font-weight: 600;
+}
+
+.flow__note {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+/* Annotated OTLP export. */
+.annotated {
+  list-style: none;
+  margin: 20px 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.annotated li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.annotated li + li {
+  margin-top: 0;
+}
+
+.annotated__code {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--code-bg);
+  font-size: 12.5px;
+  line-height: 1.5;
+  /* Long names wrap instead of hiding behind a scroll bar. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.annotated__note {
+  margin: 0;
+  padding: 8px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Debugging checklist and pitfalls. */
+.checklist {
+  counter-reset: check;
+  list-style: none;
+  padding: 0;
+}
+
+.checklist > li {
+  counter-increment: check;
+  position: relative;
+  padding-left: 2.2em;
+}
+
+.checklist > li::before {
+  content: counter(check);
+  position: absolute;
+  left: 0;
+  top: 24px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+.checklist h2 {
+  margin: 24px 0 4px;
+  font-size: 1.15rem;
+}
+
+.checklist p {
+  margin: 0;
+}
+
+.pitfalls {
+  margin: 0;
+}
+
+.pitfalls div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pitfalls dt {
+  font-weight: 600;
+}
+
+.pitfalls dd {
+  margin: 4px 0 0;
+}
+
+/* Previous and next section. */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.pager a {
+  display: flex;
+  flex-direction: column;
+  max-width: 48%;
+  text-decoration: none;
+}
+
+.pager span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.pager__next {
+  margin-left: auto;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .stages {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .stage + .stage::before {
+    left: 20px;
+    top: -8px;
+    width: 0;
+    height: 8px;
+    border-top: 0;
+    border-left: 1px solid var(--muted);
+  }
+  .playground__grid,
+  .annotated li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  /* On narrow screens the result comes right after the controls, the YAML after it. */
+  .playground__grid {
+    grid-template-areas:
+      "controls"
+      "flow"
+      "yaml";
+    gap: 18px;
+  }
+  .annotated__note {
+    padding: 8px 0 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .toc ol {
+    position: static;
+  }
+  .toc a {
+    padding: 4px 8px;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 6px 0;
+  }
+  .row__name {
+    padding-left: 0 !important;
+  }
+  .inspector__controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow__stages li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .code {
+    font-size: 12.5px;
+  }
+  table {
+    font-size: 14.5px;
+  }
+  .crossings thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .crossings td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
+  .crossings tr,
+  .crossings th,
+  .crossings td {
+    display: block;
+    width: auto !important;
+    border: 0;
+    padding: 2px 0;
+  }
+  .crossings tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .crossings th[scope="row"] {
+    font-weight: 600;
+  }
+  .about dd + dt {
+    margin-top: 8px;
+  }
+  .builder,
+  .inspector,
+  .playground {
+    margin-left: -16px;
+    margin-right: -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
