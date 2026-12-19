@@ -1,0 +1,5 @@
+{
+  "title": "Event-driven systems and their brokers",
+  "summary": "Events, queues, logs and the brokers behind them, followed through one parcel delivery system: ordering, duplicates, poison messages, schema changes, sagas, and how to choose between Kafka, RabbitMQ, NATS, KurrentDB and the cloud services.",
+  "audience": "Developers who build services and want to understand messaging, from why services use it to how the brokers differ. No broker experience needed."
+}

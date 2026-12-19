@@ -1,0 +1,65 @@
+/* Colour tokens for both themes, and the few base rules every component relies on.
+   The look is a parcel dispatch board: shipping-label black on white, signal yellow as the one
+   accent for interaction and focus, condensed headings like depot signage. */
+:root {
+  --bg: #ffffff;
+  --panel: #f3f2ee;
+  --ink: #111111;
+  --muted: #55534d;
+  --rule: #111111;
+  --soft-rule: #cfccc4;
+  --accent: #ffcc00;
+  --accent-ink: #111111;
+  --focus: #111111;
+  --bad: #b3261e;
+  /* One colour per parcel in the scan channel, always paired with the parcel id. */
+  --parcel-4711: #2563eb;
+  --parcel-4712: #c2410c;
+  --parcel-4713: #7c3aed;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #161614;
+  --panel: #201f1c;
+  --ink: #f1efe9;
+  --muted: #b3afa4;
+  --rule: #f1efe9;
+  --soft-rule: #3c3a35;
+  --accent: #ffd43b;
+  --accent-ink: #161614;
+  --focus: #ffd43b;
+  --bad: #ff8a80;
+  --parcel-4711: #7aa7ff;
+  --parcel-4712: #fb9a5b;
+  --parcel-4713: #c4a5ff;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+/* No colour transitions while the theme switches. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
