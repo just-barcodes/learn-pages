@@ -1,0 +1,5 @@
+{
+  "title": "OpenTelemetry: one trace, end to end",
+  "summary": "What the SDK does when code starts a span, how context crosses services, what OTLP carries, and where the Collector and sampling fit.",
+  "audience": "Developers who have used OpenTelemetry instrumentation and want to know what happens underneath."
+}
