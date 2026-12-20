@@ -142,7 +142,7 @@ test("refuses a live page whose icon link leaves its own folder", (t) => {
   );
 });
 
-test("refuses a site whose root favicon is missing, which the landing page and drafts/ link", (t) => {
+test("refuses a site whose root favicon is missing, which the root page and drafts/ link", (t) => {
   const site = assembledSite(t);
   rmSync(join(site.options.siteDist, "favicon.svg"));
   assert.throws(

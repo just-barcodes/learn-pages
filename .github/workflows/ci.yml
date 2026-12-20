@@ -101,7 +101,6 @@ jobs:
           name: visual-baselines
           path: |
             pages/*/tests/visual/__screenshots__/
-            site/tests/visual/__screenshots__/
           retention-days: 7
       - name: Compare with the baselines
         run: pnpm test:visual
@@ -111,7 +110,7 @@ jobs:
         if: env.UPDATE_BASELINES == 'true'
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          changed=$(git status --porcelain -- pages/*/tests/visual/__screenshots__ site/tests/visual/__screenshots__)
+          changed=$(git status --porcelain -- pages/*/tests/visual/__screenshots__)
           if [ -n "$changed" ]; then
             echo "$changed"
             echo "The baselines changed. Download the visual-baselines artifact, review it, and commit it (see docs/visual-tests.md)."
@@ -123,6 +122,5 @@ jobs:
           name: visual-test-results
           path: |
             pages/*/test-results/
-            site/test-results/
           retention-days: 7
           if-no-files-found: ignore

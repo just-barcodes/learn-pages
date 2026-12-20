@@ -2,7 +2,7 @@
   "name": "site",
   "private": true,
   "type": "module",
-  "description": "Landing page generator, assembly of the deployable output, preview build and merge.",
+  "description": "Root page that forwards to the list of learning topics, assembly of the deployable output, preview build and merge.",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
@@ -10,8 +10,7 @@
     "format:check": "prettier --check .",
     "test": "node --test \"src/**/*.test.ts\"",
     "build": "node src/build.ts",
-    "test:e2e": "playwright test --project=e2e",
-    "test:visual": "playwright test --project=visual"
+    "test:e2e": "playwright test --project=e2e"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

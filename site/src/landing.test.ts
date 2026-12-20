@@ -1,29 +1,35 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderLanding } from "./landing.ts";
-import { parseMeta, type PageMeta } from "./metadata.ts";
+import { parseMeta } from "./metadata.ts";
 
-const page: PageMeta = {
-  slug: "learn-example",
-  title: "Example <b>",
-  summary: "Shows a & b.",
-  audience: "Developers",
-};
 const validMeta = { title: "T", summary: "S", audience: "A" };
 
-test("lists each page with a relative link and escaped text", () => {
-  const html = renderLanding([page]);
-  assert.match(html, /<a href="\.\/learn-example\/">Example &lt;b&gt;<\/a>/);
-  assert.match(html, /Shows a &amp; b\./);
-  assert.match(html, /For: Developers/);
+// The target as a literal, so a wrong HUB_URL fails here.
+const HUB = "https://rupprechter.ch/learnings/";
+
+function assertIncludes(html: string, fragment: string): void {
+  assert.ok(html.includes(fragment), `missing ${fragment} in:\n${html}`);
+}
+
+test("forwards with location.replace", () => {
+  assertIncludes(renderLanding(), `location.replace("${HUB}");`);
 });
 
-test("links the site favicon relative to the landing page", () => {
-  assert.match(renderLanding([page]), /<link rel="icon" type="image\/svg\+xml" href="\.\/favicon\.svg" \/>/);
+test("forwards with a meta refresh when scripts are off", () => {
+  assertIncludes(renderLanding(), `<noscript><meta http-equiv="refresh" content="0; url=${HUB}" /></noscript>`);
 });
 
-test("does not link the preview index", () => {
-  assert.doesNotMatch(renderLanding([page]), /drafts/);
+test("declares the target as canonical", () => {
+  assertIncludes(renderLanding(), `<link rel="canonical" href="${HUB}" />`);
+});
+
+test("links the target in the page body", () => {
+  assertIncludes(renderLanding(), `<p>Moved to <a href="${HUB}">rupprechter.ch/learnings</a></p>`);
+});
+
+test("links the site favicon relative to the root page", () => {
+  assertIncludes(renderLanding(), `<link rel="icon" type="image/svg+xml" href="./favicon.svg" />`);
 });
 
 test("accepts valid metadata and rejects a missing field", () => {
