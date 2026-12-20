@@ -1,0 +1,5 @@
+{
+  "title": "Apache NiFi, from site to lakehouse",
+  "summary": "How NiFi carries data through bounded, persistent queues, shown with twenty pharmaceutical production sites that send their data to one lakehouse: back pressure, delivery, provenance, clustering, and when to pick NiFi over Kafka Connect or Airflow.",
+  "audience": "Experienced developers who know Kafka, databases and pipelines, and have read about NiFi but not run it."
+}
