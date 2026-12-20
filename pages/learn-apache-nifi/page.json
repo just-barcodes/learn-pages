@@ -1,0 +1,5 @@
+{
+  "title": "Apache NiFi, from site to lakehouse",
+  "summary": "Mockups: how NiFi carries data through bounded, persistent queues, followed through twenty production sites that send their data to one lakehouse.",
+  "audience": "Experienced developers who know Kafka, databases and pipelines, and have read about NiFi but not run it."
+}

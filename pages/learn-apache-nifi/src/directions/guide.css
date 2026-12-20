@@ -1,0 +1,624 @@
+/* Direction 2: guide with the flow pinned as a map. Dense, table-led, like NiFi's Summary and
+   provenance tables; one accent for interaction. */
+.dir-guide {
+  --bg: #ffffff;
+  --rail: #f0f1f3;
+  --surface: #ffffff;
+  --text: #16191d;
+  --muted: #545b64;
+  --rule: #d6dade;
+  --accent: #b23c00;
+  --here: #16191d;
+  --attr: #0b7355;
+  --content: #9a4d00;
+  --prov: #973069;
+  --fill-low: #2e7d3a;
+  --fill-mid: #9a7300;
+  --fill-high: #c62828;
+  --font: 'Chivo', system-ui, sans-serif;
+  --mono: 'Chivo Mono', ui-monospace, monospace;
+
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 var(--font);
+  min-height: 100vh;
+}
+
+:root[data-theme='dark'] .dir-guide {
+  --bg: #121519;
+  --rail: #1a1e24;
+  --surface: #1a1e24;
+  --text: #e5e8ec;
+  --muted: #a2aab4;
+  --rule: #363e48;
+  --accent: #ff9a62;
+  --here: #e5e8ec;
+  --attr: #52d1a6;
+  --content: #f0a35e;
+  --prov: #ec8cc2;
+  --fill-low: #5cc46e;
+  --fill-mid: #e2bb40;
+  --fill-high: #ff7b7b;
+}
+
+:root:has(.dir-guide) {
+  background: #ffffff;
+}
+
+:root[data-theme='dark']:has(.dir-guide) {
+  background: #121519;
+}
+
+.dir-guide a {
+  color: var(--accent);
+}
+
+.dir-guide code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+.dir-guide :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gd-top {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.gd-top h1 {
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.gd-layout {
+  display: grid;
+}
+
+@media (min-width: 900px) {
+  .gd-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .gd-rail {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    border-right: 1px solid var(--rule);
+  }
+}
+
+.gd-rail {
+  background: var(--rail);
+  padding: 12px 16px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.gd-rail summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@media (pointer: coarse) {
+  .gd-rail summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.gd-mapbox-part {
+  font-weight: 400;
+}
+
+/* Pinned map */
+.dir-guide .map {
+  margin: 8px 0 0;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.dir-guide .map-stage {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  padding: 6px 8px;
+  display: grid;
+  gap: 4px;
+}
+
+.dir-guide .map-title {
+  font-weight: 700;
+}
+
+.dir-guide .map-items,
+.dir-guide .map-note {
+  color: var(--muted);
+}
+
+.dir-guide .map-processors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.dir-guide .map-processors li {
+  font-family: var(--mono);
+  font-size: 12px;
+  border-left: 3px solid var(--rule);
+  padding-left: 6px;
+}
+
+.dir-guide .map-repos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.dir-guide .map-repos > span {
+  border: 1px dashed var(--muted);
+  padding: 0 4px;
+}
+
+.dir-guide .map-part {
+  display: grid;
+  gap: 2px;
+}
+
+.dir-guide .map-repos .map-part {
+  display: inline-block;
+}
+
+/* Dimmed by colour, not opacity, so the text keeps 4.5:1 contrast. */
+.dir-guide .is-off,
+.dir-guide .is-off .map-processors li,
+.dir-guide .is-off code {
+  color: var(--muted);
+}
+
+.dir-guide .is-on .map-processors li {
+  border-left-color: var(--here);
+}
+
+.dir-guide .map-mark {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.dir-guide .map-part:has(> .map-mark) {
+  outline: 2px solid var(--here);
+  outline-offset: 2px;
+}
+
+.dir-guide .map-arrow {
+  text-align: center;
+  color: var(--muted);
+}
+
+.dir-guide .map-arrow::after {
+  content: '↓';
+}
+
+.dir-guide .map-wan {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Section list */
+.gd-nav ul {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 14px;
+}
+
+.gd-nav li a {
+  display: block;
+  padding: 3px 8px;
+  color: var(--text);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+}
+
+.gd-nav li a[aria-current='page'] {
+  border-left-color: var(--accent);
+  font-weight: 700;
+}
+
+.gd-nav-label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0 2px;
+}
+
+/* Main column */
+.gd-main {
+  padding: 24px 16px 64px;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .gd-main {
+    padding: 32px 48px 64px;
+  }
+}
+
+.gd-main article > p,
+.gd-opening > p,
+.gd-main .goals,
+.gd-main .scope-out {
+  max-width: 72ch;
+}
+
+.gd-main h2 {
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 0 0 4px;
+}
+
+.gd-main h3 {
+  font-size: 16px;
+  margin: 20px 0 6px;
+}
+
+.dir-guide .goal-tags {
+  display: inline-block;
+  font: 13px/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.gd-meta {
+  color: var(--muted);
+}
+
+.gd-model {
+  font-size: 18px;
+}
+
+.dir-guide .goals {
+  padding-left: 1.4em;
+  margin: 0;
+}
+
+.dir-guide .goals li + li {
+  margin-top: 4px;
+}
+
+.dir-guide .scope-out {
+  padding-left: 1.2em;
+  color: var(--muted);
+}
+
+.dir-guide .later {
+  border: 1px dashed var(--rule);
+  padding: 8px 12px;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.gd-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  font-size: 15px;
+}
+
+/* Interaction A */
+.gd-interaction {
+  margin-top: 16px;
+  border-top: 2px solid var(--text);
+  padding-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.gd-predict {
+  margin: 0;
+}
+
+.dir-guide .ctl {
+  display: grid;
+  gap: 8px 24px;
+  font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  .dir-guide .ctl {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    justify-content: start;
+  }
+
+  .dir-guide .ctl-fields,
+  .dir-guide .ctl-time {
+    grid-column: 1 / -1;
+  }
+}
+
+.dir-guide .ctl-legend {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dir-guide .ctl-buttons {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.dir-guide .ctl button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  margin: 0 -1px 0 0;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.dir-guide .ctl button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.dir-guide .ctl button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dir-guide .ctl-fields {
+  display: grid;
+  gap: 8px 16px;
+}
+
+@media (min-width: 900px) {
+  .dir-guide .ctl-fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), max-content));
+  }
+}
+
+.dir-guide .ctl-fields label {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dir-guide .ctl select {
+  font: 14px var(--font);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  padding: 4px;
+  max-width: 100%;
+}
+
+.dir-guide .ctl-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.dir-guide .ctl-clock {
+  margin-right: 12px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.gd-verdict {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--text);
+  background: var(--rail);
+  max-width: 80ch;
+}
+
+.gd-summary {
+  display: grid;
+  gap: 16px;
+}
+
+.gd-conns {
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 1200px) {
+  .gd-conns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gd-folder {
+    grid-column: 1 / -1;
+  }
+}
+
+.gd-folder {
+  margin: 0;
+  font-size: 14px;
+}
+
+.dir-guide .queue {
+  border: 1px solid var(--rule);
+  padding: 6px 8px;
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.dir-guide .queue-name {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.dir-guide .queue-flag {
+  margin-left: 8px;
+  color: var(--fill-high);
+  font-weight: 700;
+}
+
+.dir-guide .queue-count {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.dir-guide .queue-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dir-guide .queue-bar {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dir-guide .queue-bar-track {
+  height: 6px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.dir-guide .queue-bar-fill {
+  display: block;
+  height: 100%;
+}
+
+.dir-guide .is-low .queue-bar-fill {
+  background: var(--fill-low);
+}
+
+.dir-guide .is-mid .queue-bar-fill {
+  background: var(--fill-mid);
+}
+
+.dir-guide .is-high .queue-bar-fill {
+  background: var(--fill-high);
+}
+
+.dir-guide .is-high .queue-bar-text {
+  color: var(--fill-high);
+  font-weight: 700;
+}
+
+.gd-simplifies {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Tables: NiFi Summary and provenance style */
+.dir-guide .table-frame {
+  overflow-x: auto;
+  max-width: 100%;
+  margin-top: 12px;
+}
+
+.dir-guide table {
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 620px;
+  width: 100%;
+}
+
+.dir-guide caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 4px;
+}
+
+.dir-guide th,
+.dir-guide td {
+  text-align: left;
+  vertical-align: top;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dir-guide thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 2px solid var(--text);
+}
+
+.dir-guide tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+}
+
+.dir-guide .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dir-guide tr.is-not-scheduled td:nth-child(2) {
+  color: var(--fill-high);
+  font-weight: 700;
+}
+
+.dir-guide .extra-architecture {
+  margin-top: 16px;
+  border-left: 4px solid var(--rule);
+  padding: 4px 16px;
+  max-width: 72ch;
+}
+
+.dir-guide .pitfalls div {
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 0;
+  max-width: 72ch;
+}
+
+.dir-guide .pitfalls dt {
+  font-weight: 700;
+}
+
+.dir-guide .pitfall-mark {
+  color: var(--fill-high);
+}
+
+.dir-guide .pitfalls dd {
+  margin: 2px 0 0;
+}
+
+.gd-expire {
+  color: var(--fill-high);
+  font-weight: 600;
+}
+
+@media (pointer: coarse) {
+  .gd-nav li a,
+  .gd-pager a,
+  .gd-simplifies summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.gd-main h2:focus {
+  outline: none;
+}
+
+.gd-main h2:focus-visible {
+  outline: 2px solid var(--accent);
+}

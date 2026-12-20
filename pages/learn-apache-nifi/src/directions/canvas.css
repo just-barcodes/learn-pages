@@ -1,0 +1,699 @@
+/* Direction 1: NiFi canvas. Neutral greys, processor boxes, connection labels; one accent for interaction. */
+.dir-canvas {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --text: #1b1f24;
+  --muted: #535c66;
+  --rule: #d3d8de;
+  --grid: #d9dde2;
+  --accent: #0b5cad;
+  /* One colour per concept: attributes, content, provenance; queue fill as NiFi shows it. */
+  --attr: #0b7355;
+  --content: #9a4d00;
+  --prov: #973069;
+  --fill-low: #2e7d3a;
+  --fill-mid: #9a7300;
+  --fill-high: #c62828;
+  --font: 'Public Sans', system-ui, sans-serif;
+  --mono: 'Red Hat Mono', ui-monospace, monospace;
+
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 var(--font);
+  padding: 24px 16px 64px;
+}
+
+:root[data-theme='dark'] .dir-canvas {
+  --bg: #15181c;
+  --surface: #1e232a;
+  --text: #e6e9ed;
+  --muted: #a3acb6;
+  --rule: #3a424c;
+  --grid: #2a3038;
+  --accent: #79b8ff;
+  --attr: #52d1a6;
+  --content: #f0a35e;
+  --prov: #ec8cc2;
+  --fill-low: #5cc46e;
+  --fill-mid: #e2bb40;
+  --fill-high: #ff7b7b;
+}
+
+:root:has(.dir-canvas) {
+  background: #f6f7f8;
+}
+
+:root[data-theme='dark']:has(.dir-canvas) {
+  background: #15181c;
+}
+
+.dir-canvas > * {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.dir-canvas h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.dir-canvas h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0 0 4px;
+}
+
+.dir-canvas h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dir-canvas h3 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.dir-canvas p,
+.dir-canvas ul,
+.dir-canvas ol {
+  max-width: 72ch;
+}
+
+.dir-canvas a {
+  color: var(--accent);
+}
+
+.dir-canvas code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.dir-canvas :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cv-meta {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.cv-model {
+  font-size: 18px;
+  margin: 0 0 16px;
+}
+
+.cv-frame {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+
+@media (min-width: 900px) {
+  .cv-frame {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.cv-small-h {
+  font-size: 14px;
+  text-transform: none;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.dir-canvas .goals {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.dir-canvas .goals li + li {
+  margin-top: 6px;
+}
+
+.dir-canvas .scope-out {
+  padding-left: 1.2em;
+  color: var(--muted);
+}
+
+.dir-canvas .goal-tags {
+  display: inline-block;
+  font: 500 13px/1.4 var(--mono);
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* Jump list */
+.cv-jump {
+  margin-top: 32px;
+  padding: 12px 0;
+  border-block: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  font-size: 15px;
+}
+
+.cv-jump li {
+  list-style: none;
+}
+
+.cv-jump-ref {
+  color: var(--muted);
+  font-weight: 600;
+  border-left: 1px solid var(--rule);
+  padding-left: 16px;
+}
+
+.cv-section {
+  margin-top: 56px;
+}
+
+.cv-reference {
+  margin-top: 72px;
+  border-top: 4px double var(--rule);
+}
+
+.cv-ref-label {
+  font-weight: 700;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+.dir-canvas .later {
+  border-left: 3px dashed var(--rule);
+  padding: 4px 0 4px 12px;
+  color: var(--muted);
+}
+
+/* Site map, wide */
+.dir-canvas .map {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+@media (min-width: 900px) {
+  .dir-canvas .map--wide {
+    grid-template-columns: auto 24px 1.6fr 56px 1fr 24px auto;
+    align-items: center;
+  }
+
+  .dir-canvas .map--wide .map-flowfile {
+    grid-column: 1 / -1;
+  }
+}
+
+.dir-canvas .map-stage {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.dir-canvas .map-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.dir-canvas .map-items {
+  color: var(--muted);
+}
+
+.dir-canvas .map-processors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.dir-canvas .map-processors li {
+  font: 13px/1.3 var(--mono);
+  border: 1px solid var(--text);
+  border-radius: 3px;
+  padding: 2px 6px;
+  background: var(--surface);
+}
+
+.dir-canvas .map-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dir-canvas .map-repos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.dir-canvas .map-repos > span {
+  border: 1px dashed var(--muted);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.dir-canvas .map-params {
+  font-size: 13px;
+}
+
+.dir-canvas .map-arrow {
+  justify-self: center;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dir-canvas .map-arrow::after {
+  content: '↓';
+}
+
+@media (min-width: 900px) {
+  .dir-canvas .map--wide .map-arrow::after {
+    content: '→';
+  }
+}
+
+.dir-canvas .map-wan {
+  gap: 4px;
+  border-bottom: 2px dashed var(--muted);
+}
+
+.dir-canvas .map-flowfile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  font-size: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+
+.dir-canvas .ff-attrs code {
+  color: var(--attr);
+}
+
+.dir-canvas .ff-attrs {
+  color: var(--attr);
+  font-weight: 600;
+}
+
+.dir-canvas .ff-content {
+  color: var(--content);
+  font-weight: 600;
+}
+
+/* Interaction A */
+.cv-interaction {
+  margin-top: 16px;
+}
+
+.cv-predict {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+
+.cv-board {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .cv-board {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+  }
+
+  .cv-side {
+    position: sticky;
+    top: 48px;
+  }
+}
+
+.cv-flow {
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+  max-width: none;
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  display: grid;
+  justify-items: center;
+}
+
+.cv-folder,
+.cv-centre {
+  width: min(100%, 380px);
+  font-size: 14px;
+  border: 1px dashed var(--muted);
+  background: var(--surface);
+  padding: 8px 10px;
+  border-radius: 4px;
+  display: grid;
+}
+
+.cv-folder-name {
+  font-weight: 600;
+}
+
+.cv-step {
+  width: min(100%, 380px);
+  display: grid;
+  justify-items: center;
+}
+
+.cv-step::before {
+  content: '';
+  width: 2px;
+  height: 16px;
+  background: var(--muted);
+}
+
+.cv-proc {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--text);
+  border-radius: 3px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 2px;
+}
+
+.cv-proc.is-not-scheduled {
+  border-width: 2px;
+  border-style: dashed;
+}
+
+.cv-proc-name {
+  font-weight: 700;
+}
+
+.cv-proc-type {
+  font: 13px/1.3 var(--mono);
+  color: var(--muted);
+}
+
+.cv-proc-status {
+  font-size: 13px;
+}
+
+.cv-proc.is-not-scheduled .cv-proc-status {
+  color: var(--fill-high);
+  font-weight: 600;
+}
+
+.cv-proc-stats {
+  font: 13px/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--rule);
+  padding-top: 4px;
+  margin-top: 2px;
+}
+
+.cv-conn {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.cv-conn::before {
+  content: '';
+  width: 2px;
+  height: 12px;
+  background: var(--muted);
+}
+
+.cv-conn-rel {
+  font: 12px/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.cv-centre {
+  margin-top: 16px;
+}
+
+/* NiFi connection label */
+.dir-canvas .queue {
+  width: 88%;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 6px 8px;
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.dir-canvas .queue-name {
+  font-weight: 600;
+  font-family: var(--mono);
+}
+
+.dir-canvas .queue-flag {
+  margin-left: 8px;
+  font-family: var(--font);
+  font-weight: 600;
+  color: var(--fill-high);
+}
+
+.dir-canvas .queue-count {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.dir-canvas .queue-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dir-canvas .queue-bar {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dir-canvas .queue-bar-track {
+  height: 6px;
+  background: var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.dir-canvas .queue-bar-fill {
+  display: block;
+  height: 100%;
+}
+
+.dir-canvas .is-low .queue-bar-fill {
+  background: var(--fill-low);
+}
+
+.dir-canvas .is-mid .queue-bar-fill {
+  background: var(--fill-mid);
+}
+
+.dir-canvas .is-high .queue-bar-fill {
+  background: var(--fill-high);
+}
+
+.dir-canvas .is-high .queue-bar-text {
+  color: var(--fill-high);
+  font-weight: 700;
+}
+
+/* Controls */
+.dir-canvas .ctl {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.dir-canvas .ctl-legend {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.dir-canvas .ctl-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.dir-canvas .ctl button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.dir-canvas .ctl button[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dir-canvas .ctl button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dir-canvas .ctl-fields {
+  display: grid;
+  gap: 8px;
+}
+
+.dir-canvas .ctl-fields label {
+  display: grid;
+  gap: 2px;
+}
+
+.dir-canvas .ctl select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  padding: 4px 6px;
+  max-width: 100%;
+}
+
+.dir-canvas .ctl-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.dir-canvas .ctl-clock {
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-verdict {
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--text);
+  font-size: 15px;
+}
+
+.cv-simplifies {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cv-simplifies summary {
+  cursor: pointer;
+}
+
+/* Reference material */
+.dir-canvas .extra-architecture {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  max-width: 72ch;
+}
+
+.dir-canvas .table-frame {
+  overflow-x: auto;
+  margin-top: 16px;
+  max-width: 100%;
+}
+
+.dir-canvas table {
+  border-collapse: collapse;
+  font-size: 15px;
+  min-width: 560px;
+}
+
+.dir-canvas th,
+.dir-canvas td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dir-canvas thead th {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dir-canvas tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+}
+
+.dir-canvas .pitfalls div {
+  margin-bottom: 12px;
+  max-width: 72ch;
+}
+
+.dir-canvas .pitfalls dt {
+  font-weight: 700;
+}
+
+.dir-canvas .pitfall-mark {
+  color: var(--fill-high);
+}
+
+.dir-canvas .pitfalls dd {
+  margin: 2px 0 0;
+}
+
+.dir-canvas .map-mark {
+  display: none;
+}
+
+.cv-expire {
+  color: var(--fill-high);
+  font-weight: 600;
+}
+
+.cv-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+}
+
+@media (pointer: coarse) {
+  .cv-jump a,
+  .dir-canvas h2 a,
+  .cv-simplifies summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

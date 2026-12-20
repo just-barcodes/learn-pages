@@ -1,0 +1,132 @@
+:root {
+  /* Keeps scrolled-to sections and focused controls clear of the sticky mockup bar, which wraps on a phone. */
+  scroll-padding-top: 72px;
+}
+
+/* The mockup switcher. Deliberately neutral so it does not read as part of any direction. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+.mockbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 6px 16px;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+  background: #222;
+  color: #ddd;
+}
+
+.mockbar a {
+  color: #bbb;
+  text-decoration: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.mockbar a[aria-current='page'] {
+  color: #111;
+  background: #ffd54a;
+}
+
+.mockbar__tag {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+  color: #ffd54a;
+}
+
+.mockbar__theme {
+  margin-left: auto;
+  font: inherit;
+  color: #ddd;
+  background: transparent;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.mockbar a:focus-visible,
+.mockbar__theme:focus-visible {
+  outline: 2px solid #ffd54a;
+  outline-offset: 2px;
+}
+
+/* Marks text that is placeholder or draft in every direction. */
+.draft-label {
+  display: inline-block;
+  font:
+    600 10px/1.6 system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 5px;
+  margin-right: 6px;
+  border: 1px dashed currentColor;
+  border-radius: 3px;
+  vertical-align: 1px;
+}
+
+.mockbar__layout {
+  color: #ddd;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .mockbar__layout {
+    flex-basis: 100%;
+  }
+}
+
+/* Controls are fieldsets so each group has a legend; each direction styles them. */
+.ctl fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.ctl legend {
+  padding: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Touch targets on touch screens (WCAG 2.5.5). */
+@media (pointer: coarse) {
+  .ctl button,
+  .ctl select,
+  .mockbar a,
+  .mockbar__theme {
+    min-height: 44px;
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
