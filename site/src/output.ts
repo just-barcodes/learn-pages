@@ -36,7 +36,7 @@ export interface AssembleOptions {
 }
 
 /**
- * Build the live site into rootDist: the landing page, robots.txt and every page at <slug>/.
+ * Build the live site into rootDist: the root page, robots.txt and every page at <slug>/.
  * Under drafts/: a stub forwarding to the live page for every page, and an empty index.
  * Every HTML file carries a build marker with liveSha. Throws if a page ships a file that is
  * not content-hashed, or if an HTML file has no icon link or an icon link that does not resolve

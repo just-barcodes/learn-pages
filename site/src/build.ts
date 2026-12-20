@@ -1,13 +1,11 @@
-// Generates the landing page from every pages/<name>/page.json and copies the favicon next to it.
+// Writes the page at the site root, which forwards to the list of learning topics, and copies the favicon next to it.
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderLanding } from "./landing.ts";
-import { readPages } from "./metadata.ts";
-import { faviconSource, pagesDir, siteDist } from "./paths.ts";
+import { faviconSource, siteDist } from "./paths.ts";
 
-const pages = readPages(pagesDir);
 mkdirSync(siteDist, { recursive: true });
-writeFileSync(join(siteDist, "index.html"), renderLanding(pages));
+writeFileSync(join(siteDist, "index.html"), renderLanding());
 // At the site root too, where browsers look for it by default.
 copyFileSync(faviconSource, join(siteDist, "favicon.svg"));
-console.log(`site: landing page lists ${pages.length} page(s)`);
+console.log("site: root page forwards to the list of learning topics");

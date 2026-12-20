@@ -40,10 +40,10 @@ The pull request body maps each goal to the section and the interaction that tea
 ## Layout
 
 - `pages/<name>/`: one pnpm workspace per learning page. Each page has its own dependencies, tooling, styling and identity. The folder name is the URL path (`/<name>/`).
-- `pages/<name>/page.json`: page metadata (`title`, `summary`, `audience`). The landing page is generated from it. `drafts` is reserved and cannot be a page name. Folder names use letters, digits, `-` and `_` only, starting with a letter or digit.
-- `site/`: generator for the landing page, the script that assembles the deployable `dist/`, the preview build of one pull request (`build-preview.ts`, run by the Preview workflow) and the merge of previews into `dist/` (`add-previews.ts`, run by Deploy).
-- `pages/<name>/tests/visual/visual.spec.ts` (and `site/tests/visual/`): full-page screenshots in light and dark, compared with the baselines in `tests/visual/__screenshots__/`. They must cover all content shown without interaction; [docs/visual-tests.md](docs/visual-tests.md) says how, per layout.
-- `pages/<name>/tests/e2e/smoke.spec.ts` (and `site/tests/e2e/smoke.spec.ts`): the browser smoke test, run in light and dark. A new page copies it, `tests/visual/visual.spec.ts`, its `playwright.config.ts`, the `test:e2e` and `test:visual` scripts and the `@playwright/test` and `@types/node` devDependencies, makes its tsconfig typecheck `tests/` and `playwright.config.ts` (Node types only where needed, never for `src/`), and changes `HEADING`.
+- `pages/<name>/page.json`: page metadata (`title`, `summary`, `audience`). The build reads the list of pages from it. `drafts` is reserved and cannot be a page name. Folder names use letters, digits, `-` and `_` only, starting with a letter or digit.
+- `site/`: the root page, which forwards to https://rupprechter.ch/learnings/ (the list of learning topics), the script that assembles the deployable `dist/`, the preview build of one pull request (`build-preview.ts`, run by the Preview workflow) and the merge of previews into `dist/` (`add-previews.ts`, run by Deploy).
+- `pages/<name>/tests/visual/visual.spec.ts`: full-page screenshots in light and dark, compared with the baselines in `tests/visual/__screenshots__/`. They must cover all content shown without interaction; [docs/visual-tests.md](docs/visual-tests.md) says how, per layout.
+- `pages/<name>/tests/e2e/smoke.spec.ts`: the browser smoke test, run in light and dark. A new page copies it, `tests/visual/visual.spec.ts`, its `playwright.config.ts`, the `test:e2e` and `test:visual` scripts and the `@playwright/test` and `@types/node` devDependencies, makes its tsconfig typecheck `tests/` and `playwright.config.ts` (Node types only where needed, never for `src/`), and changes `HEADING`.
 - `pages/<name>/public/favicon.svg`: the site favicon, a copy of `site/favicon.svg`, linked from `index.html` with `<link rel="icon" type="image/svg+xml" href="./favicon.svg" />`. A new page copies the file and adds the link. `pnpm build` fails if an HTML file it assembles into `dist/` lacks a working icon link, and a test fails if a copy differs from `site/favicon.svg`.
 - `docs/page-rules.md`: the thirteen rules every page must follow. Read them before changing a page.
 - `docs/design-guide.md`: good design for a learning page, the smells to avoid, and the motivation pass. Read it before mockups and before every preview.
@@ -59,7 +59,7 @@ Run from the repository root. pnpm is pinned in `packageManager`; run it through
 - Every workspace, a new page included, defines `typecheck`, `lint` (oxlint), `format` (Prettier, writes) and `format:check` (Prettier, checks only), with its own `.oxlintrc.json` and `.prettierrc.json`.
 - Before the first `test:e2e`, install Chromium once per workspace: `corepack pnpm --dir <workspace> exec playwright install chromium` (see README.md).
 - `corepack pnpm test:visual`: the screenshot comparison. Run it only in the Playwright Docker image that CI uses: screenshots taken elsewhere differ in fonts and rendering.
-- `corepack pnpm build`: build every workspace, then assemble `dist/` (landing page at the root, each page in `dist/<name>/`).
+- `corepack pnpm build`: build every workspace, then assemble `dist/` (the forwarding root page at the root, each page in `dist/<name>/`).
 - `corepack pnpm --filter <package name> run <script>`: run one script in one workspace, for example `dev`.
 
 ## Previews
@@ -68,7 +68,7 @@ Run from the repository root. pnpm is pinned in `packageManager`; run it through
 
 ## Screenshot baselines
 
-CI compares every page and the landing page with committed baselines, in light and dark, inside the Playwright Docker image. When a change is meant to alter how a page looks, regenerate the baselines in CI and commit them as [docs/visual-tests.md](docs/visual-tests.md) describes. Never commit baselines taken outside that image.
+CI compares every page with committed baselines, in light and dark, inside the Playwright Docker image. When a change is meant to alter how a page looks, regenerate the baselines in CI and commit them as [docs/visual-tests.md](docs/visual-tests.md) describes. Never commit baselines taken outside that image.
 
 ## Rules of work
 

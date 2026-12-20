@@ -4,7 +4,7 @@ Interactive learning pages, one technical topic each, in one repository.
 
 ## Pages
 
-Each page lives in `pages/<name>/` and is served at `/<name>/`. The landing page at `/` is generated from each page's `page.json`.
+Each page lives in `pages/<name>/` and is served at `/<name>/`. The root `/` forwards to [rupprechter.ch/learnings](https://rupprechter.ch/learnings/), the list of learning topics.
 
 ### Previews
 
@@ -15,13 +15,13 @@ Each page lives in `pages/<name>/` and is served at `/<name>/`. The landing page
 3. Check the deployed commit with `<meta name="build" content="<commit sha>">`, present in every generated HTML page.
 4. Give feedback on the pull request. Merging publishes the page.
 
-Previews are `noindex`, disallowed in `robots.txt` and not linked from the landing page. Details: [docs/previews.md](docs/previews.md).
+Previews are `noindex` and disallowed in `robots.txt`. Details: [docs/previews.md](docs/previews.md).
 
 ## Layout
 
 ```
 pages/<name>/        one pnpm workspace per page, with its own styling and identity
-site/                landing page generator, assembly of the deployable output, preview build and merge
+site/                forwarding root page, assembly of the deployable output, preview build and merge
 docs/page-rules.md   the thirteen rules for every page
 docs/                brief template, previews, visual tests
 AGENTS.md            instructions for agents
