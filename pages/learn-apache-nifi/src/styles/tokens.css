@@ -1,0 +1,44 @@
+/* The page's palette. Neutral greys from NiFi's canvas, one accent for interaction and focus, and one
+   colour per concept: attributes, content claims, provenance events, and queue fill as NiFi draws it. */
+:root {
+  color-scheme: light;
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --sunken: #eef0f2;
+  --text: #1b1f24;
+  --muted: #535c66;
+  --rule: #d3d8de;
+  --grid: #d9dde2;
+  --accent: #0b5cad;
+  --attr: #0b7355;
+  --content: #9a4d00;
+  --prov: #973069;
+  --fill-low: #2e7d3a;
+  --fill-mid: #8a6700;
+  --fill-high: #c62828;
+  --font: 'Public Sans', system-ui, sans-serif;
+  --mono: 'Red Hat Mono', ui-monospace, monospace;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #15181c;
+  --surface: #1e232a;
+  --sunken: #191d22;
+  --text: #e6e9ed;
+  --muted: #a3acb6;
+  --rule: #3a424c;
+  --grid: #2a3038;
+  --accent: #79b8ff;
+  --attr: #52d1a6;
+  --content: #f0a35e;
+  --prov: #ec8cc2;
+  --fill-low: #5cc46e;
+  --fill-mid: #e2bb40;
+  --fill-high: #ff7b7b;
+}
+
+/* No colour transitions while the theme switches. */
+.theme-switching * {
+  transition: none !important;
+}
