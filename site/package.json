@@ -13,7 +13,7 @@
     "test:e2e": "playwright test --project=e2e"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
